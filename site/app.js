@@ -1,8 +1,9 @@
 import {
   JOBS, STRANDS, ORDER, PARTS, parse, join, plain, letters, tray, checkBuild, checkFix, fixParts, checkRecall, makeChecks,
-  cannotBe, paintSteps, dayKey, toDate, addDays, lessonFor, startLesson, total, answer, dueReviews, reviewed, spokenLines, REVIEW_DAYS,
+  cannotBe, paintSteps, dayKey, toDate, addDays, lessonFor, startLesson, total, answer, dueReviews, reviewed, spokenLines, tapAsk, TEACH_CHECK, REVIEW_DAYS,
 } from './engine.js';
 import { say, hush } from './speech.js';
+import { wake, ting, ching, fanfare, confetti, calm } from './cheer.js';
 
 const GRADES = [['K and', '1st'], ['2nd and', '3rd'], ['4th and', '5th'], ['6th to', '8th'], ['9th to', '12th']];
 const SHAPES = {
@@ -97,6 +98,10 @@ let saved = { level: 1, lessons: {} };
 try { saved = { ...saved, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { /* Private windows can refuse. The lesson still works. */ }
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* same */ } };
 const entry = (date, level = saved.level) => saved.lessons[`${date}|${level}`] ?? {};
+// Directions read themselves, and right answers ring, unless the sound is off. Hear it always works.
+let awake = false;
+const read = (lines, clips, wait) => { if (awake && !saved.mute) say(lines, clips, wait); };
+const ring = (sound, step) => { if (awake && !saved.mute) sound(step); };
 const update = (date, change, level = saved.level) => { saved.lessons[`${date}|${level}`] = { ...entry(date, level), ...change }; keep(); };
 
 // ---------- lessons ----------
@@ -171,8 +176,14 @@ function drawTrain(run, paints) {
   stage.train.setAttribute('aria-valuetext', `${run.clean} of ${all}`);
   stage.train.dataset.job = paints;
   if (stage.train.childElementCount !== all) stage.train.replaceChildren(...Array.from({ length: all }, () => el('span')));
+  const had = stage.train.querySelectorAll('.full').length;
   [...stage.train.children].forEach((unit, spot) => unit.classList.toggle('full', spot < run.clean));
+  if (had && run.clean > had && !calm()) stage.train.animate([{ transform: 'none' }, { transform: 'scaleY(1.7)' }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
 }
+
+// The 9 kinds of word, each in its own color and shape.
+const PARTY = Object.keys(JOBS).slice(0, 9);
+const party = (many) => Array.from({ length: many }, (_, spot) => symbol(PARTY[spot % PARTY.length]));
 
 function photo(name) {
   if (!name || !photos[name]) return null;
@@ -206,6 +217,7 @@ function intro(lesson) {
   stage.mat.append(node, key);
 
   stage.side.append(pill('Hear it', () => say([level.rule, plain(level.show)], lesson.clips)));
+  read([level.rule], lesson.clips);
   if (mine.done) setNote('You made 10 on this one.', 'good');
   setGo(mine.run ? 'Keep going' : mine.done ? 'Do it again' : 'Start', () => start(lesson));
 }
@@ -245,7 +257,7 @@ async function next(lesson) {
     seed: `${source.date}|${level}|${number}|${now.again ?? 0}`,
     miss(text) { missed = true; setNote(text, 'miss'); offerHelp(); },
     // Called once, when the answer is right.
-    right(text = item.why ?? '') {
+    right(text = item.why ?? '', cheer = true) {
       if (closed) return;
       closed = true;
       stage.side.querySelectorAll('.help, .choice').forEach((button) => button.remove());
@@ -255,7 +267,13 @@ async function next(lesson) {
       if (now.ref && !now.again) update(now.ref.date, reviewed(entry(now.ref.date), today(), missed));
       update(lesson.date, { run: done });
       drawTrain(done, lesson.paints);
-      if (level === 1 && text) say([text], source.clips);
+      hush();
+      if (cheer) {
+        ring(ching);
+        // A clean answer gets the bigger throw.
+        confetti(work.querySelector('.line') ?? work, party(missed ? 9 : 27));
+      }
+      if (level === 1 && text) read([text], source.clips, cheer ? 650 : 0);
       setGo('Next', () => next(lesson));
       stage.go.focus({ preventScroll: true });
     },
@@ -275,7 +293,8 @@ async function next(lesson) {
   PLAY[item.type](task, work);
   if (!stage.keepFocus) stage.head.focus({ preventScroll: true });
   window.scrollTo({ top: 0 });
-  if (level === 1) say(task.spoken, source.clips);
+  // Level 1 hears the sentence too, because they may not read it yet.
+  read(level === 1 ? task.spoken : [item.ask], source.clips);
 }
 
 // Shows the answer, then takes it away so the learner makes it.
@@ -318,14 +337,15 @@ const PLAY = {
         if (showing || piece.dataset.job || found === goal) return;
         if (job !== item.target) {
           shake(piece);
-          task.miss(`Not yet. ${job && !PARTS.includes(job) && job !== 'capital' && job !== 'mark' ? `“${bare(text)}” is ${an(JOBS[job].name)} ${JOBS[job].name.toLowerCase()}. ${JOBS[job].rule}` : 'Try another word.'}`);
+          task.miss(`Try again. ${job && !PARTS.includes(job) && job !== 'capital' && job !== 'mark' ? `“${bare(text)}” is ${an(JOBS[job].name)} ${JOBS[job].name.toLowerCase()}. ${JOBS[job].rule}` : 'That is not the one.'}`);
           return;
         }
         found += 1;
         paint(piece, item.target);
         mark(found);
         if (found === goal) task.right();
-        else setNote(`${count(goal - found, 'more', 'more')} to find.`);
+        else ring(ting, found - 1);
+        if (found < goal) setNote(`${count(goal - found, 'more', 'more')} to find.`);
       };
     });
     work.append(node);
@@ -348,13 +368,13 @@ const PLAY = {
       if (!step) return;
       if (step.job !== job) {
         shake(button);
-        task.miss(`Not yet. ${JOBS[job].rule}`);
+        task.miss(`Try again. ${JOBS[job].rule}`);
         return;
       }
       step.at.forEach((spot, order) => paint(rods[spot], job, order * 60));
       at += 1;
       point();
-      if (at === steps.length) { picks.querySelectorAll('button').forEach((other) => { other.disabled = true; }); task.right(); } else setNote('');
+      if (at === steps.length) { picks.querySelectorAll('button').forEach((other) => { other.disabled = true; }); task.right(); } else { ring(ting, at - 1); setNote(''); }
     };
     const picks = el('div', { class: 'picks' }, item.jobs.map((job) => {
       const button = el('button', { type: 'button', class: 'pick', onclick: () => choose(job, button) }, symbol(job), el('b', {}, JOBS[job].name), el('span', {}, JOBS[job].gloss));
@@ -387,7 +407,7 @@ const PLAY = {
     const pickWord = () => {
       const bank = el('div', { class: 'tray' }, item.choices.map((text) => {
         const piece = rod({ text }, { tag: 'button', onclick: () => {
-          if (!checkFix(item, text)) { shake(piece); task.miss('Not yet. Try another word.'); return; }
+          if (!checkFix(item, text)) { shake(piece); task.miss('Try again. Pick another word.'); return; }
           bank.remove();
           settle();
           task.right();
@@ -405,7 +425,7 @@ const PLAY = {
       const check = () => {
         if (!checkFix(item, input.value)) {
           shake(box);
-          task.miss(input.value.trim() === parts.wrong ? 'Not yet. Change this word.' : 'Not yet. Try it another way.');
+          task.miss(input.value.trim() === parts.wrong ? 'Try again. Change this word.' : 'Try again. Spell it another way.');
           input.focus();
           input.select();
           return;
@@ -430,8 +450,9 @@ const PLAY = {
     rods.forEach((piece, spot) => {
       piece.onclick = () => {
         if (open) return;
-        if (spot !== parts.index) { shake(piece); task.miss(`Not yet. “${bare(words[spot].text)}” is fine.`); return; }
+        if (spot !== parts.index) { shake(piece); task.miss(`Try again. “${bare(words[spot].text)}” is fine.`); return; }
         open = true;
+        ring(ting, 0);
         piece.classList.add('now');
         rods.forEach((other) => { if (other !== piece) other.disabled = true; });
         if (item.choices) pickWord(); else typeWord();
@@ -491,7 +512,9 @@ const PLAY = {
         }
         const missing = found.filter((ok) => !ok).length;
         cover(units.map((unit) => found[unit]));
-        task.miss(missing ? `Not yet. ${count(missing, 'word')} still covered. Check spelling, capitals and marks.` : extra ? 'So close. There is an extra word.' : 'Not yet.');
+        shake(box);
+        rods.filter((piece) => piece.classList.contains('covered')).forEach(shake);
+        task.miss(missing ? `Try again. ${count(missing, 'word')} still covered. Check spelling, capitals and marks.` : extra ? 'Try again. There is an extra word.' : 'Try again.');
         box.focus();
       };
       box.onkeydown = (event) => { if (event.key === 'Enter') { event.preventDefault(); check(); } };
@@ -518,15 +541,15 @@ const PLAY = {
       if (!look()) return;
       const words = box.value.trim().split(/\s+/).map((text) => ({ text }));
       const { rods, node } = line(words, { tag: 'button' });
-      const names = JOBS[item.target];
-      stage.head.textContent = item.target === 'capital' ? 'Tap every word that starts with a capital letter.' : `Now tap the ${item.count === 1 && !PARTS.includes(item.target) ? names.name.toLowerCase() : names.plural} in your sentence.`;
+      stage.head.textContent = tapAsk(item);
+      read([tapAsk(item)], task.lesson.clips);
       const chosen = () => rods.filter((piece) => piece.dataset.job).length;
       rods.forEach((piece, spot) => {
         piece.onclick = () => {
           if (piece.dataset.job) strip(piece);
           else {
             const other = cannotBe(words[spot].text, item.target);
-            if (other) { shake(piece); setNote(`Not that one. “${bare(words[spot].text)}” ${other}.`, 'miss'); return; }
+            if (other) { shake(piece); setNote(`Try again. “${bare(words[spot].text)}” ${other}.`, 'miss'); return; }
             paint(piece, item.target);
           }
           setNote('');
@@ -553,10 +576,10 @@ const PLAY = {
   teach(task, work) {
     setGo('I said it', () => {
       work.append(el('p', { class: 'answer' }, task.item.say));
-      stage.head.textContent = 'Did you say something like this?';
-      stage.side.replaceChildren(pill('Not yet', () => { task.later(); task.right('Say this one out loud.'); }, 'quiet choice'), pill('Hear it', () => say([task.item.say], task.lesson.clips)));
+      stage.head.textContent = TEACH_CHECK;
+      stage.side.replaceChildren(pill('Not yet', () => { task.later(); task.right('Say this one out loud.', false); }, 'quiet choice'), pill('Hear it', () => say([task.item.say], task.lesson.clips)));
       setGo('Yes, I did', () => task.right('You taught it.'));
-      if (saved.level === 1) say([task.item.say], task.lesson.clips);
+      read(saved.level === 1 ? [TEACH_CHECK, task.item.say] : [TEACH_CHECK], task.lesson.clips);
     });
     work.append(el('p', { class: 'aloud' }, saved.level === GRADES.length ? 'Say it to someone, or say it to yourself.' : 'Say it to a person, a pet or a toy.'));
   },
@@ -607,7 +630,7 @@ function builder(task, work, done) {
     const from = new Map(pieces.map(({ node }) => [node, node.getBoundingClientRect()]));
     change();
     ready();
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (calm()) return;
     for (const { node } of pieces) {
       const was = from.get(node);
       const is = node.getBoundingClientRect();
@@ -615,6 +638,7 @@ function builder(task, work, done) {
     }
   };
   const check = () => {
+    if (over) return;
     const placed = inLine();
     const { right, keep: good } = checkBuild(item, placed.map(({ word }) => word));
     if (right) {
@@ -625,9 +649,15 @@ function builder(task, work, done) {
       done();
       return;
     }
-    shake(top);
-    move(() => placed.slice(good).forEach(({ node }) => bottom.append(node)));
-    task.miss(good ? `Not yet. The first ${good === 1 ? 'word is' : `${good} words are`} right.` : 'Not yet. Look for the word that starts the sentence.');
+    // The words that are off shake, then go back to the tray.
+    const off = placed.slice(good);
+    off.forEach(({ node }) => shake(node));
+    over = true;
+    setTimeout(() => {
+      over = false;
+      if (top.isConnected) move(() => off.forEach(({ node }) => { node.classList.remove('shake'); bottom.append(node); }));
+    }, calm() ? 0 : 440);
+    task.miss(good ? `Try again. The first ${good === 1 ? 'word is' : `${good} words are`} right.` : 'Try again. Look for the word that starts the sentence.');
   };
 
   for (const { node } of pieces) {
@@ -679,7 +709,7 @@ function builder(task, work, done) {
       if (!cancelled) move(() => { if (spot) top.insertBefore(node, spot.next); else bottom.append(node); });
       const is = node.getBoundingClientRect();
       node.getAnimations().filter((motion) => !(motion instanceof CSSTransition)).forEach((motion) => motion.cancel());
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) node.animate([{ transform: `translate(${was.left - is.left}px, ${was.top - is.top}px)` }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+      if (!calm()) node.animate([{ transform: `translate(${was.left - is.left}px, ${was.top - is.top}px)` }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
       setTimeout(() => { dragged = false; }, 0);
     };
     node.onpointerup = (event) => drop(event, false);
@@ -728,6 +758,8 @@ function finish(lesson) {
   if (mine.sentence) stage.mat.append(sentenceLine(mine.sentence), el('p', { class: 'mine' }, 'Your sentence is in the library now.'));
   const after = index.find(({ date }) => date > lesson.date);
   setNote(after ? `Next lesson: ${after.idea}.` : 'A new lesson comes tomorrow.');
+  ring(fanfare);
+  confetti(stage.mat, party(90), { big: true });
   stage.side.append(pill('Do it again', () => start(lesson)));
   setGo('See your library', () => { location.hash = '#/library'; });
   stage.head.focus({ preventScroll: true });
@@ -776,6 +808,21 @@ function library() {
     ...[tools, list].filter(Boolean)));
   draw();
 }
+
+// ---------- sound ----------
+
+function drawSound() {
+  const button = $('sound');
+  button.setAttribute('aria-pressed', String(!saved.mute));
+  button.onclick = () => {
+    saved.mute = !saved.mute;
+    keep();
+    button.setAttribute('aria-pressed', String(!saved.mute));
+    if (saved.mute) hush(); else ring(ching);
+  };
+}
+
+['pointerup', 'click', 'keydown'].forEach((kind) => document.addEventListener(kind, () => { awake = true; wake(); }, true));
 
 // ---------- pages ----------
 
@@ -832,6 +879,7 @@ async function show(keepFocus = false) {
 
 async function begin() {
   drawLevels();
+  drawSound();
   try {
     const [list, pictures] = await Promise.all(['index.json', 'photos.json'].map((file) => fetch(file, { cache: 'no-cache' }).then((reply) => { if (!reply.ok) throw new Error(file); return reply.json(); })));
     index = list;

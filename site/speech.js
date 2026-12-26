@@ -31,10 +31,11 @@ const speak = (text) => new Promise((done) => {
   speechSynthesis.speak(line);
 });
 
-// Says each line in order. A new call, or hush(), stops the old one.
-export async function say(lines, clips = []) {
+// Says each line in order. A new call, or hush(), stops the old one. It can wait first, so a bell is heard.
+export async function say(lines, clips = [], wait = 0) {
   hush();
   const mine = turn;
+  if (wait) await new Promise((next) => { setTimeout(next, wait); });
   for (const text of lines) {
     if (mine !== turn) return;
     const name = clipName(text);

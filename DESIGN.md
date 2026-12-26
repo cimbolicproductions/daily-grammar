@@ -76,15 +76,24 @@ Nunito only, self hosted. 900 for the idea and the words on rods, 650 for senten
 
 ## Motion
 
-- Painting a rod is the one authored moment: color wipes across in 260ms and the symbol drops in.
-- Rods slide from tray to line in 220ms, by tap or by drag. A wrong tap shakes once.
+- Painting a rod is the main moment: color wipes across in 260ms and the symbol drops in.
+- **A right answer throws confetti.** The pieces are the grammar symbols in their own colors, never generic paper. 27 for a clean answer, 9 after a miss, 90 from the whole mat at "You made 10." It falls behind the feedback and the buttons, never takes a tap, and is gone in 2 seconds.
+- Rods slide from tray to line in 220ms, by tap or by drag.
+- **A miss shakes the word that is off**, side to side for 420ms. In a build, the wrong words shake, then slide back to the tray.
 - Buttons press in to 97%.
-- With reduced motion, colors change and nothing moves.
+- With reduced motion, colors change and nothing moves. There is no confetti, and a miss gets a ring in place of a shake. The bell still rings.
+
+## Sound
+
+- **Right rings.** 1 small bell for each right word in a question, a little higher each time, 2 when the question is done, 4 at "You made 10." The page makes the bell itself, so there is no file to load.
+- **A miss is silent.** No buzz, no spoken "Try again".
+- **Directions read themselves** when each question opens, at every level. Level 1 also hears the sentence and the reason, because those children may not read yet. The first screen waits for a tap, because browsers block sound before one.
+- The speaker at the top turns off the bell and the reading, and remembers. "Hear it" always works.
 
 ## Words on the page
 
-Short sentences a 2nd grader can read. Buttons say what they do. A miss is "Not yet", never "Wrong". Every answer explains why.
+Short sentences a 2nd grader can read. Buttons say what they do. A miss is "Try again", never "Wrong", and then says something useful. Every answer explains why.
 
 ## Left out on purpose
 
-Accounts, points, streaks, timers, badges, mascots, confetti, ads, locked lessons, a settings page, emoji, stock illustration, drop shadows, labels above headings.
+Accounts, points, streaks, timers, badges, mascots, sounds for a miss, ads, locked lessons, a settings page, emoji, stock illustration, drop shadows, labels above headings.

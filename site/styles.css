@@ -85,6 +85,14 @@ main:focus, h1:focus { outline: none; }
 .top nav a { padding: 9px 14px; border-radius: 99px; text-decoration: none; }
 .top nav a[aria-current] { font-weight: 900; text-decoration: underline; text-decoration-thickness: 3px; }
 
+.sound { position: relative; align-self: center; width: 28px; height: 28px; margin: 0 0 0 4px; padding: 0; border: 0; border-radius: 6px; background: none; transition: transform 140ms var(--ease); }
+/* A finger needs more room than the picture does. */
+.sound::before { content: ""; position: absolute; inset: -9px; }
+.sound svg { display: block; width: 100%; height: 100%; fill: var(--ink); }
+.sound .on, .sound .off { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
+.sound[aria-pressed="true"] .off, .sound[aria-pressed="false"] .on { display: none; }
+.sound:active { transform: scale(0.94); }
+
 .levels {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -242,8 +250,17 @@ button.rod:active { transform: scale(0.97); }
 button.rod:disabled { cursor: default; transform: none; }
 .rod.now { box-shadow: 0 0 0 4px var(--ink); }
 .rod.covered .word, .rod.covered .coat { visibility: hidden; }
-.shake { animation: shake 260ms linear; }
-@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+.shake { --far: 9px; animation: shake 420ms ease-out; }
+.rod.shake, .pick.shake { --tilt: 2.5deg; }
+@keyframes shake {
+  14%, 42%, 70% { transform: translateX(calc(var(--far) * -1)) rotate(calc(var(--tilt, 0deg) * -1)); }
+  28%, 56% { transform: translateX(var(--far)) rotate(var(--tilt, 0deg)); }
+  84% { transform: translateX(3px); }
+}
+
+/* Falls behind the feedback line and the buttons, and never takes a tap. */
+.confetti { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.confetti .symbol { position: absolute; will-change: transform, opacity; }
 
 @media (hover: hover) and (pointer: fine) {
   button.rod:not(:disabled, [data-job]):hover { background: #fbe4b9; }
@@ -392,7 +409,8 @@ body:has(.lesson:not([data-mode="intro"], [data-mode="finish"])) .end { display:
   .brand { font-size: 21px; }
   .top nav { margin-right: -10px; }
   .top nav a { padding: 10px; }
-  .day { order: 3; width: 100%; margin-top: -8px; font-size: 16px; }
+  .day { order: 3; flex: 1 0 calc(100% - 60px); margin-top: -8px; font-size: 16px; }
+  .sound { order: 4; width: 25px; height: 25px; margin: -8px 0 0; }
   .levels { gap: 5px; }
   .level-word { display: none; }
   .segment { flex-direction: column; align-items: center; padding: 6px 2px 13px; gap: 0; flex-wrap: nowrap; }

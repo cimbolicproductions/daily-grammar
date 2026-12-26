@@ -69,6 +69,9 @@ def misses(browser):
     for word in ("Our", "dog", "hid"):
         rod(page, word, ".tray").click()
     page.locator(".go", has_text="Check").click()
+    check(page.locator(".build .rod.shake").count() == 1, "a build miss shakes only the word that is off")
+    page.clock.run_for(600)
+    page.wait_for_function("document.querySelectorAll('.build .rod').length === 2", timeout=3000)
     check(page.locator(".build .rod").count() == 2, "a build miss keeps the 2 right words")
     snap(page, "miss-build")
     page.get_by_role("button", name="Show me").click()
@@ -247,6 +250,65 @@ def keyboard(browser):
     errors.extend(player.errors)
 
 
+LISTEN = """
+  window.rings = 0; window.heard = []; window.shakes = [];
+  const start = OscillatorNode.prototype.start; OscillatorNode.prototype.start = function (at) { window.rings += 1; return start.call(this, at); };
+  HTMLMediaElement.prototype.play = function () { window.heard.push(this.src.split('/').pop()); return new Promise(() => {}); };
+  speechSynthesis.speak = (line) => { window.heard.push(line.text); };
+  addEventListener('animationstart', (event) => { if (event.animationName === 'shake') window.shakes.push(event.target.className); }, true);
+"""
+
+
+def cheer(browser):
+    """A right answer rings and throws confetti. A miss shakes and is silent. Directions read themselves."""
+    for level in (2, 5):
+        page, player = open_at(browser, saved={"level": level, "lessons": {}})
+        page.add_init_script(LISTEN)
+        page.reload()
+        items = LESSON["levels"][level - 1]["items"]
+        page.locator(".go", has_text="Start").wait_for()
+        check(page.evaluate("heard.length + rings") == 0, f"level {level}: nothing plays before the first tap")
+        page.locator(".go", has_text="Start").click()
+        page.locator("h1", has_text=items[0]["ask"]).wait_for()
+        name = page.evaluate("async text => (await import('./engine.js')).clipName(text)", items[0]["ask"])
+        check(page.evaluate("heard") in ([name + ".mp3"], [items[0]["ask"]]), f"level {level}: the directions read themselves")
+        wrong = next(i for i, (_, job) in enumerate(parse(items[0]["words"])) if job != items[0]["target"])
+        page.locator(".line button.rod").nth(wrong).click()
+        page.wait_for_timeout(80)
+        check(page.locator(".note").inner_text().startswith("Try again."), f"level {level}: a miss says Try again")
+        check(len(page.evaluate("shakes")) == 1, f"level {level}: the wrong word shakes")
+        check(page.evaluate("rings") == 0 and page.locator(".confetti").count() == 0, f"level {level}: a miss is silent, with no confetti")
+        player.solve(items[0]); player.right()
+        check(page.evaluate("rings") >= 6, f"level {level}: a right answer rings")
+        check(page.locator(".confetti .symbol").count() == 9, f"level {level}: an answer after a miss gets a small throw")
+        page.locator(".go", has_text="Next").click()
+        page.locator("h1", has_text=items[1]["ask"]).wait_for()
+        check(len(page.evaluate("heard")) == 2, f"level {level}: the next directions read themselves")
+        player.solve(items[1]); player.right()
+        check(page.locator(".confetti .symbol").count() == 27, f"level {level}: a clean answer gets a big throw")
+        page.locator(".confetti").wait_for(state="detached", timeout=4000)
+        check(True, f"level {level}: the confetti clears itself")
+        page.locator("#sound").click()
+        before = page.evaluate("[heard.length, rings]")
+        page.locator(".go", has_text="Next").click()
+        page.locator("h1", has_text=items[2]["ask"]).wait_for()
+        player.solve(items[2]); player.right()
+        check(page.evaluate("[heard.length, rings]") == before, f"level {level}: with the sound off, nothing plays")
+        page.get_by_role("button", name="Hear it").click()
+        check(page.evaluate("heard.length") == before[0] + 1, f"level {level}: Hear it still works with the sound off")
+        page.reload()
+        page.locator(".go").wait_for()
+        check(page.locator("#sound").get_attribute("aria-pressed") == "false", f"level {level}: the sound choice is remembered")
+        errors.extend(player.errors)
+    page, player = open_at(browser, saved={"level": 2, "lessons": {}}, reduced_motion="reduce")
+    page.locator(".go", has_text="Start").click()
+    item = LESSON["levels"][1]["items"][0]
+    page.locator("h1", has_text=item["ask"]).wait_for()
+    player.solve(item); player.right()
+    check(page.locator(".confetti").count() == 0, "with reduced motion there is no confetti")
+    errors.extend(player.errors)
+
+
 def big_library(browser):
     page, player = open_at(browser, "2027-04-20")
     index = json.loads(page.evaluate("fetch('index.json').then(r => r.text())"))
@@ -270,7 +332,7 @@ def big_library(browser):
     errors.extend(player.errors)
 
 
-PARTS = {f.__name__: f for f in (misses, reviews, days, trouble, drag, keyboard, big_library)}
+PARTS = {f.__name__: f for f in (misses, cheer, reviews, days, trouble, drag, keyboard, big_library)}
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     with sync_playwright() as play:

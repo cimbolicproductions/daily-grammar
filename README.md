@@ -6,6 +6,8 @@ One free grammar lesson a day at 5 levels, kindergarten to 12th grade. Level 5 i
 
 Every word is a wooden rod. When a child finds out what a word does, the rod gets painted with that job's color and symbol. Each lesson makes them use 1 idea 10 ways: find it, name it, build it, fix it, write it from memory, make their own, and teach it out loud. A unit fills only when the answer was right without a miss. Anything missed comes back at the end.
 
+Directions read themselves out loud. A right answer rings a small bell and throws confetti made of the grammar symbols. A miss shakes the word, says "Try again" and makes no sound. The speaker at the top turns the sound off.
+
 Finished lessons go into the library with the sentence the child wrote. Questions from old lessons come back after 1, 3, 7, 14, 30, 60 and 120 days.
 
 No account, ads or tracking. Work is saved in the browser on that device only.
@@ -31,7 +33,7 @@ With the site running and Python Playwright installed, `python test/play.py` pla
 | `CURRICULUM.md` | The order of ideas |
 | `DESIGN.md` | The look and why |
 | `site/engine.js` | The lesson rules, shared by the page, the checker and the tests |
-| `site/app.js`, `styles.css`, `speech.js` | The page |
+| `site/app.js`, `styles.css`, `speech.js`, `cheer.js` | The page, its voice, and its bell and confetti |
 | `scripts/check.mjs` | Stops a bad lesson from being published |
 | `scripts/render-voice.py` | Records lines in the Kokoro Heart voice |
 | `voice` branch | The recordings, kept apart so `main` stays small |

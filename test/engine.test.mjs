@@ -121,6 +121,19 @@ test('a missed day keeps the newest lesson up', () => {
   assert.equal(engine.addDays('2026-12-31', 1), '2027-01-01');
 });
 
+test('every direction the page reads out loud gets recorded', () => {
+  for (const { levels } of lessons) {
+    levels.forEach((level, at) => {
+      const spoken = engine.allSpoken(level, at + 1);
+      for (const item of level.items) {
+        assert.ok(spoken.includes(item.ask));
+        if (item.type === 'teach') assert.ok(spoken.includes(engine.TEACH_CHECK));
+        if (item.type === 'make' && !item.frame) assert.ok(spoken.includes(engine.tapAsk(item)));
+      }
+    });
+  }
+});
+
 test('recorded lines never share a file name', () => {
   const names = new Map();
   for (const lesson of lessons) for (const [name, text] of clipsFor(lesson)) { assert.ok(!names.has(name) || names.get(name) === text); names.set(name, text); }

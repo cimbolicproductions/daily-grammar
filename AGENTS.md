@@ -117,7 +117,9 @@ The checker catches broken lessons. It cannot catch wrong grammar. You have to.
 - [ ] Every level follows "How it teaches".
 - [ ] No sentence is copied from a book, a site, or an earlier lesson.
 
-**Voice.** Plain words, short sentences, numerals (3, not three) outside the practice sentences. Warm, never cute. No emoji, no exclamation points in instructions, no long dashes, no "Great job". Call a miss nothing at all. The page says "Not yet".
+**Voice.** Plain words, short sentences, numerals (3, not three) outside the practice sentences. Warm, never cute. No emoji, no exclamation points in instructions, no long dashes, no "Great job". Write nothing about misses. The page says "Try again" by itself.
+
+**Every `ask` is read out loud when its question opens, at all 5 levels.** Write it so it makes sense to someone who only hears it: 1 or 2 short sentences, no symbols, no brackets.
 
 **Subjects.** Everyday things: food, animals, weather, family, games, school, trips. Use many kinds of names. No real people, brands, politics, religion, violence, scares, weight or looks.
 

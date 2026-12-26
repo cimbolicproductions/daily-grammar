@@ -256,11 +256,19 @@ export function spokenLines(item) {
   return [item.ask];
 }
 
+// The second half of a question has its own directions.
+export const TEACH_CHECK = 'Did you say something like this?';
+export function tapAsk({ target, count }) {
+  if (target === 'capital') return 'Tap every word that starts with a capital letter.';
+  return `Now tap the ${count === 1 && !PARTS.includes(target) ? JOBS[target].name.toLowerCase() : JOBS[target].plural} in your sentence.`;
+}
+
 export function allSpoken(level, number) {
   const lines = [level.rule, plain(level.show)];
   for (const item of level.items) {
     lines.push(...spokenLines(item));
-    if (item.type === 'teach') lines.push(item.say);
+    if (item.type === 'teach') lines.push(TEACH_CHECK, item.say);
+    if (item.type === 'make' && !item.frame) lines.push(tapAsk(item));
     if (number === 1 && item.why) lines.push(item.why);
   }
   return lines;
