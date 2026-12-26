@@ -87,7 +87,7 @@ main:focus, h1:focus { outline: none; }
 
 .levels {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 6px;
   min-width: 0;
   margin: 0;
@@ -397,7 +397,8 @@ body:has(.lesson:not([data-mode="intro"], [data-mode="finish"])) .end { display:
   .level-word { display: none; }
   .segment { flex-direction: column; align-items: center; padding: 6px 2px 13px; gap: 0; flex-wrap: nowrap; }
   .segment b { font-size: 21px; line-height: 1.1; }
-  .grade { font-size: 15px; letter-spacing: -0.02em; white-space: nowrap; }
+  .grade { font-size: 15px; line-height: 1.1; letter-spacing: -0.02em; white-space: nowrap; }
+  .grade-end { display: block; }
   .head { padding: 14px var(--side) 14px; }
   .train { height: 11px; margin-bottom: 12px; }
   .rod .word, .rod .coat { padding: 0 13px; }

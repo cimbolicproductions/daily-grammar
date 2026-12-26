@@ -72,6 +72,23 @@
         { "type": "make", "ask": "Write an active sentence about a time someone helped you. Put the helper first.", "target": "verb", "count": 1, "min": 6 },
         { "type": "teach", "ask": "What changes between active voice and passive voice? Tell someone out loud.", "say": "In active voice, the subject does the action, as in the dog ate the pie. In passive voice, the action is done to the subject, as in the pie was eaten." }
       ]
+    },
+    {
+      "title": "Choose active or passive on purpose",
+      "rule": "Use active voice to show who did it. Use passive voice when nobody knows who did it, or when the result matters more.",
+      "show": "The/article road/noun was/verb closed/verb at/preposition noon./noun",
+      "items": [
+        { "type": "find", "ask": "The writer chose passive voice here. Tap the whole verb.", "words": "My bike/noun was/verb stolen/verb during/preposition practice./noun", "target": "verb", "why": "Nobody knows who took it, so the sentence keeps its focus on the bike." },
+        { "type": "find", "ask": "Tap only the active verb.", "words": "The bridge/noun was inspected twice before the city/noun approved/verb it./pronoun", "target": "verb", "why": "The city did the approving. The bridge did not inspect anything, so was inspected is passive." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "The/article samples/noun were/verb heated/verb to/preposition 90 degrees./noun", "jobs": ["noun", "verb", "article"], "why": "Lab reports often use passive voice, because the result matters more than who did the work." },
+        { "type": "build", "ask": "The deadline was missed by our group. Say it in active voice.", "words": "Our group/noun missed/verb the/article deadline./noun", "extra": ["was/verb", "by/preposition"], "why": "Active voice names who did it right away, so it takes responsibility." },
+        { "type": "build", "ask": "Build a passive sentence. You will not need every word.", "words": "The/article first/adjective draft/noun was/verb never/adverb found./verb", "also": ["The first draft never was found."], "extra": ["finding./verb"], "why": "The draft matters here, not the people who looked for it." },
+        { "type": "fix", "ask": "This line is from a college essay. The verb has the wrong form. Tap it and fix it.", "wrong": "I was gave a second chance by my coach.", "right": "I was given a second chance by my coach.", "job": "verb", "why": "After was, use given. Gave stands alone, as in my coach gave me a chance." },
+        { "type": "fix", "ask": "The verb does not match its subject. Tap it and fix it.", "wrong": "The results of the survey was posted online.", "right": "The results of the survey were posted online.", "job": "verb", "also": ["are"], "why": "Results is the subject, not survey, so the helper is were." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "The/article schedule/noun was/verb changed/verb because/conjunction students/noun spoke/verb up." },
+        { "type": "make", "ask": "Own a mistake in active voice. Start with I and name what you did. Then tap your verb.", "target": "verb", "count": 1, "min": 6 },
+        { "type": "teach", "ask": "When is passive voice the better choice? Explain it out loud.", "say": "Passive is better when nobody knows who did it, or when the result matters more. Active is better when the reader needs to know who did it." }
+      ]
     }
   ]
 }

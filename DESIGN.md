@@ -10,7 +10,7 @@ A sentence is a train of bare rods. When the learner finds a word's job, the rod
 
 ## The lesson
 
-One idea a day, the same idea at all 4 levels, so a family can talk about one thing.
+One idea a day, the same idea at all 5 levels, so a family can talk about one thing. Level 5 is for teenagers. It looks and works the same. Only the sentences and the tone grow up.
 
 A lesson is 10 units long, like the hub's "make 10". A unit fills only when the answer was right without a miss. Anything missed comes back at the end, so every finished lesson is mastered.
 

@@ -72,6 +72,23 @@
         { "type": "make", "ask": "Write a question that uses who.", "target": "pronoun", "count": 1, "min": 4, "use": ["who"], "ends": "?" },
         { "type": "teach", "ask": "How do you choose between who and whom? Tell someone out loud.", "say": "Try he and him. If he fits, use who. If him fits, use whom." }
       ]
+    },
+    {
+      "title": "Keep your point of view steady",
+      "rule": "Pick 1 point of view and keep it. If a sentence starts with students, stay with they. If it starts with you, stay with you.",
+      "show": "If you/pronoun practice/verb daily,/adverb you/pronoun will/verb improve./verb",
+      "items": [
+        { "type": "find", "ask": "Tap every pronoun. They keep the same point of view.", "words": "When we/pronoun slow/verb down, we/pronoun find/verb better/adjective words./noun", "target": "pronoun", "why": "The sentence starts with we, and it stays with we." },
+        { "type": "find", "ask": "The point of view slips. Tap the pronoun that does not fit.", "words": "Runners/noun should stretch so that you/pronoun do not get hurt.", "target": "pronoun", "why": "Runners matches they, not you." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "Students/noun who/pronoun ask/verb questions/noun find/verb they/pronoun learn/verb more.", "jobs": ["noun", "verb", "pronoun"], "why": "They matches students, so the point of view holds." },
+        { "type": "build", "ask": "Build the sentence. Keep the point of view steady.", "words": "If drivers/noun are/verb tired,/adjective they/pronoun should/verb rest./verb", "also": ["If they are tired, drivers should rest."], "extra": ["you/pronoun"], "why": "Drivers matches they, not you." },
+        { "type": "build", "ask": "Build the sentence. Keep the point of view steady.", "words": "You/pronoun cannot/verb edit/verb a/article page/noun you/pronoun never/adverb wrote./verb", "extra": ["one/pronoun"], "why": "The sentence starts with you, so it stays with you." },
+        { "type": "fix", "ask": "This line is from an essay. The pronoun does not match. Tap it and fix it.", "wrong": "When people travel, you learn to adapt.", "right": "When people travel, they learn to adapt.", "job": "pronoun", "why": "People matches they." },
+        { "type": "fix", "ask": "The point of view slips. Tap the second pronoun and fix it.", "wrong": "If you want better grades, one should ask for help.", "right": "If you want better grades, you should ask for help.", "job": "pronoun", "why": "The sentence starts with you, so it should stay with you." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "We/pronoun remember/verb the/article people/noun who/pronoun believed/verb in/preposition us./pronoun" },
+        { "type": "make", "ask": "Give advice to a new student. Start with you, and keep that point of view. Then tap 2 pronouns.", "target": "pronoun", "count": 2, "min": 9, "use": ["you"] },
+        { "type": "teach", "ask": "What does it mean to keep your point of view steady? Explain it out loud.", "say": "Use the same pronoun for the same person all the way through. A sentence that starts with you should not switch to one or they." }
+      ]
     }
   ]
 }

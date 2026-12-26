@@ -72,6 +72,23 @@
         { "type": "make", "ask": "Write 2 short sentences that belong together. Join them with a semicolon. Then tap both verbs.", "target": "verb", "count": 2, "min": 6, "has": ";" },
         { "type": "teach", "ask": "When do you use a semicolon, and when do you use a colon? Tell someone out loud.", "say": "A semicolon joins 2 complete sentences that belong together. A colon follows a complete sentence and points to a list or an example." }
       ]
+    },
+    {
+      "title": "Introduce a quotation",
+      "rule": "Put a comma after words such as she wrote. Put a colon after a complete sentence. Use no mark when the quotation finishes your own sentence.",
+      "show": "One line/noun explains/verb the title:/mark “Home/noun is/verb a habit.”/noun",
+      "items": [
+        { "type": "find", "ask": "A comma is missing. Tap the word it belongs after.", "words": "Later she wrote/mark “The sea kept every promise.”", "target": "mark", "why": "Later she wrote leads into the quotation, so a comma follows it." },
+        { "type": "find", "ask": "A colon is missing. Tap the word it belongs after.", "words": "The last line is a warning/mark “Locks keep us in.”", "target": "mark", "why": "The last line is a warning can stand alone, so a colon can point to the quotation." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "The/article narrator/noun hides/verb a/article painful/adjective secret./noun", "jobs": ["noun", "verb", "adjective"], "why": "Painful describes the secret. Hides tells what the narrator does." },
+        { "type": "build", "ask": "Build the sentence. Think about the mark before the quotation.", "words": "The narrator/noun admits,/mark “I/pronoun never/adverb called/verb home.”", "extra": ["admits:/mark"], "why": "The narrator admits is not finished, so a comma leads in." },
+        { "type": "build", "ask": "Build the sentence. Think about the mark before the quotation.", "words": "One detail/noun changes/verb everything:/mark “The door/noun was/verb open.”/adjective", "extra": ["everything,/mark"], "why": "One detail changes everything can stand alone, so use a colon." },
+        { "type": "fix", "ask": "This quotation finishes the writer's own sentence. One mark does not belong. Tap its word and fix it.", "wrong": "The poem calls the city, “a machine that dreams.”", "right": "The poem calls the city “a machine that dreams.”", "job": "mark", "why": "Read it without the marks. You would not pause after city, so no comma goes there." },
+        { "type": "fix", "ask": "A mark is missing before the quotation. Tap the word it belongs after and fix it.", "wrong": "Her brother whispered “Stay behind me.”", "right": "Her brother whispered, “Stay behind me.”", "job": "mark", "why": "Her brother whispered leads into his exact words, so a comma follows it." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "Her reply/noun was/verb short:/mark “Ask/verb me/pronoun tomorrow.”" },
+        { "type": "make", "ask": "Write something a person told you this week. Lead into the exact words with a comma. Then tap the verb that introduces them.", "target": "verb", "count": 1, "min": 7, "has": "\"" },
+        { "type": "teach", "ask": "When does a comma introduce a quotation, and when does a colon? Explain it out loud.", "say": "A comma follows words such as she said or he wrote. A colon follows a complete sentence. If the quotation just finishes your sentence, use neither." }
+      ]
     }
   ]
 }

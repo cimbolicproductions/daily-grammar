@@ -72,6 +72,23 @@
         { "type": "make", "ask": "Describe a place you have been. Use 2 adjectives with a comma between them.", "target": "adjective", "count": 2, "min": 7, "has": "," },
         { "type": "teach", "ask": "When does a comma go between 2 adjectives? Tell someone out loud.", "say": "Use a comma when you could swap the 2 adjectives or say and between them. If that sounds wrong, leave the comma out." }
       ]
+    },
+    {
+      "title": "Turn verbs into adjectives",
+      "rule": "A participle is a verb form that can work as an adjective. With feelings, the ing form describes the cause and the ed form describes the person who feels it.",
+      "show": "The/article confusing/adjective map/noun left/verb us/pronoun exhausted./adjective",
+      "items": [
+        { "type": "find", "ask": "Tap every adjective. Each one comes from a verb.", "words": "The/article cracked/adjective screen/noun hid/verb a/article blinking/adjective light./noun", "target": "adjective", "why": "Cracked comes from crack, and blinking comes from blink. Here both describe nouns." },
+        { "type": "find", "ask": "One ing word is an adjective. The other is part of the verb. Tap the adjective.", "words": "The buzzing/adjective phone/noun was sliding off the desk./noun", "target": "adjective", "why": "Buzzing describes the phone. Sliding belongs to the verb was sliding." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "A/article shattered/adjective phone/noun delayed/verb the/article planned/adjective trip./noun", "jobs": ["noun", "verb", "adjective"], "why": "Shattered and planned describe nouns. Delayed tells what happened." },
+        { "type": "build", "ask": "Put each form beside the noun it fits.", "words": "The/article bored/adjective audience/noun left/verb during/preposition the/article boring/adjective speech./noun", "why": "The speech causes the feeling. The audience has it." },
+        { "type": "build", "ask": "Build the sentence. You will not need every word.", "words": "Frozen/adjective pipes/noun flooded/verb the/article dark/adjective basement./noun", "extra": ["froze/verb"], "why": "Frozen can describe a noun. Froze needs a subject." },
+        { "type": "fix", "ask": "This line is from an email to a teacher. One word has the wrong form. Tap it and fix it.", "wrong": "I am very interesting in the summer program.", "right": "I am very interested in the summer program.", "job": "adjective", "why": "The program causes the interest. You feel it, so use interested." },
+        { "type": "fix", "ask": "One word has the wrong form. Tap it and fix it.", "wrong": "We returned the broke headphones to the store.", "right": "We returned the broken headphones to the store.", "job": "adjective", "why": "Broken can describe a noun. Broke is the past verb, as in they broke." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "The/article determined/adjective editor/noun found/verb every/adjective missing/adjective detail./noun" },
+        { "type": "make", "ask": "Describe a hard day. Use 1 adjective that ends in ing and 1 that ends in ed. Then tap both.", "target": "adjective", "count": 2, "min": 8 },
+        { "type": "teach", "ask": "What is the difference between confusing and confused? Explain it out loud.", "say": "Confusing describes what causes the feeling. Confused describes the person who feels it. Both come from a verb, but they work as adjectives." }
+      ]
     }
   ]
 }

@@ -72,6 +72,23 @@
         { "type": "make", "ask": "Write a sentence that starts with because, when, if or although. Then tap the words in your main clause.", "target": "clause", "count": 2, "min": 8, "use": ["because", "when", "if", "although"], "has": "," },
         { "type": "teach", "ask": "How can you tell a main clause from a dependent clause? Tell someone out loud.", "say": "Say it by itself. If it sounds finished, it is a main clause. If it leaves you waiting for more, it is a dependent clause." }
       ]
+    },
+    {
+      "title": "Build a compound-complex sentence",
+      "rule": "A compound-complex sentence has at least 2 main clauses and at least 1 dependent clause. A comma and a joiner, or a semicolon, links the main clauses.",
+      "show": "When/dependent the/dependent rain/dependent stopped,/dependent we/clause ran/clause outside,/clause and/conjunction the/clause game/clause began./clause",
+      "items": [
+        { "type": "find", "ask": "Tap both main clauses. Leave out the joiner.", "words": "Although/dependent I/dependent was/dependent nervous,/dependent I/clause spoke,/clause and/conjunction the/clause room/clause listened./clause", "target": "clause", "why": "I spoke can stand alone. So can the room listened." },
+        { "type": "find", "ask": "Tap the dependent clause.", "words": "The/clause bus/clause was/clause late,/clause so/conjunction we/clause walked/clause until/dependent it/dependent came./dependent", "target": "dependent", "why": "Until it came leaves you waiting for the rest." },
+        { "type": "paint", "ask": "Can each part stand alone? Mark the joiner too.", "words": "If/dependent it/dependent rains,/dependent I/clause drive,/clause and/conjunction you/clause ride./clause", "jobs": ["clause", "dependent", "conjunction"], "why": "I drive can stand alone. So can you ride. And only joins them." },
+        { "type": "build", "ask": "The store closed. You lost pay but gained time. Start with the dependent clause.", "words": "Because/dependent the/dependent store/dependent closed,/dependent I/clause lost/clause pay,/clause but/conjunction I/clause gained/clause time./clause", "extra": ["however/adverb"], "why": "But can join 2 main clauses after a comma. However cannot." },
+        { "type": "build", "ask": "Turn 3 sentences into 1: The song ended. Nobody moved. The lights came on.", "words": "When/dependent the/dependent song/dependent ended,/dependent nobody/clause moved,/clause yet/conjunction the/clause lights/clause came/clause on./clause", "also": ["When nobody moved, the song ended, yet the lights came on."], "why": "When makes the first part lean. Yet joins the 2 parts that can stand alone." },
+        { "type": "fix", "ask": "One comma is too weak for its job. Tap its word and use a stronger mark.", "wrong": "When the bell rang, the hall filled, nobody heard me.", "right": "When the bell rang, the hall filled; nobody heard me.", "job": "mark", "why": "A comma alone cannot join 2 main clauses. A semicolon can." },
+        { "type": "fix", "ask": "This line is from an essay. A comma is missing. Tap the word before it and fix it.", "wrong": "After I moved I knew nobody, so I joined the band.", "right": "After I moved, I knew nobody, so I joined the band.", "job": "mark", "why": "A dependent clause at the start is followed by a comma." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "While/dependent others/dependent talked,/dependent she/clause listened,/clause and/conjunction that/clause changed/clause everything./clause" },
+        { "type": "make", "ask": "Write about a time your plans changed. Use 1 dependent clause and 2 main clauses. Then tap words from both main clauses.", "target": "clause", "count": 3, "min": 10, "use": ["because", "when", "although", "while", "after", "if"], "has": "," },
+        { "type": "teach", "ask": "How can you tell that a sentence is compound-complex? Explain it out loud.", "say": "Count the clauses. If at least 2 can stand alone and at least 1 cannot, the sentence is compound-complex." }
+      ]
     }
   ]
 }

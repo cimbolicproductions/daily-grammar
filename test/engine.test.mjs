@@ -18,6 +18,7 @@ test('the checker stops bad lessons', () => {
   assert.match(run((l) => { l.buildsOn = []; }), /at least 1 earlier lesson/);
   assert.match(run((l) => { l.buildsOn = ['2030-01-01']; }), /not an earlier lesson/);
   assert.match(run((l) => { l.levels[0].items.pop(); }), /must go in this order/);
+  assert.match(run((l) => { l.levels.pop(); }), /Level 5 is for teenagers/);
   assert.match(run((l) => { l.levels[1].items[5].right = 'The puppies are very asleep.'; }), /exactly 1 word/);
   assert.match(run((l) => { l.levels[0].items[0].words = 'The/article dog/noun digs./verbb'; }), /does not exist/);
   assert.match(run((l) => { l.levels[0].items[0].words = 'The/noun dog/noun digs./verb'; }), /tagged noun/);

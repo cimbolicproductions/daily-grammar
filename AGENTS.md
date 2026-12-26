@@ -10,9 +10,9 @@ The daily editor writes and publishes 1 lesson a day. This file is the whole job
 2. Find the next date. Run `npm run check`, or take the newest file in `lessons/` and add 1 day. **Always write the next missing date, never skip one.** The repo starts 1 week ahead, so a late day never leaves the page empty.
 3. Find that date's idea in [CURRICULUM.md](CURRICULUM.md).
 4. Read 2 lessons first: the newest one, and one that the new lesson builds on.
-5. Write `lessons/YYYY-MM-DD.json`. Add that 1 file. Change nothing else.
+5. Write `lessons/YYYY-MM-DD.json` with **all 5 levels**, the teen level included. Follow "How it teaches" below. Add that 1 file. Change nothing else.
 6. Run `npm run check` and `npm test`. No install is needed, only Node 20 or newer. Fix everything they list.
-7. Read every question out loud as the child. Use the list under "Before you publish".
+7. Read every question out loud as the learner: a 6 year old at level 1, a 16 year old at level 5. Use the list under "Before you publish".
 8. Commit to `main` as `Lesson YYYY-MM-DD: Idea` and push.
 9. Wait for the **Publish** run on the Actions tab to turn green. It checks the lesson again, records the voice, and publishes. Usually under 10 minutes.
 10. Open `https://cimbolicproductions.github.io/daily-grammar/#/YYYY-MM-DD` and do 1 level yourself. Then say it is done.
@@ -21,7 +21,7 @@ If the run is red, the last good page is still up. Open the failed step, fix wha
 
 ## What a lesson is
 
-1 idea, taught at all 4 levels, so a family can talk about the same thing. Every level has the same 10 questions in the same order. Each one makes the child produce the answer in a different way.
+1 idea, taught at all 5 levels, so a family can talk about the same thing. Every level has the same 10 questions in the same order. Each one makes the child produce the answer in a different way.
 
 | # | Type | What the child does |
 |---|---|---|
@@ -39,6 +39,29 @@ If the run is red, the last good page is still up. Open the failed step, fix wha
 | 2 | 2nd and 3rd | 12 words | Types answers |
 | 3 | 4th and 5th | 14 words | Types answers |
 | 4 | 6th to 8th | 15 words | Types answers |
+| 5 | 9th to 12th | 18 words | Types answers. Real writing: essays, applications, emails, stories |
+
+**Level 5 is for teenagers.** Use the Level 5 column in [CURRICULUM.md](CURRICULUM.md).
+
+- Go further than Level 4, not only longer. Teach a choice a writer makes, such as when passive voice is the better one.
+- Use their life: jobs, driving, teams, music, friends, essays, applications, a book or a film. No pets that talk, no toys, no baby words.
+- At least 1 `fix` is a line from something they really write. Say so in the `ask`: "This line is from a job application."
+- At least 1 `build` turns 2 or 3 short sentences into 1.
+- `make` asks for something true about them. Never ask for a name, an address, a school or anything private.
+
+## How it teaches
+
+Every lesson, at every level, every day, follows the method Alpha School describes in public: master it before moving on, bring old ideas back, keep the load light, and find the gap. The page does part of it. You do the rest.
+
+| Idea | What the page does | What you do |
+|---|---|---|
+| Master it first | Fills a unit only on a clean answer. A miss comes back at the end | Test the idea in 2 different ways in each pair of questions. Never write one that can be guessed from its `ask` |
+| Bring old ideas back | Brings finished questions back after 1, 3, 7, 14, 30, 60 and 120 days | Question 3 uses a job from an earlier lesson. `buildsOn` names lessons this one really uses |
+| Keep the load light | Shows 1 question at a time | Teach 1 new thing at each level. No second rule and no exceptions on the same day |
+| Find the gap | Shows which word was missed | Make `wrong` and `extra` the mistakes learners really make. Make `why` explain this sentence, so a miss teaches |
+| Make it, do not only pick it | Takes the help away: tap, name, build, fix, memory, own words, out loud | Keep the 10 steps in order. Questions 8, 9 and 10 give no hints |
+
+The first 4 ideas are Alpha School's. The 10 steps are this project's own. Do not write on the page that Alpha School made, uses or approves it.
 
 ## The file
 
@@ -49,7 +72,7 @@ If the run is red, the last good page is still up. Open the failed step, fix wha
   "strand": "describing",
   "paints": "adverb",
   "buildsOn": ["2026-12-27", "2026-12-29"],
-  "levels": [ { "title": "...", "rule": "...", "show": "...", "items": [ 10 questions ] }, 3 more levels ]
+  "levels": [ { "title": "...", "rule": "...", "show": "...", "items": [ 10 questions ] }, 4 more levels ]
 }
 ```
 
@@ -60,7 +83,7 @@ If the run is red, the last good page is still up. Open the failed step, fix wha
 - `title`: 44 characters at most. `rule`: the idea in 1 to 3 short sentences a child can repeat.
 - `show`: 1 example sentence with every job tagged.
 
-**Tagging words.** Put a slash and the job after a word: `The/article dog/noun ran/verb home./noun`. Marks stay on their word. In a lesson about marks, a mark can have its own rod: `Can/capital a duck swim ?/mark`. Leave a word plain if you are not sure of its job, or if the lesson does not need it. A plain word is always safe. A wrong tag teaches something false.
+**Tagging words.** Put a slash and the job after a word: `The/article dog/noun found/verb a/article bone./noun`. Marks stay on their word. In a lesson about marks, a mark can have its own rod: `Can/capital a duck swim ?/mark`. Leave a word plain if you are not sure of its job, or if the lesson does not need it. A plain word is always safe. A wrong tag teaches something false.
 
 Jobs: `noun verb adjective article pronoun adverb preposition conjunction interjection subject predicate capital mark clause dependent`.
 
@@ -90,6 +113,8 @@ The checker catches broken lessons. It cannot catch wrong grammar. You have to.
 - [ ] The `ask` says exactly what to do and never gives the answer away.
 - [ ] `why` explains this sentence. It does not repeat the rule.
 - [ ] Level 1 can be done by a child who reads 3 and 4 letter words.
+- [ ] Level 5 sounds like something a 16 year old would write or read, and teaches more than Level 4 did.
+- [ ] Every level follows "How it teaches".
 - [ ] No sentence is copied from a book, a site, or an earlier lesson.
 
 **Voice.** Plain words, short sentences, numerals (3, not three) outside the practice sentences. Warm, never cute. No emoji, no exclamation points in instructions, no long dashes, no "Great job". Call a miss nothing at all. The page says "Not yet".

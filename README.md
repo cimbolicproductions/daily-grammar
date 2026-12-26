@@ -1,6 +1,6 @@
 # Daily Grammar
 
-One free grammar lesson a day at 4 levels, kindergarten to 8th grade.
+One free grammar lesson a day at 5 levels, kindergarten to 12th grade. Level 5 is for teenagers.
 
 **Use it:** https://cimbolicproductions.github.io/daily-grammar/
 
@@ -38,7 +38,7 @@ With the site running and Python Playwright installed, `python test/play.py` pla
 
 A push to `main` runs `.github/workflows/publish.yml`: check, record new lines, build, publish to GitHub Pages. If a check fails, the last good page stays up. If a recording fails, the page uses the device's own voice.
 
-**Size:** recordings add about 1 MB a day. GitHub Pages allows about 1 GB, so in 2 to 3 years the oldest ones should be dropped or moved.
+**Size:** recordings add about 1.2 MB a day. GitHub Pages allows about 1 GB, so in about 2 years the oldest ones should be dropped or moved.
 
 **Undo a bad lesson:** `git revert` its commit and push.
 

@@ -17,7 +17,7 @@ const KEYS = {
   teach: ['ask', 'say'],
 };
 // Longest sentence, in words, that fits the page and the reader at each level.
-const LONGEST = [8, 12, 14, 15];
+const LONGEST = [8, 12, 14, 15, 18];
 const HAS = [',', ';', ':', '"'];
 
 export function checkLesson(lesson, { file, earlier, photos }) {
@@ -55,7 +55,7 @@ export function checkLesson(lesson, { file, earlier, photos }) {
     for (const date of lesson.buildsOn) if (!earlier.includes(date)) say('buildsOn', `${date} is not an earlier lesson`);
   }
   for (const key of Object.keys(lesson)) if (!['date', 'idea', 'strand', 'paints', 'buildsOn', 'levels'].includes(key)) say(key, 'is not a lesson field');
-  if (lesson.levels?.length !== 4) { say('levels', 'must have 4 levels'); return errors; }
+  if (lesson.levels?.length !== LONGEST.length) { say('levels', `must have ${LONGEST.length} levels. Level 5 is for teenagers`); return errors; }
 
   lesson.levels.forEach((level, at) => {
     const here = `level ${at + 1}`;

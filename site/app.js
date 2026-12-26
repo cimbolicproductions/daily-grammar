@@ -4,7 +4,7 @@ import {
 } from './engine.js';
 import { say, hush } from './speech.js';
 
-const GRADES = ['K and 1st', '2nd and 3rd', '4th and 5th', '6th to 8th'];
+const GRADES = [['K and', '1st'], ['2nd and', '3rd'], ['4th and', '5th'], ['6th to', '8th'], ['9th to', '12th']];
 const SHAPES = {
   noun: '<path d="M12 2 23 21H1z"/>',
   verb: '<circle cx="12" cy="12" r="10.5"/>',
@@ -558,7 +558,7 @@ const PLAY = {
       setGo('Yes, I did', () => task.right('You taught it.'));
       if (saved.level === 1) say([task.item.say], task.lesson.clips);
     });
-    work.append(el('p', { class: 'aloud' }, 'Say it to a person, a pet or a toy.'));
+    work.append(el('p', { class: 'aloud' }, saved.level === GRADES.length ? 'Say it to someone, or say it to yourself.' : 'Say it to a person, a pet or a toy.'));
   },
 };
 
@@ -783,10 +783,10 @@ let shown = '';
 
 function drawLevels() {
   $('levels').querySelectorAll('label').forEach((node) => node.remove());
-  $('levels').append(...GRADES.map((grade, spot) => {
+  $('levels').append(...GRADES.map(([from, to], spot) => {
     const level = spot + 1;
     const input = el('input', { type: 'radio', name: 'level', value: level, checked: saved.level === level, onchange: () => { saved.level = level; keep(); show(true); } });
-    const label = el('label', {}, input, el('span', { class: 'segment' }, el('b', {}, el('span', { class: 'level-word' }, 'Level '), level), el('span', { class: 'grade' }, grade)));
+    const label = el('label', {}, input, el('span', { class: 'segment' }, el('b', {}, el('span', { class: 'level-word' }, 'Level '), level), el('span', { class: 'grade' }, `${from} `, el('span', { class: 'grade-end' }, to))));
     label.style.setProperty('--n', level);
     return label;
   }));

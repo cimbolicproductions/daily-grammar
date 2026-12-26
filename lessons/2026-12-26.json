@@ -72,6 +72,23 @@
         { "type": "make", "ask": "Start with an activity that ends in ing. Tell why you like it or not.", "target": "noun", "count": 1, "min": 6 },
         { "type": "teach", "ask": "How can a word that ends in ing be a noun? Tell someone out loud.", "say": "It is a noun when it names an activity. In swimming is fun, swimming is the thing we are talking about, so it does the job of a noun." }
       ]
+    },
+    {
+      "title": "Rename a noun with an appositive",
+      "rule": "An appositive is a noun or noun phrase that renames the noun beside it. When it only adds a fact, set it off with commas.",
+      "show": "My coach,/noun a/article former/adjective sprinter,/noun runs/verb practice./noun",
+      "items": [
+        { "type": "find", "ask": "Tap every noun.", "words": "Maya,/noun our captain,/noun called/verb a/article timeout./noun", "target": "noun", "why": "Captain renames Maya. Both nouns point to the same person." },
+        { "type": "find", "ask": "Tap the noun that renames the car.", "words": "His car, a/article hatchback/noun with/preposition no heat, barely started.", "target": "noun", "why": "The car is a hatchback. Heat only names what it lacks." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "The/article drummer,/noun a/article quiet/adjective senior,/noun wrote/verb the/article song./noun", "jobs": ["noun", "verb", "adjective"], "why": "Senior is a noun here because it renames the drummer." },
+        { "type": "build", "ask": "Build a sentence with an appositive. You will not need every word.", "words": "The/article mural,/noun a/article gift/noun from/preposition the seniors,/noun covers/verb one wall./noun", "also": ["The gift from the seniors, a mural, covers one wall."], "extra": ["seniors/noun"], "why": "The added fact needs a comma before it and a comma after it." },
+        { "type": "build", "ask": "Turn 2 sentences into 1: Lena is a nurse. Lena works nights.", "words": "Lena,/noun a/article nurse,/noun works/verb nights.", "extra": ["is/verb"], "why": "The appositive carries the first fact, so is drops out." },
+        { "type": "fix", "ask": "This line is from a job application. A comma is missing. Tap the word before it and fix it.", "wrong": "My supervisor, Mr. Okafor will confirm my hours.", "right": "My supervisor, Mr. Okafor, will confirm my hours.", "job": "noun", "why": "Mr. Okafor renames supervisor. The comma that opens the name needs one that closes it." },
+        { "type": "fix", "ask": "One word has the wrong form. Tap it and fix it.", "wrong": "Her hobby, restore old radios, takes all weekend.", "right": "Her hobby, restoring old radios, takes all weekend.", "job": "noun", "why": "An appositive has to work as a noun. Restoring names the activity." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "My grandmother,/noun a/article retired/adjective pilot,/noun still reads/verb the/article sky./noun" },
+        { "type": "make", "ask": "Introduce someone you admire. Rename that person with an appositive set off by commas. Then tap the noun that does the renaming.", "target": "noun", "count": 1, "min": 8, "has": "," },
+        { "type": "teach", "ask": "What is an appositive, and when does it need commas? Explain it out loud.", "say": "An appositive is a noun that renames the noun beside it. If it only adds a fact, set it off with commas." }
+      ]
     }
   ]
 }

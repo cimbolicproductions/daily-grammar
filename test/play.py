@@ -134,7 +134,7 @@ class Player:
         if target == "capital":
             return bool(re.match(r"\W*[A-Z]", word))
         fixed = {
-            "pronoun": ["i", "he", "she", "it", "we", "they", "who"],
+            "pronoun": ["i", "you", "he", "she", "it", "we", "they", "who"],
             "verb": ["ran", "was", "had", "left"],
             "adjective": ["small", "quiet", "old"],
             "noun": ["rosa", "beaches", "beach", "leo", "house"],
@@ -146,7 +146,7 @@ class Player:
     def sentence(item):
         ends = item.get("ends", ".")
         if item["target"] == "pronoun":
-            return "Who knows if she ran home with Rosa today" + ends
+            return "Who knows if you and she ran home with Rosa today" + ends
         if item["target"] == "verb":
             return {'"': '\u201cWe had fun today,\u201d Rosa ran to say' + ends, ";": "Rosa ran home fast; the bus had left" + ends}.get(item.get("has"), "Rosa ran home fast because the bus had left early" + ends)
         if item["target"] == "clause":
@@ -203,7 +203,7 @@ def main():
     errors, played = [], 0
     with sync_playwright() as play:
         browser = getattr(play, args.engine).launch()
-        jobs = [(lesson, level) for lesson in lessons for level in ([args.level] if args.level else [1, 2, 3, 4])]
+        jobs = [(lesson, level) for lesson in lessons for level in ([args.level] if args.level else [1, 2, 3, 4, 5])]
         part, parts = map(int, args.part.split("/"))
         for lesson, level in jobs[part - 1::parts]:
             context = browser.new_context(viewport={"width": wide, "height": tall}, has_touch=wide < 800, reduced_motion="no-preference" if shots else "reduce")

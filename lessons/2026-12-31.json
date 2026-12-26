@@ -72,6 +72,23 @@
         { "type": "make", "ask": "Write about 2 things in the past. Use had for the one that happened first.", "target": "verb", "count": 2, "min": 8, "use": ["had"] },
         { "type": "teach", "ask": "What is the difference between has finished and had finished? Tell someone out loud.", "say": "Has finished connects the past to now. Had finished means it was done before something else in the past." }
       ]
+    },
+    {
+      "title": "Choose the tense for an essay",
+      "rule": "Use the present to tell what happens in a story. Use the past for real events that are over. Change tense only when the time changes.",
+      "show": "In/preposition the/article novel,/noun Ana/noun lies/verb to/preposition her friend./noun",
+      "items": [
+        { "type": "find", "ask": "This essay retells a story. Tap every verb.", "words": "Ana/noun finds/verb the/article letter/noun and/conjunction hides/verb it./pronoun", "target": "verb", "why": "Finds and hides are both in the present, because that is how essays retell a story." },
+        { "type": "find", "ask": "Tap the verb that tells about the past.", "words": "The author/noun lived/verb on a farm,/noun and her stories/noun describe one.", "target": "verb", "why": "Those years are over, so lived is in the past. The stories still describe a farm." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "The/article nervous/adjective hero/noun opens/verb the/article last/adjective door./noun", "jobs": ["noun", "verb", "adjective"], "why": "Opens is in the present because this retells a story." },
+        { "type": "build", "ask": "Retell this scene in the present. You will not need every word.", "words": "The/article twins/noun argue,/verb and/conjunction their father/noun leaves./verb", "extra": ["left./verb"], "why": "Argue is in the present, so leaves has to match." },
+        { "type": "build", "ask": "Build the sentence. You will not need every word.", "words": "The/article poet/noun wrote/verb it/pronoun in/preposition 1920,/noun but/conjunction it/pronoun feels/verb new./adjective", "extra": ["feel/verb"], "why": "The writing ended long ago, so wrote is past. The poem feels new today, so feels is present." },
+        { "type": "fix", "ask": "This essay retells a story. One verb slips into the past. Tap it and fix it.", "wrong": "Marco hears a noise, grabs a lamp and ran downstairs.", "right": "Marco hears a noise, grabs a lamp and runs downstairs.", "job": "verb", "why": "Hears and grabs are in the present, so runs has to match." },
+        { "type": "fix", "ask": "This is real history. One verb has the wrong tense. Tap it and fix it.", "wrong": "In July 1969, two astronauts walk on the moon.", "right": "In July 1969, two astronauts walked on the moon.", "job": "verb", "why": "It really happened and it is over, so use walked." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "The/article story/noun ends/verb in/preposition the/article town/noun where it/pronoun began./verb" },
+        { "type": "make", "ask": "Tell what happens in a book, show or game you know. Use the present. Then tap 2 of your verbs.", "target": "verb", "count": 2, "min": 8 },
+        { "type": "teach", "ask": "Why do essays about stories use the present? Explain it out loud.", "say": "A story happens again each time someone reads it, so we retell it in the present. Real events that are over stay in the past." }
+      ]
     }
   ]
 }
