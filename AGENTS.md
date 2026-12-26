@@ -17,7 +17,7 @@ The daily editor writes and publishes 1 lesson a day. This file is the whole job
 9. Wait for the **Publish** run on the Actions tab to turn green. It checks the lesson again, records the voice, and publishes. Usually under 10 minutes.
 10. Open `https://cimbolicproductions.github.io/daily-grammar/#/YYYY-MM-DD` and do 1 level yourself. Then say it is done.
 
-If the run is red, the last good page is still up. Open the failed step, fix what it names, and push again. If the voice step fails but the rest is green, the lesson is live with the device's own voice. That is fine for a day. If it happens twice in a row, tell the owner.
+If the run is red, the last good page is still up. Open the failed step, fix what it names, and push again. If the run is green but shows a **Voice** warning, the lesson is live and the device's own voice reads the lines that have no recording. That is fine for a day. If it happens twice in a row, tell the owner.
 
 ## What a lesson is
 

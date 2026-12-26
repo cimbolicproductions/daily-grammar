@@ -1,0 +1,12 @@
+# Installed first with --no-deps, because its full list pulls in a 2 GB package that is never used:
+#   pip install --no-deps misaki==0.9.4
+addict==2.4.0
+espeakng-loader==0.2.4
+lameenc==1.9.0
+num2words==0.5.14
+numpy==2.4.6
+onnxruntime==1.32.0
+phonemizer-fork==3.3.2
+regex==2026.12.25
+spacy==3.8.21
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl

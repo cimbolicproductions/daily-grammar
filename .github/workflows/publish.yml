@@ -90,6 +90,11 @@ jobs:
           git commit -qm "Record new lesson lines"
           git push -q origin HEAD:voice
 
+      - name: Warn about lines still without a recording
+        run: |
+          left=$(node scripts/missing-voice.mjs | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).length")
+          if [ "$left" != "0" ]; then echo "::warning title=Voice::$left lines have no recording. The page reads them with the device's own voice."; fi
+
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
