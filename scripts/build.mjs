@@ -25,12 +25,12 @@ export function build() {
   cpSync(path(ROOT, 'site'), DIST, { recursive: true });
   mkdirSync(path(DIST, 'lessons'));
   mkdirSync(path(DIST, 'voice'));
-  let wanted = 0;
+  const wanted = new Set();
   const used = new Set();
   for (const lesson of lessons) {
     const names = [...clipsFor(lesson).keys()];
     const clips = names.filter((name) => have.has(name));
-    wanted += names.length;
+    names.forEach((name) => wanted.add(name));
     clips.forEach((name) => used.add(name));
     writeFileSync(path(DIST, `lessons/${lesson.date}.json`), JSON.stringify({ ...lesson, clips }));
   }
@@ -40,7 +40,7 @@ export function build() {
   const photos = JSON.parse(readFileSync(path(ROOT, 'site/photos.json'), 'utf8'));
   const rows = Object.values(photos).map(({ alt, by, url, license, licenseUrl }) => `<li>${safe(alt)} <a href="${safe(url)}">${safe(by)}</a>, <a href="${safe(licenseUrl)}">${safe(license)}</a></li>`).join('\n      ');
   writeFileSync(path(DIST, 'credits.html'), readFileSync(path(ROOT, 'site/credits.html'), 'utf8').replace('<!-- photos -->', rows));
-  return { lessons: lessons.length, voiced: used.size, wanted, last: lessons.at(-1).date };
+  return { lessons: lessons.length, voiced: used.size, wanted: wanted.size, last: lessons.at(-1).date };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
