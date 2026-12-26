@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-27",
+  "idea": "Verbs",
+  "strand": "doing",
+  "paints": "verb",
+  "buildsOn": ["2026-12-26"],
+  "levels": [
+    {
+      "title": "Verbs tell what you do",
+      "rule": "A verb is a word that tells what someone or something does.",
+      "show": "The/article duck/noun swims./verb",
+      "items": [
+        { "type": "find", "ask": "Tap the verb. What does the dog do?", "words": "The/article dog/noun digs./verb", "target": "verb", "photo": "dig", "why": "Digs is what the dog does." },
+        { "type": "find", "ask": "Tap the verb.", "words": "The/article man/noun bakes/verb a/article cake./noun", "target": "verb", "photo": "bake", "why": "Bakes is what the man does. Man and cake are nouns." },
+        { "type": "paint", "ask": "Does the word name something, or do something?", "words": "The/article kite/noun flies./verb", "jobs": ["noun", "verb"], "photo": "kite", "why": "Kite is the name. Flies is what it does." },
+        { "type": "build", "ask": "Build a sentence about the picture.", "words": "The/article rabbit/noun sits/verb in/preposition the/article grass./noun", "photo": "rabbit", "why": "Sits is the verb." },
+        { "type": "build", "ask": "Build a sentence about the picture. You will not need every word.", "words": "A/article hen/noun walks/verb on/preposition the/article grass./noun", "extra": ["swims/verb"], "photo": "hen", "why": "This hen walks. It does not swim." },
+        { "type": "fix", "ask": "The verb does not match the picture. Tap it.", "wrong": "The fish runs.", "right": "The fish swims.", "job": "verb", "choices": ["reads.", "swims.", "barks."], "photo": "fish", "why": "Swims is what a fish does." },
+        { "type": "fix", "ask": "The verb is silly. Tap it.", "wrong": "The duck barks.", "right": "The duck quacks.", "job": "verb", "choices": ["quacks.", "drives.", "bakes."], "photo": "duck", "why": "Quacks is what a duck does." },
+        { "type": "recall", "ask": "Read it. Then cover it and build it again.", "words": "The/article train/noun goes/verb fast./adverb", "by": "build", "photo": "train" },
+        { "type": "make", "ask": "Pick a verb to finish your sentence.", "frame": "My dog/noun can ___", "bank": ["run./verb", "jump./verb", "dig./verb", "sit./verb"], "target": "verb" },
+        { "type": "teach", "ask": "What does a verb do? Tell someone out loud.", "say": "A verb tells what someone or something does." }
+      ]
+    },
+    {
+      "title": "Action verbs and being verbs",
+      "rule": "An action verb tells what someone does. A being verb, such as is, are or was, tells what someone or something is.",
+      "show": "Owls/noun hunt/verb at/preposition night./noun They/pronoun are/verb quiet./adjective",
+      "items": [
+        { "type": "find", "ask": "Tap every verb.", "words": "Lily/noun climbed/verb the/article tree/noun and/conjunction picked/verb an/article apple./noun", "target": "verb", "why": "Climbed and picked are both things Lily did." },
+        { "type": "find", "ask": "Tap only the being verbs.", "words": "The soup is/verb hot and the rolls are/verb warm, so we eat.", "target": "verb", "why": "Is and are tell what the food is like. Eat is an action verb." },
+        { "type": "paint", "ask": "Is each word a noun or a verb?", "words": "My uncle/noun fixes/verb trucks/noun and/conjunction paints/verb signs./noun", "jobs": ["noun", "verb"], "why": "Fixes and paints are what he does. Uncle, trucks and signs are names." },
+        { "type": "build", "ask": "Build a sentence with a being verb.", "words": "The/article stars/noun are/verb bright/adjective tonight./adverb", "extra": ["is/verb"], "why": "Stars means more than 1, so the verb is are." },
+        { "type": "build", "ask": "Build a sentence with an action verb.", "words": "Two/adjective squirrels/noun raced/verb up/preposition the/article fence./noun", "extra": ["were/verb"], "why": "Raced is an action. Were only tells that something is." },
+        { "type": "fix", "ask": "The verb does not match. Tap it and type the right one.", "wrong": "The puppies is asleep.", "right": "The puppies are asleep.", "job": "verb", "also": ["were"], "why": "Puppies means more than 1. Use are, not is." },
+        { "type": "fix", "ask": "The verb does not match. Tap it and type the right one.", "wrong": "My best friend are funny.", "right": "My best friend is funny.", "job": "verb", "also": ["was"], "why": "Friend means just 1. Use is, not are." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "The/article baby/noun laughed/verb and/conjunction clapped./verb" },
+        { "type": "make", "ask": "Write about something you did today. Use 2 verbs.", "target": "verb", "count": 2, "min": 5 },
+        { "type": "teach", "ask": "What is the difference between an action verb and a being verb? Tell someone out loud.", "say": "An action verb tells what someone does. A being verb, such as is or are, tells what someone or something is." }
+      ]
+    },
+    {
+      "title": "Helping verbs",
+      "rule": "A helping verb comes before the main verb. Together they make the whole verb, as in can swim, has eaten or will leave.",
+      "show": "The/article team/noun has/verb practiced/verb all week./noun",
+      "items": [
+        { "type": "find", "ask": "Tap the whole verb. Look for the helper too.", "words": "We/pronoun will/verb visit/verb the/article museum/noun on/preposition Friday./noun", "target": "verb", "why": "Will helps. Visit is the main verb. The whole verb is will visit." },
+        { "type": "find", "ask": "Tap only the helping verbs.", "words": "Maya has/verb finished her project, but I am/verb still working.", "target": "verb", "why": "Has helps finished. Am helps working." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "The/article pilot/noun is/verb landing/verb the/article plane./noun", "jobs": ["noun", "verb", "article"], "why": "Is landing is 1 verb made of 2 words." },
+        { "type": "build", "ask": "Build the sentence. You will not need every word.", "words": "The/article bakery/noun has/verb sold/verb every cupcake./noun", "extra": ["sell/verb"], "why": "After has, use sold, not sell." },
+        { "type": "build", "ask": "Build the sentence. You will not need every word.", "words": "You/pronoun should/verb wear/verb a/article helmet./noun", "extra": ["wearing/verb"], "why": "After should, use the plain verb wear." },
+        { "type": "fix", "ask": "The main verb has the wrong form. Tap it and fix it.", "wrong": "My brother has ate the last taco.", "right": "My brother has eaten the last taco.", "job": "verb", "why": "Ate stands alone. With has, use eaten." },
+        { "type": "fix", "ask": "The helping verb does not match. Tap it and fix it.", "wrong": "The geese has flown south.", "right": "The geese have flown south.", "job": "verb", "also": ["had"], "why": "Geese means more than 1, so the helper is have." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "The/article rain/noun might/verb stop/verb before/preposition lunch./noun", "photo": "rain" },
+        { "type": "make", "ask": "Write about something you will do this weekend. Use a helping verb and a main verb.", "target": "verb", "count": 2, "min": 5 },
+        { "type": "teach", "ask": "What does a helping verb do? Tell someone out loud.", "say": "A helping verb comes before the main verb and works with it. In will visit, will is the helper and visit is the main verb." }
+      ]
+    },
+    {
+      "title": "Active and passive verbs",
+      "rule": "In the active voice, the subject does the action. In the passive voice, the action is done to the subject.",
+      "show": "The/article storm/noun flattened/verb the/article barn./noun",
+      "items": [
+        { "type": "find", "ask": "This sentence is passive. Tap the whole verb.", "words": "The/article barn/noun was/verb flattened/verb by/preposition the/article storm./noun", "target": "verb", "why": "Was flattened is the verb. The barn did not do anything. The storm did." },
+        { "type": "find", "ask": "Tap every verb. One is active and one is passive.", "words": "The/article chef/noun tasted/verb the/article sauce/noun before it/pronoun was/verb served./verb", "target": "verb", "why": "Tasted is active because the chef did it. Was served is passive because the sauce did not serve itself." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "The/article trophy/noun was/verb lifted/verb by/preposition the/article captain./noun", "jobs": ["noun", "verb", "article"], "why": "Was lifted is a passive verb. The captain did the lifting." },
+        { "type": "build", "ask": "Build an active sentence. The one who did it comes first.", "words": "The/article committee/noun approved/verb the/article plan./noun", "extra": ["was/verb", "by/preposition"], "why": "The committee did the approving, so it comes first and needs no helper." },
+        { "type": "build", "ask": "Build a passive sentence. The one who did it comes last.", "words": "The/article letter/noun was/verb written/verb by/preposition my grandfather./noun", "extra": ["wrote/verb"], "why": "A passive verb needs a form of be plus written, not wrote." },
+        { "type": "fix", "ask": "The verb has the wrong form. Tap it and fix it.", "wrong": "The window was broke by a baseball.", "right": "The window was broken by a baseball.", "job": "verb", "why": "After was, use broken. Broke stands alone, as in the ball broke it." },
+        { "type": "fix", "ask": "The verb does not match its subject. Tap it and fix it.", "wrong": "The winners was announced on Monday.", "right": "The winners were announced on Monday.", "job": "verb", "why": "Winners means more than 1, so the helper is were." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "Mistakes/noun were/verb made,/verb but/conjunction nobody/pronoun admitted/verb them./pronoun" },
+        { "type": "make", "ask": "Write an active sentence about a time someone helped you. Put the helper first.", "target": "verb", "count": 1, "min": 6 },
+        { "type": "teach", "ask": "What changes between active voice and passive voice? Tell someone out loud.", "say": "In active voice, the subject does the action, as in the dog ate the pie. In passive voice, the action is done to the subject, as in the pie was eaten." }
+      ]
+    }
+  ]
+}

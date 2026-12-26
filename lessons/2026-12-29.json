@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-29",
+  "idea": "Adjectives",
+  "strand": "describing",
+  "paints": "adjective",
+  "buildsOn": ["2026-12-26", "2026-12-27"],
+  "levels": [
+    {
+      "title": "Adjectives tell what it is like",
+      "rule": "An adjective is a word that tells what a noun is like.",
+      "show": "The/article pig/noun has/verb big/adjective ears./noun",
+      "items": [
+        { "type": "find", "ask": "Tap the adjective. What is the cat like?", "words": "The/article orange/adjective cat/noun rests./verb", "target": "adjective", "photo": "cat", "why": "Orange tells what the cat is like." },
+        { "type": "find", "ask": "Tap every adjective.", "words": "The/article black/adjective train/noun is/verb loud./adjective", "target": "adjective", "photo": "train", "why": "Black and loud both tell about the train." },
+        { "type": "paint", "ask": "Is it a name, or does it tell what something is like?", "words": "The/article green/adjective frog/noun sat/verb on/preposition a/article big/adjective leaf./noun", "jobs": ["noun", "adjective"], "photo": "frog", "why": "Green tells about the frog. Big tells about the leaf." },
+        { "type": "build", "ask": "Build a sentence about the picture.", "words": "The/article yellow/adjective bus/noun is/verb big./adjective", "photo": "bus", "why": "Yellow and big are the adjectives." },
+        { "type": "build", "ask": "Build a sentence about the picture. You will not need every word.", "words": "I/pronoun see/verb a/article red/adjective bike./noun", "extra": ["blue/adjective"], "photo": "bike", "why": "The bike is red." },
+        { "type": "fix", "ask": "The adjective is wrong. Tap it.", "wrong": "The snow is hot.", "right": "The snow is cold.", "job": "adjective", "choices": ["green.", "loud.", "cold."], "photo": "bird", "why": "Cold tells what snow is like." },
+        { "type": "fix", "ask": "The adjective is wrong. Tap it.", "wrong": "I see the square sun.", "right": "I see the round sun.", "job": "adjective", "choices": ["round", "tiny", "blue"], "photo": "sun", "why": "Round tells what the sun is like." },
+        { "type": "recall", "ask": "Read it. Then cover it and build it again.", "words": "The/article soft/adjective chick/noun is/verb yellow./adjective", "by": "build", "photo": "chick" },
+        { "type": "make", "ask": "Pick an adjective to finish your sentence.", "frame": "My best/adjective friend/noun is/verb ___", "bank": ["funny./adjective", "kind./adjective", "silly./adjective", "fast./adjective"], "target": "adjective" },
+        { "type": "teach", "ask": "What does an adjective do? Tell someone out loud.", "say": "An adjective tells what a noun is like." }
+      ]
+    },
+    {
+      "title": "What kind and how many",
+      "rule": "An adjective describes a noun. It can tell what kind, how many or which one.",
+      "show": "Six/adjective noisy/adjective geese/noun crossed/verb the/article road./noun",
+      "items": [
+        { "type": "find", "ask": "Tap every adjective.", "words": "We/pronoun found/verb three/adjective shiny/adjective shells./noun", "target": "adjective", "why": "Three tells how many. Shiny tells what kind." },
+        { "type": "find", "ask": "Tap every adjective. They come after the noun this time.", "words": "The/article soup/noun was/verb hot/adjective and/conjunction spicy./adjective", "target": "adjective", "why": "After a being verb, an adjective still describes the noun." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "A/article tiny/adjective bird/noun built/verb a/article round/adjective nest./noun", "jobs": ["noun", "verb", "adjective"], "photo": "nest", "why": "Tiny describes the bird. Round describes the nest." },
+        { "type": "build", "ask": "Build a sentence about the picture.", "words": "The/article red/adjective truck/noun has/verb black/adjective tires./noun", "photo": "truck", "why": "Each adjective goes right before its noun." },
+        { "type": "build", "ask": "Build the sentence. You will not need every word.", "words": "My sister/noun told/verb a/article funny/adjective story./noun", "extra": ["fun/noun"], "why": "Funny describes the story. Fun names a feeling." },
+        { "type": "fix", "ask": "The adjective has the wrong ending. Tap it and fix it.", "wrong": "Of the 2 dogs, Rex is biggest.", "right": "Of the 2 dogs, Rex is bigger.", "job": "adjective", "why": "Use er to compare 2 things. Use est for 3 or more." },
+        { "type": "fix", "ask": "The adjective is not a real word. Tap it and fix it.", "wrong": "That was the goodest cake ever.", "right": "That was the best cake ever.", "job": "adjective", "photo": "cake", "why": "Good, better, best. Good does not take er or est." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "Two/adjective brown/adjective rabbits/noun hid/verb in/preposition the/article grass./noun" },
+        { "type": "make", "ask": "Describe your bedroom. Use 2 adjectives.", "target": "adjective", "count": 2, "min": 5 },
+        { "type": "teach", "ask": "What can an adjective tell about a noun? Tell someone out loud.", "say": "An adjective can tell what kind, how many or which one." }
+      ]
+    },
+    {
+      "title": "Adjectives have an order",
+      "rule": "When you stack adjectives, English puts them in order: opinion, size, age, color, then material.",
+      "show": "She/pronoun wore/verb a/article lovely/adjective old/adjective blue/adjective scarf./noun",
+      "items": [
+        { "type": "find", "ask": "Tap every adjective.", "words": "A/article large/adjective gray/adjective owl/noun watched/verb the/article quiet/adjective farm./noun", "target": "adjective", "why": "Large is size and gray is color, so large comes first." },
+        { "type": "find", "ask": "Tap every adjective.", "words": "The/article lake/noun looked/verb calm/adjective and/conjunction dark/adjective at/preposition dawn./noun", "target": "adjective", "photo": "lake", "why": "Looked works like a being verb here. Calm and dark describe the lake." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "Three/adjective hungry/adjective goats/noun ate/verb my new/adjective hat./noun", "jobs": ["noun", "verb", "adjective"], "why": "Three and hungry describe the goats. New describes the hat." },
+        { "type": "build", "ask": "Stack the adjectives in the order that sounds right.", "words": "He/pronoun found/verb a/article small/adjective old/adjective wooden/adjective box./noun", "why": "Size, then age, then material." },
+        { "type": "build", "ask": "Stack the adjectives in the order that sounds right.", "words": "They/pronoun live/verb in/preposition a/article beautiful/adjective little/adjective white/adjective house./noun", "why": "Opinion, then size, then color." },
+        { "type": "fix", "ask": "The adjective has the wrong ending. Tap it and fix it.", "wrong": "This trail is steepest than the other one.", "right": "This trail is steeper than the other one.", "job": "adjective", "why": "Than compares 2 things, so use er." },
+        { "type": "fix", "ask": "The adjective has the wrong form. Tap it and fix it.", "wrong": "That was the baddest storm of the year.", "right": "That was the worst storm of the year.", "job": "adjective", "why": "Bad, worse, worst. Bad does not take er or est." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "A/article strange/adjective little/adjective green/adjective frog/noun blinked/verb at/preposition me./pronoun", "photo": "frog" },
+        { "type": "make", "ask": "Describe something in this room. Stack 2 adjectives in front of the noun.", "target": "adjective", "count": 2, "min": 6 },
+        { "type": "teach", "ask": "What order do adjectives go in? Tell someone out loud.", "say": "Opinion, size, age, color, then material. For example, a lovely small old blue wool hat." }
+      ]
+    },
+    {
+      "title": "Commas between adjectives",
+      "rule": "Put a comma between 2 adjectives when you could swap them or say and between them. If you cannot, leave the comma out.",
+      "show": "It/pronoun was/verb a/article long,/adjective difficult/adjective climb./noun",
+      "items": [
+        { "type": "find", "ask": "Tap every adjective.", "words": "The/article narrow,/adjective winding/adjective road/noun led/verb to/preposition an/article abandoned/adjective mill./noun", "target": "adjective", "why": "Narrow and winding could swap places, so a comma goes between them." },
+        { "type": "find", "ask": "Tap every adjective.", "words": "Several/adjective exhausted/adjective hikers/noun were/verb grateful/adjective for/preposition the/article shade./noun", "target": "adjective", "why": "You would not say exhausted several hikers, so there is no comma." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "The/article stubborn,/adjective clever/adjective goat/noun opened/verb the/article heavy/adjective gate./noun", "jobs": ["noun", "verb", "adjective"], "why": "Stubborn and clever both describe the goat, and they could swap." },
+        { "type": "build", "ask": "Build the sentence. You will not need every word.", "words": "She/pronoun gave/verb a/article clear,/adjective honest/adjective answer./noun", "extra": ["honestly/adverb"], "why": "Clear and honest answer sounds right, so the comma belongs." },
+        { "type": "build", "ask": "Build the sentence. Think about the comma.", "words": "He/pronoun carried/verb two/adjective heavy/adjective leather/adjective bags./noun", "extra": ["heavy,/adjective"], "why": "You would not say leather heavy bags, so no comma goes between them." },
+        { "type": "fix", "ask": "A comma is missing. Tap the word before it and fix it.", "wrong": "It was a cold rainy night.", "right": "It was a cold, rainy night.", "job": "adjective", "why": "Cold and rainy night sounds right, so use a comma." },
+        { "type": "fix", "ask": "A comma does not belong. Tap its word and fix it.", "wrong": "We sat under a large, oak tree.", "right": "We sat under a large oak tree.", "job": "adjective", "why": "You would not say oak large tree, so leave the comma out." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "A/article thin,/adjective nervous/adjective man/noun read/verb the/article old/adjective brass/adjective sign./noun" },
+        { "type": "make", "ask": "Describe a place you have been. Use 2 adjectives with a comma between them.", "target": "adjective", "count": 2, "min": 7, "has": "," },
+        { "type": "teach", "ask": "When does a comma go between 2 adjectives? Tell someone out loud.", "say": "Use a comma when you could swap the 2 adjectives or say and between them. If that sounds wrong, leave the comma out." }
+      ]
+    }
+  ]
+}

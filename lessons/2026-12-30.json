@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-30",
+  "idea": "Capitals and marks",
+  "strand": "marks",
+  "paints": "mark",
+  "buildsOn": ["2026-12-28"],
+  "levels": [
+    {
+      "title": "Start big and end with a mark",
+      "rule": "A sentence starts with a capital letter. It ends with a period, a question mark or an exclamation point.",
+      "show": "The/capital fish/noun swims/verb ./mark",
+      "items": [
+        { "type": "find", "ask": "Tap the word with a capital letter.", "words": "The/capital dog is happy ./mark", "target": "capital", "photo": "dog", "why": "The first word starts with a capital letter." },
+        { "type": "find", "ask": "Tap the mark at the end.", "words": "Can/capital a duck swim ?/mark", "target": "mark", "photo": "swim", "why": "This sentence asks, so it ends with a question mark." },
+        { "type": "paint", "ask": "Does the word name something, or do something?", "words": "The/article hen/noun eats/verb corn./noun", "jobs": ["noun", "verb"], "photo": "hen", "why": "Hen and corn are nouns. Eats is the verb." },
+        { "type": "build", "ask": "Put the capital first and the mark last.", "words": "The/capital moth/noun is/verb brown/adjective ./mark", "extra": ["the"], "photo": "moth", "why": "The first word needs the capital T." },
+        { "type": "build", "ask": "Build a question about the picture.", "words": "Is/capital it a cake/noun ?/mark", "extra": ["./mark"], "photo": "cake", "why": "A question ends with a question mark." },
+        { "type": "fix", "ask": "The first word is wrong. Tap it.", "wrong": "the kite is up high.", "right": "The kite is up high.", "job": "capital", "choices": ["THE", "tHe", "The"], "photo": "kite", "why": "Only the first letter is big." },
+        { "type": "fix", "ask": "The end mark is wrong. Tap the last word.", "wrong": "Do you see the sun.", "right": "Do you see the sun?", "job": "mark", "choices": ["sun?", "sun,", "sun"], "photo": "sunset", "why": "This sentence asks, so it needs a question mark." },
+        { "type": "recall", "ask": "Read it. Then cover it and build it again.", "words": "I/capital see/verb a/article nest/noun ./mark", "by": "build", "photo": "nest" },
+        { "type": "make", "ask": "Pick a word to finish your question.", "frame": "Can/capital you see a ___ ?/mark", "bank": ["pig/noun", "cat/noun", "duck/noun", "frog/noun"], "target": "noun" },
+        { "type": "teach", "ask": "How does a sentence start and end? Tell someone out loud.", "say": "It starts with a capital letter and ends with a period, a question mark or an exclamation point." }
+      ]
+    },
+    {
+      "title": "Tell, ask or shout",
+      "rule": "A sentence that tells ends with a period. A sentence that asks ends with a question mark. A sentence with strong feeling ends with an exclamation point.",
+      "show": "Is/capital dinner/noun ready/adjective ?/mark I/capital smell/verb tacos/noun !/mark",
+      "items": [
+        { "type": "find", "ask": "Tap every word with a capital letter. Say why it has one.", "words": "On/capital Monday/capital my friend Ana/capital flew to Denver./capital", "target": "capital", "why": "On starts the sentence. Monday, Ana and Denver are proper nouns." },
+        { "type": "find", "ask": "Tap every end mark.", "words": "Look out !/mark Did it hit you ?/mark I am fine ./mark", "target": "mark", "why": "The first shouts, the second asks and the third tells." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "The/article happy/adjective dog/noun licked/verb my face./noun", "jobs": ["noun", "verb", "adjective"], "photo": "dog", "why": "Happy describes the dog. Licked is what it did." },
+        { "type": "build", "ask": "Build a question.", "words": "Where/capital did you put my keys/noun ?/mark", "extra": ["./mark"], "why": "Where asks something, so it ends with a question mark." },
+        { "type": "build", "ask": "Build a sentence with strong feeling.", "words": "That/capital was the best game/noun ever !/mark", "extra": ["?/mark"], "why": "Strong feeling ends with an exclamation point." },
+        { "type": "fix", "ask": "One word needs a capital letter. Tap it and fix it.", "wrong": "My birthday is in march.", "right": "My birthday is in March.", "job": "capital", "why": "Months are proper nouns." },
+        { "type": "fix", "ask": "The end mark is wrong. Tap its word and fix it.", "wrong": "What time does the library open.", "right": "What time does the library open?", "job": "mark", "why": "What time asks something, so it needs a question mark." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "Did/capital Jamal/capital see the red truck/noun ?/mark" },
+        { "type": "make", "ask": "Write a question for someone in your family.", "target": "capital", "count": 1, "min": 4, "ends": "?" },
+        { "type": "teach", "ask": "What are the 3 end marks, and when do you use each one? Tell someone out loud.", "say": "A period ends a sentence that tells. A question mark ends one that asks. An exclamation point ends one with strong feeling." }
+      ]
+    },
+    {
+      "title": "Marks around what people say",
+      "rule": "Put quotation marks around the exact words someone says. The comma or end mark goes inside them.",
+      "show": "“Wait/mark for me,”/mark said/verb Luis./capital",
+      "items": [
+        { "type": "find", "ask": "Tap the 2 words that touch a quotation mark.", "words": "“Hand/mark me the wrench,”/mark said the plumber.", "target": "mark", "why": "The marks go around the exact words the plumber said." },
+        { "type": "find", "ask": "Tap every word with a capital letter.", "words": "“Where/capital is the map?” asked Nina./capital", "target": "capital", "why": "The first word someone says gets a capital letter, and so does a name." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "The/article nervous/adjective actor/noun forgot/verb his opening/adjective line./noun", "jobs": ["noun", "verb", "adjective"], "why": "Nervous describes the actor. Opening describes the line." },
+        { "type": "build", "ask": "Build the sentence. Think about where the comma goes.", "words": "“Dinner/noun is/verb ready,”/adjective called/verb Dad./noun", "extra": ["ready”,/adjective"], "why": "The comma goes inside the quotation marks." },
+        { "type": "build", "ask": "Build the sentence. Think about where the question mark goes.", "words": "“Did/mark you hear that?”/mark whispered/verb Mia./capital", "extra": ["that”?/mark"], "why": "Mia asked the question, so its mark stays inside with her words." },
+        { "type": "fix", "ask": "One word needs a capital letter. Tap it and fix it.", "wrong": "“can we keep the puppy?” asked Eli.", "right": "“Can we keep the puppy?” asked Eli.", "job": "capital", "also": ["Can"], "why": "The first word someone says starts with a capital letter." },
+        { "type": "fix", "ask": "A comma is missing. Tap the word before it and fix it.", "wrong": "“I finished my book” said Omar.", "right": "“I finished my book,” said Omar.", "job": "mark", "why": "A comma goes after the spoken words, inside the marks." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "“Watch/mark your step,”/mark warned/verb the guide." },
+        { "type": "make", "ask": "Write something a family member said. Put quotation marks around their exact words. Then tap the verb that tells how they said it.", "target": "verb", "count": 1, "min": 5, "has": "\"" },
+        { "type": "teach", "ask": "Where do quotation marks go, and where does the comma go? Tell someone out loud.", "say": "Quotation marks go around the exact words someone says. The comma or end mark goes inside them." }
+      ]
+    },
+    {
+      "title": "Semicolons and colons",
+      "rule": "A semicolon joins 2 complete sentences that belong together. A colon comes after a complete sentence and points to what follows.",
+      "show": "The bridge/noun was/verb out;/mark we/pronoun took/verb the ferry./noun",
+      "items": [
+        { "type": "find", "ask": "A semicolon is missing. Tap the word it belongs after.", "words": "The first half was slow/mark the second half was thrilling.", "target": "mark", "why": "The first half was slow. The second half was thrilling. Both can stand alone." },
+        { "type": "find", "ask": "A colon is missing. Tap the word it belongs after.", "words": "The recipe needs three things/mark flour, butter and salt.", "target": "mark", "why": "The recipe needs three things is complete. The colon points to the list." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "The/article weary/adjective crew/noun repaired/verb the/article torn/adjective sail./noun", "jobs": ["noun", "verb", "adjective"], "why": "Weary describes the crew. Torn describes the sail." },
+        { "type": "build", "ask": "Join 2 complete sentences. Think about the mark.", "words": "The museum/noun was/verb closed;/mark we/pronoun explored/verb the park./noun", "extra": ["closed,/mark"], "why": "A comma is too weak to join 2 complete sentences." },
+        { "type": "build", "ask": "Build the sentence. Think about the mark.", "words": "Bring/verb one thing:/mark a flashlight./noun", "extra": ["thing;/mark"], "why": "A flashlight is not a complete sentence, so a semicolon would not work." },
+        { "type": "fix", "ask": "The mark is too weak. Tap its word and use a stronger one.", "wrong": "I wanted to go, my parents said no.", "right": "I wanted to go; my parents said no.", "job": "mark", "why": "Both halves are complete, so a semicolon can join them." },
+        { "type": "fix", "ask": "One mark does not belong. Tap its word and fix it.", "wrong": "My backpack holds: books, pens and snacks.", "right": "My backpack holds books, pens and snacks.", "job": "mark", "why": "My backpack holds is not a complete sentence, so no colon goes after it." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "The sky/noun darkened;/mark the birds/noun went/verb quiet./adjective" },
+        { "type": "make", "ask": "Write 2 short sentences that belong together. Join them with a semicolon. Then tap both verbs.", "target": "verb", "count": 2, "min": 6, "has": ";" },
+        { "type": "teach", "ask": "When do you use a semicolon, and when do you use a colon? Tell someone out loud.", "say": "A semicolon joins 2 complete sentences that belong together. A colon follows a complete sentence and points to a list or an example." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "date": "2027-01-01",
+  "idea": "Pronouns",
+  "strand": "naming",
+  "paints": "pronoun",
+  "buildsOn": ["2026-12-26", "2026-12-28"],
+  "levels": [
+    {
+      "title": "Pronouns stand in for nouns",
+      "rule": "A pronoun is a small word that stands in for a noun, such as he, she, it or they.",
+      "show": "Sam/noun has/verb a/article dog./noun He/pronoun loves/verb it./pronoun",
+      "items": [
+        { "type": "find", "ask": "Tap the pronoun. It stands in for the pig.", "words": "It/pronoun has/verb a/article pink/adjective nose./noun", "target": "pronoun", "photo": "pig", "why": "It stands in for the pig." },
+        { "type": "find", "ask": "Tap the pronoun. It stands in for the ducks.", "words": "They/pronoun walk/verb by/preposition the/article water./noun", "target": "pronoun", "photo": "duck", "why": "They means more than 1." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "She/pronoun sees/verb the/article rabbit./noun", "jobs": ["noun", "verb", "pronoun"], "photo": "rabbit", "why": "She is a pronoun. It stands in for a name." },
+        { "type": "build", "ask": "Build a sentence about the picture.", "words": "It/pronoun is/verb a/article big/adjective ship./noun", "photo": "ship", "why": "It stands in for the ship." },
+        { "type": "build", "ask": "Build a sentence about the man. You will not need every word.", "words": "He/pronoun makes/verb a/article cake./noun", "extra": ["It/pronoun"], "photo": "bake", "why": "He stands in for the man." },
+        { "type": "fix", "ask": "The pronoun is wrong. Tap it.", "wrong": "Mom is tired. He wants to rest.", "right": "Mom is tired. She wants to rest.", "job": "pronoun", "choices": ["It", "She", "They"], "why": "She stands in for Mom." },
+        { "type": "fix", "ask": "The pronoun is wrong. Tap it.", "wrong": "The kite is up. She is high.", "right": "The kite is up. It is high.", "job": "pronoun", "choices": ["It", "He", "They"], "photo": "kite", "why": "It stands in for a thing." },
+        { "type": "recall", "ask": "Read it. Then cover it and build it again.", "words": "We/pronoun see/verb a/article rainbow./noun", "by": "build", "photo": "rainbow" },
+        { "type": "make", "ask": "Pick a pronoun to start your sentence.", "frame": "___ can run/verb very fast./adverb", "bank": ["I/pronoun", "We/pronoun", "She/pronoun", "He/pronoun"], "target": "pronoun" },
+        { "type": "teach", "ask": "What does a pronoun do? Tell someone out loud.", "say": "A pronoun stands in for a noun, so you do not have to say the name again." }
+      ]
+    },
+    {
+      "title": "I or me, they or them",
+      "rule": "Use I, he, she, we and they for who does the action. Use me, him, her, us and them for who the action happens to.",
+      "show": "She/pronoun threw/verb him/pronoun the/article ball./noun",
+      "items": [
+        { "type": "find", "ask": "Tap every pronoun.", "words": "They/pronoun gave/verb us/pronoun fresh/adjective bread./noun", "target": "pronoun", "why": "They did the giving. Us got the bread." },
+        { "type": "find", "ask": "Tap every pronoun.", "words": "I/pronoun called/verb her,/pronoun but/conjunction she/pronoun was/verb busy./adjective", "target": "pronoun", "why": "She does the action. Her has the action done to it." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "He/pronoun drew/verb a/article map/noun for/preposition them./pronoun", "jobs": ["noun", "verb", "pronoun"], "why": "He does the drawing. Them comes after for." },
+        { "type": "build", "ask": "Build the sentence. You will not need every word.", "words": "We/pronoun sent/verb them/pronoun a/article card./noun", "extra": ["they/pronoun"], "why": "The card went to them, so use them, not they." },
+        { "type": "build", "ask": "Build the sentence. You will not need every word.", "words": "She/pronoun sat/verb beside/preposition me./pronoun", "extra": ["I./pronoun"], "why": "After beside, use me, not I." },
+        { "type": "fix", "ask": "The pronoun is wrong. Tap it and fix it.", "wrong": "Him and Leo are brothers.", "right": "He and Leo are brothers.", "job": "pronoun", "why": "Take Leo out. You would say he is, not him is." },
+        { "type": "fix", "ask": "The pronoun is wrong. Tap it and fix it.", "wrong": "Grandpa took my sister and I fishing.", "right": "Grandpa took my sister and me fishing.", "job": "pronoun", "why": "Take your sister out. You would say Grandpa took me fishing." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "They/pronoun asked/verb us/pronoun to help him./pronoun" },
+        { "type": "make", "ask": "Write about something you did with a friend. Use 2 pronouns.", "target": "pronoun", "count": 2, "min": 5 },
+        { "type": "teach", "ask": "When do you use I, and when do you use me? Tell someone out loud.", "say": "Use I when you do the action, as in I helped Leo. Use me when it happens to you, as in Leo helped me." }
+      ]
+    },
+    {
+      "title": "Make the pronoun clear",
+      "rule": "A pronoun must point to 1 clear noun. If it could mean 2 people, use the name instead.",
+      "show": "When Ava/noun got/verb lost,/adjective she/pronoun called/verb Mia./noun",
+      "items": [
+        { "type": "find", "ask": "Tap every pronoun.", "words": "The/article neighbors/noun said/verb they/pronoun would/verb lend/verb us/pronoun a/article ladder./noun", "target": "pronoun", "why": "They points back to neighbors. Us is the family who needs a ladder." },
+        { "type": "find", "ask": "One word is not clear. It could mean 2 people. Tap it.", "words": "Ben told Jack that he/pronoun won the prize.", "target": "pronoun", "why": "He could be Ben or Jack. Use the name instead." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "We/pronoun painted/verb the/article old/adjective shed,/noun and/conjunction it/pronoun looks/verb great./adjective", "jobs": ["noun", "pronoun", "adjective"], "why": "It points back to shed." },
+        { "type": "build", "ask": "Build the sentence. The pronoun must match its noun.", "words": "When the/article puppy/noun barks,/verb it/pronoun wants/verb food./noun", "also": ["When it barks, the puppy wants food."], "extra": ["they/pronoun"], "why": "Puppy is 1 animal, so use it." },
+        { "type": "build", "ask": "Build the sentence. The pronoun must match its noun.", "words": "The/article twins/noun said/verb they/pronoun were/verb hungry./adjective", "extra": ["he/pronoun"], "why": "Twins means 2 people, so use they." },
+        { "type": "fix", "ask": "The pronoun does not match its noun. Tap it and fix it.", "wrong": "I love this song because they makes me happy.", "right": "I love this song because it makes me happy.", "job": "pronoun", "why": "Song is 1 thing, so use it." },
+        { "type": "fix", "ask": "One word does not match the cats. Tap it and fix it.", "wrong": "The cats finished its milk.", "right": "The cats finished their milk.", "job": "pronoun", "also": ["the"], "why": "Cats means more than 1, so use their." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "If you/pronoun see/verb the/article twins,/noun wave/verb to/preposition them./pronoun" },
+        { "type": "make", "ask": "Write about 2 people without mixing them up. Use a name and a pronoun.", "target": "pronoun", "count": 1, "min": 7 },
+        { "type": "teach", "ask": "What makes a pronoun clear? Tell someone out loud.", "say": "You can point to the 1 noun it stands for. If it could mean 2 people, use the name instead." }
+      ]
+    },
+    {
+      "title": "Who and whom",
+      "rule": "Use who for the one who does the action. Use whom for the one it is done to, or after a preposition. If he fits, use who. If him fits, use whom.",
+      "show": "For/preposition whom/pronoun did/verb you/pronoun bake/verb the/article cake?/noun",
+      "items": [
+        { "type": "find", "ask": "Tap every pronoun.", "words": "Who/pronoun told/verb you/pronoun about/preposition the/article concert?/noun", "target": "pronoun", "why": "He told you fits, so who is right." },
+        { "type": "find", "ask": "Tap every pronoun.", "words": "To/preposition whom/pronoun should/verb we/pronoun send/verb the/article invitation?/noun", "target": "pronoun", "why": "We should send it to him, so whom is right." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "Nobody/pronoun knows/verb who/pronoun left/verb the/article package./noun", "jobs": ["noun", "verb", "pronoun"], "why": "Nobody and who are both pronouns. He left the package fits, so who is right." },
+        { "type": "build", "ask": "Build the sentence. Choose who or whom.", "words": "The/article coach/noun whom/pronoun we/pronoun admire/verb is/verb retiring./verb", "extra": ["who/pronoun"], "why": "We admire him, so use whom." },
+        { "type": "build", "ask": "Build the sentence. Choose who or whom.", "words": "Who/pronoun wants/verb the/article last/adjective slice?/noun", "extra": ["Whom/pronoun"], "why": "He wants the last slice, so use who." },
+        { "type": "fix", "ask": "The pronoun is wrong. Tap it and fix it.", "wrong": "With who are you riding home?", "right": "With whom are you riding home?", "job": "pronoun", "why": "With is a preposition. You ride with him, so use whom." },
+        { "type": "fix", "ask": "The pronoun is wrong. Tap it and fix it.", "wrong": "Whom is knocking at the door?", "right": "Who is knocking at the door?", "job": "pronoun", "why": "He is knocking, so use who." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "The/article person/noun who/pronoun called/verb did/verb not/adverb leave/verb a/article message./noun" },
+        { "type": "make", "ask": "Write a question that uses who.", "target": "pronoun", "count": 1, "min": 4, "use": ["who"], "ends": "?" },
+        { "type": "teach", "ask": "How do you choose between who and whom? Tell someone out loud.", "say": "Try he and him. If he fits, use who. If him fits, use whom." }
+      ]
+    }
+  ]
+}

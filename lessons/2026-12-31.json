@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-31",
+  "idea": "Past, present and future",
+  "strand": "doing",
+  "paints": "verb",
+  "buildsOn": ["2026-12-27"],
+  "levels": [
+    {
+      "title": "Now and before",
+      "rule": "A verb can tell about now or about before. Add ed to many verbs to tell about before.",
+      "show": "Yesterday/adverb I/pronoun jumped./verb",
+      "items": [
+        { "type": "find", "ask": "Tap the verb. It tells about now.", "words": "Today/adverb I/pronoun play/verb outside./adverb", "target": "verb", "why": "Play tells about now." },
+        { "type": "find", "ask": "Tap the verb. It tells about before.", "words": "Yesterday/adverb I/pronoun played/verb inside./adverb", "target": "verb", "why": "Played has ed. It tells about before." },
+        { "type": "paint", "ask": "Does the word name something, or do something?", "words": "The/article girl/noun kicked/verb the/article ball./noun", "jobs": ["noun", "verb"], "why": "Kicked is what she did. Girl and ball are nouns." },
+        { "type": "build", "ask": "Build a sentence about the picture.", "words": "Last night/noun it/pronoun rained./verb", "photo": "rain", "why": "Rained tells about before." },
+        { "type": "build", "ask": "Build a sentence about before. You will not need every word.", "words": "We/pronoun baked/verb a/article cake./noun", "extra": ["bake/verb"], "photo": "cake", "why": "Baked has ed. The cake is done." },
+        { "type": "fix", "ask": "The verb should tell about before. Tap it.", "wrong": "Yesterday I walk to the park.", "right": "Yesterday I walked to the park.", "job": "verb", "choices": ["walks", "walked", "walking"], "why": "Yesterday was before, so add ed." },
+        { "type": "fix", "ask": "The verb should tell about before. Tap it.", "wrong": "Last week we jump in the lake.", "right": "Last week we jumped in the lake.", "job": "verb", "choices": ["jumped", "jumps", "jumping"], "photo": "lake", "why": "Last week was before, so add ed." },
+        { "type": "recall", "ask": "Read it. Then cover it and build it again.", "words": "Yesterday/adverb the/article dog/noun barked./verb", "by": "build" },
+        { "type": "make", "ask": "What did you do yesterday? Pick a verb.", "frame": "Yesterday/adverb I/pronoun ___", "bank": ["played./verb", "jumped./verb", "painted./verb", "cooked./verb"], "target": "verb" },
+        { "type": "teach", "ask": "How can a verb tell about before? Tell someone out loud.", "say": "Many verbs add ed to tell about before. Jump tells about now. Jumped tells about before." }
+      ]
+    },
+    {
+      "title": "Past, present and future",
+      "rule": "Past tells what already happened. Present tells what happens now. Future tells what will happen, and it uses will.",
+      "show": "Today/adverb I/pronoun plant/verb seeds./noun Soon/adverb they/pronoun will/verb grow./verb",
+      "items": [
+        { "type": "find", "ask": "Tap the past verb.", "words": "The/article boys/noun washed/verb the/article muddy/adjective dog./noun", "target": "verb", "why": "Washed tells what already happened." },
+        { "type": "find", "ask": "Tap both words in the future verb.", "words": "Our class/noun will/verb visit/verb the/article zoo/noun tomorrow./adverb", "target": "verb", "why": "Will visit tells what has not happened yet." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "A/article loud/adjective truck/noun passed/verb our house./noun", "jobs": ["noun", "verb", "adjective"], "why": "Loud describes the truck. Passed is a past verb." },
+        { "type": "build", "ask": "Build a sentence about the future.", "words": "Tomorrow/adverb we/pronoun will/verb make/verb pancakes./noun", "extra": ["made/verb"], "why": "Tomorrow has not happened, so use will make." },
+        { "type": "build", "ask": "Build a sentence about the past.", "words": "Last summer/noun we/pronoun swam/verb every day./noun", "extra": ["swim/verb"], "why": "Swim changes to swam. It does not take ed." },
+        { "type": "fix", "ask": "The past verb is wrong. Tap it and fix it.", "wrong": "Yesterday I goed to the store.", "right": "Yesterday I went to the store.", "job": "verb", "why": "Go changes to went. It does not take ed." },
+        { "type": "fix", "ask": "The past verb is wrong. Tap it and fix it.", "wrong": "Last night Mom maked soup.", "right": "Last night Mom made soup.", "job": "verb", "why": "Make changes to made. It does not take ed." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "We/pronoun will/verb see/verb the/article parade/noun tomorrow./adverb" },
+        { "type": "make", "ask": "Write about something you did last week. Use a past verb.", "target": "verb", "count": 1, "min": 5 },
+        { "type": "teach", "ask": "What are the 3 times a verb can tell about? Tell someone out loud.", "say": "Past already happened. Present happens now. Future will happen, and it uses will." }
+      ]
+    },
+    {
+      "title": "Keep the time the same",
+      "rule": "Keep your verbs in the same time unless the time really changes.",
+      "show": "She/pronoun opened/verb the/article door/noun and/conjunction smiled./verb",
+      "items": [
+        { "type": "find", "ask": "Tap both past verbs.", "words": "The/article runner/noun tripped/verb but/conjunction finished/verb the/article race./noun", "target": "verb", "why": "Tripped and finished are both past, so the time stays the same." },
+        { "type": "find", "ask": "One verb is in the wrong time. Tap it.", "words": "Grandpa told a story while we eat/verb popcorn.", "target": "verb", "why": "Told is past, so eat should be ate." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "The/article curious/adjective toddler/noun touched/verb the/article wet/adjective paint./noun", "jobs": ["noun", "verb", "adjective"], "why": "Paint is a thing here, so it is a noun." },
+        { "type": "build", "ask": "Keep both verbs in the past.", "words": "The/article phone/noun rang,/verb and/conjunction Dad/noun answered/verb it./pronoun", "extra": ["answers/verb"], "why": "Rang is past, so answered is past too." },
+        { "type": "build", "ask": "Keep both verbs in the present.", "words": "When the/article bell/noun rings,/verb we/pronoun line/verb up./adverb", "extra": ["lined/verb"], "why": "Rings is present, so line is present too." },
+        { "type": "fix", "ask": "One verb jumps to a different time. Tap it and fix it.", "wrong": "We packed the car and drive to the beach.", "right": "We packed the car and drove to the beach.", "job": "verb", "why": "Packed is past, so use drove." },
+        { "type": "fix", "ask": "One verb jumps to a different time. Tap it and fix it.", "wrong": "Every morning she wakes up and made her bed.", "right": "Every morning she wakes up and makes her bed.", "job": "verb", "why": "Every morning and wakes tell about the present, so use makes." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "He/pronoun grabbed/verb his coat/noun and/conjunction ran/verb outside./adverb" },
+        { "type": "make", "ask": "Write about this morning. Use 2 verbs in the same time.", "target": "verb", "count": 2, "min": 7 },
+        { "type": "teach", "ask": "Why should verbs stay in the same time? Tell someone out loud.", "say": "If the time jumps for no reason, the reader gets lost. Change the time only when the time really changes." }
+      ]
+    },
+    {
+      "title": "The perfect tenses",
+      "rule": "Perfect verbs use have, has or had. Has finished connects the past to now. Had finished happened before something else in the past.",
+      "show": "The/article train/noun had/verb left/verb before we/pronoun arrived./verb",
+      "items": [
+        { "type": "find", "ask": "Two things happened. Tap the 2 words in the verb that happened first.", "words": "The guests had/verb eaten/verb before Nora came home.", "target": "verb", "why": "Had eaten came first. Came is the later event." },
+        { "type": "find", "ask": "Tap the whole verb. It connects the past to now.", "words": "My family/noun has/verb lived/verb in/preposition Texas/noun since/preposition 2019./noun", "target": "verb", "why": "Has lived means they still live there." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "The/article patient/adjective nurse/noun has/verb helped/verb many/adjective families./noun", "jobs": ["noun", "verb", "adjective"], "why": "Has helped is 1 verb. Patient is an adjective here." },
+        { "type": "build", "ask": "Build the sentence. You will not need every word.", "words": "By/preposition noon/noun yesterday,/noun the/article snow/noun had/verb melted./verb", "extra": ["has/verb"], "why": "It happened before a time in the past, so use had." },
+        { "type": "build", "ask": "Build the sentence. You will not need every word.", "words": "I/pronoun have/verb never/adverb seen/verb the/article ocean./noun", "extra": ["saw/verb"], "why": "With have, use seen, not saw." },
+        { "type": "fix", "ask": "The verb has the wrong form. Tap the word and fix it.", "wrong": "She has went to that camp twice.", "right": "She has gone to that camp twice.", "job": "verb", "also": ["been"], "why": "Went stands alone. With has, use gone." },
+        { "type": "fix", "ask": "The helper is wrong. Tap it and fix it.", "wrong": "When we got there, the movie has already started.", "right": "When we got there, the movie had already started.", "job": "verb", "why": "The movie started before another past event, so use had." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "They/pronoun had/verb known/verb each other for/preposition years./noun" },
+        { "type": "make", "ask": "Write about 2 things in the past. Use had for the one that happened first.", "target": "verb", "count": 2, "min": 8, "use": ["had"] },
+        { "type": "teach", "ask": "What is the difference between has finished and had finished? Tell someone out loud.", "say": "Has finished connects the past to now. Had finished means it was done before something else in the past." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+name: Publish
+
+# Runs when a lesson or the page changes. Nothing here runs on a timer.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run check
+      - run: npm test
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write # saves new recordings on the voice branch
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: voice
+          path: voice
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Find lines with no recording
+        id: lines
+        run: |
+          node scripts/missing-voice.mjs > missing.json
+          echo "count=$(node -p "require('./missing.json').length")" >> "$GITHUB_OUTPUT"
+
+      # The recordings are a nice extra. If any of this fails, the lesson still goes out with the device's own voice.
+      - uses: actions/setup-python@v5
+        if: steps.lines.outputs.count != '0'
+        continue-on-error: true
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/voice/requirements.txt
+      - uses: actions/cache@v4
+        if: steps.lines.outputs.count != '0'
+        continue-on-error: true
+        with:
+          path: kokoro.onnx
+          key: kokoro-fbae9257
+      - name: Record the new lines
+        if: steps.lines.outputs.count != '0'
+        continue-on-error: true
+        timeout-minutes: 25
+        run: |
+          pip install -q --no-deps misaki==0.9.4
+          pip install -q -r scripts/voice/requirements.txt
+          [ -f kokoro.onnx ] || curl -fsSL --retry 3 -o kokoro.onnx https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/onnx/model_quantized.onnx
+          python scripts/render-voice.py missing.json --model kokoro.onnx --out voice --workers 4
+      - name: Save the recordings
+        if: steps.lines.outputs.count != '0'
+        continue-on-error: true
+        working-directory: voice
+        run: |
+          rm -f ./*.part
+          git add ./*.mp3
+          git diff --cached --quiet && exit 0
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git commit -qm "Record new lesson lines"
+          git push -q origin HEAD:voice
+
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4

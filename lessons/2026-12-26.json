@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-26",
+  "idea": "Nouns",
+  "strand": "naming",
+  "paints": "noun",
+  "buildsOn": [],
+  "levels": [
+    {
+      "title": "Nouns name things",
+      "rule": "A noun is a word that names a person, an animal, a place or a thing.",
+      "show": "The/article dog/noun sees/verb a/article cat./noun",
+      "items": [
+        { "type": "find", "ask": "Tap the noun. It names an animal.", "words": "The/article dog/noun sat./verb", "target": "noun", "photo": "sit", "why": "Dog is a noun. It names an animal." },
+        { "type": "find", "ask": "Tap every noun.", "words": "A/article hen/noun is/verb on/preposition the/article grass./noun", "target": "noun", "photo": "hen", "why": "Hen names an animal. Grass names a thing." },
+        { "type": "paint", "ask": "Does the word name something, or do something?", "words": "Cats/noun nap/verb and/conjunction dogs/noun dig./verb", "jobs": ["noun", "verb"], "why": "Cats and dogs are names. Nap and dig are things they do." },
+        { "type": "build", "ask": "Build a sentence about the picture.", "words": "The/article frog/noun is/verb on/preposition a/article leaf./noun", "photo": "frog", "why": "Frog and leaf are the nouns." },
+        { "type": "build", "ask": "Build a sentence about the picture. You will not need every word.", "words": "The/article bird/noun is/verb in/preposition the/article snow./noun", "extra": ["fish/noun"], "photo": "bird", "why": "The noun has to match the picture. This is a bird." },
+        { "type": "fix", "ask": "One noun does not match the picture. Tap it.", "wrong": "I see a cat.", "right": "I see a pig.", "job": "noun", "choices": ["bus.", "pig.", "sun."], "photo": "pig", "why": "Pig is the noun that names this animal." },
+        { "type": "fix", "ask": "One noun does not match the picture. Tap it.", "wrong": "The eggs are in the truck.", "right": "The eggs are in the nest.", "job": "noun", "choices": ["cup.", "hat.", "nest."], "photo": "nest", "why": "Nest is the noun that names this place." },
+        { "type": "recall", "ask": "Read it. Then cover it and build it again.", "words": "The/article hat/noun is/verb in/preposition the/article grass./noun", "by": "build", "photo": "hat" },
+        { "type": "make", "ask": "Pick a noun to finish your sentence.", "frame": "I/pronoun see/verb a/article ___", "bank": ["dog./noun", "kite./noun", "bus./noun", "cake./noun"], "target": "noun" },
+        { "type": "teach", "ask": "What does a noun do? Tell someone out loud.", "say": "A noun names a person, an animal, a place or a thing." }
+      ]
+    },
+    {
+      "title": "Common and proper nouns",
+      "rule": "A common noun names any person, place or thing. A proper noun names one special one, so it starts with a capital letter.",
+      "show": "My sister/noun Rosa/noun feeds/verb our cat/noun Biscuit./noun",
+      "items": [
+        { "type": "find", "ask": "Tap every noun.", "words": "The/article baker/noun put/verb a/article cake/noun on/preposition the/article table./noun", "target": "noun", "photo": "bake", "why": "Baker is a person. Cake and table are things. All 3 are common nouns." },
+        { "type": "find", "ask": "Tap only the proper nouns. They name one special person or place.", "words": "Max/noun rode/verb a/article train in/preposition Texas./noun", "target": "noun", "photo": "train", "why": "Max is one special person. Texas is one special place. Train could be any train." },
+        { "type": "paint", "ask": "Is each word a noun or a verb?", "words": "The/article boy/noun throws/verb a/article ball./noun", "jobs": ["noun", "verb"], "why": "Boy and ball are names. Throws is what he does." },
+        { "type": "build", "ask": "Build the sentence. Watch for the dog's name.", "words": "Our dog/noun Pepper/noun hid/verb the/article shoe./noun", "extra": ["pepper/noun"], "why": "Pepper is the name of one dog, so it needs a capital letter." },
+        { "type": "build", "ask": "Build the sentence. You will not need every word.", "words": "Grandma/noun took/verb Leo/noun to/preposition the/article lake./noun", "also": ["Leo took Grandma to the lake."], "extra": ["Lake./noun"], "photo": "lake", "why": "The lake could be any lake, so it stays lowercase." },
+        { "type": "fix", "ask": "One noun needs fixing. Tap it and type it the right way.", "wrong": "We met maria at the park.", "right": "We met Maria at the park.", "job": "noun", "why": "Maria names one special person. Proper nouns start with a capital letter." },
+        { "type": "fix", "ask": "One noun needs fixing. Tap it and type it the right way.", "wrong": "My Brother has a red bike.", "right": "My brother has a red bike.", "job": "noun", "photo": "bike", "why": "Brother could be any brother. Common nouns stay lowercase inside a sentence." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "Sam/noun saw/verb a/article frog/noun in/preposition Ohio./noun" },
+        { "type": "make", "ask": "Write a sentence about someone you know. Use their name and 1 more noun.", "target": "noun", "count": 2, "min": 4 },
+        { "type": "teach", "ask": "What is the difference between a common noun and a proper noun? Tell someone out loud.", "say": "A common noun names any person, place or thing. A proper noun names one special one and starts with a capital letter." }
+      ]
+    },
+    {
+      "title": "Nouns you cannot touch",
+      "rule": "A concrete noun names something you can see, hear, smell, taste or touch. An abstract noun names an idea or a feeling, such as courage or luck.",
+      "show": "Her courage/noun surprised/verb the/article whole/adjective team./noun",
+      "items": [
+        { "type": "find", "ask": "Tap every noun.", "words": "The/article kindness/noun of/preposition a/article stranger/noun changed/verb my day./noun", "target": "noun", "why": "Stranger is a person. Kindness is an idea. Day is a stretch of time. All 3 are names." },
+        { "type": "find", "ask": "Tap only the abstract nouns.", "words": "Luck/noun helped/verb but/conjunction patience/noun filled/verb the/article basket with/preposition fish.", "target": "noun", "why": "You can touch a basket and a fish. You cannot touch luck or patience." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "The/article storm/noun broke/verb a/article window./noun", "jobs": ["noun", "verb", "article"], "why": "The and a point to nouns. Storm and window are the nouns they point to." },
+        { "type": "build", "ask": "Build a sentence with 2 abstract nouns.", "words": "Honesty/noun builds/verb trust/noun between/preposition friends./noun", "extra": ["trusts/verb"], "why": "Honesty and trust are ideas. Trusts is a verb, so it does not fit after builds." },
+        { "type": "build", "ask": "Build the sentence. You will not need every word.", "words": "Freedom/noun was/verb worth the/article long/adjective journey./noun", "extra": ["Free/adjective"], "why": "Free describes. Freedom names the idea." },
+        { "type": "fix", "ask": "One word should be a noun. Tap it and type the noun.", "wrong": "The brave of the firefighter saved us.", "right": "The bravery of the firefighter saved us.", "job": "noun", "also": ["courage"], "why": "Brave describes someone. Bravery names the idea." },
+        { "type": "fix", "ask": "One word should be a noun. Tap it and type the noun.", "wrong": "She felt a deep sad when the movie ended.", "right": "She felt a deep sadness when the movie ended.", "job": "noun", "also": ["sorrow"], "why": "Sad describes. Sadness names the feeling." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "Patience/noun is/verb a/article kind/noun of/preposition strength./noun" },
+        { "type": "make", "ask": "Write about a time someone needed courage. Use 1 abstract noun and 1 concrete noun.", "target": "noun", "count": 2, "min": 6 },
+        { "type": "teach", "ask": "How can you tell an abstract noun from a concrete noun? Tell someone out loud.", "say": "You can see, hear, smell, taste or touch a concrete noun. An abstract noun names an idea or a feeling." }
+      ]
+    },
+    {
+      "title": "When a verb becomes a noun",
+      "rule": "The job decides the part of speech. A word that ends in ing is a noun when it names an activity. That noun is called a gerund.",
+      "show": "Reading/noun opens/verb doors./noun",
+      "items": [
+        { "type": "find", "ask": "Tap every noun.", "words": "Painting/noun the/article fence/noun took/verb all afternoon./noun", "target": "noun", "why": "Painting names the activity that took all afternoon. Here it is a noun." },
+        { "type": "find", "ask": "Tap only the gerund.", "words": "My aunt is running late because baking/noun bread takes patience.", "target": "noun", "why": "Is running is a verb. Baking names an activity, so it is the gerund." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "Skating/noun scares/verb my brother,/noun but/conjunction he/pronoun loves/verb hiking./noun", "jobs": ["noun", "verb"], "why": "Skating and hiking look like verbs, but here they name activities." },
+        { "type": "build", "ask": "Build a sentence that starts with a gerund.", "words": "Practicing/noun every day/noun improved/verb her free/adjective throws./noun", "extra": ["improving/noun"], "why": "Practicing is the subject. Improved is the verb." },
+        { "type": "build", "ask": "Build the sentence. You will not need every word.", "words": "He/pronoun earned/verb money/noun by/preposition mowing/noun lawns./noun", "extra": ["mows/verb"], "why": "A preposition such as by needs a noun after it. Mowing does that job." },
+        { "type": "fix", "ask": "One word has the wrong form. Tap it and fix it.", "wrong": "Cook dinner for 8 people takes planning.", "right": "Cooking dinner for 8 people takes planning.", "job": "noun", "also": ["To cook"], "why": "The sentence needs a noun as its subject. Cooking names the activity." },
+        { "type": "fix", "ask": "One word has the wrong form. Tap it and fix it.", "wrong": "She is afraid of fly in small planes.", "right": "She is afraid of flying in small planes.", "job": "noun", "why": "Of is a preposition, so it needs a noun after it. Flying does that job." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "Listening/noun closely/adverb is/verb harder/adjective than talking./noun" },
+        { "type": "make", "ask": "Start with an activity that ends in ing. Tell why you like it or not.", "target": "noun", "count": 1, "min": 6 },
+        { "type": "teach", "ask": "How can a word that ends in ing be a noun? Tell someone out loud.", "say": "It is a noun when it names an activity. In swimming is fun, swimming is the thing we are talking about, so it does the job of a noun." }
+      ]
+    }
+  ]
+}

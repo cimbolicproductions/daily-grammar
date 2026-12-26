@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-28",
+  "idea": "Sentences",
+  "strand": "sentences",
+  "paints": "subject",
+  "buildsOn": ["2026-12-26", "2026-12-27"],
+  "levels": [
+    {
+      "title": "A sentence has 2 parts",
+      "rule": "A sentence has a naming part and a doing part. The naming part tells who. The doing part tells what they do.",
+      "show": "The/subject pig/subject eats/predicate corn./predicate",
+      "items": [
+        { "type": "find", "ask": "Tap the naming part. Who is it about?", "words": "The/subject cat/subject rests./predicate", "target": "subject", "photo": "cat", "why": "It is about the cat." },
+        { "type": "find", "ask": "Tap the doing part. What does it do?", "words": "The/subject frog/subject sits/predicate still./predicate", "target": "predicate", "photo": "frog", "why": "Sits still is what the frog does." },
+        { "type": "paint", "ask": "Does the word name something, or do something?", "words": "The/article rabbit/noun eats/verb grass./noun", "jobs": ["noun", "verb"], "photo": "rabbit", "why": "Rabbit and grass are nouns. Eats is the verb." },
+        { "type": "build", "ask": "Build a sentence. Put the naming part first.", "words": "The/subject dog/subject sits/predicate down./predicate", "photo": "sit", "why": "The dog is who. Sits down is what it does." },
+        { "type": "build", "ask": "Build a sentence about the picture. You will not need every word.", "words": "The/subject bike/subject is/predicate by/predicate a/predicate tree./predicate", "extra": ["fish/subject"], "photo": "bike", "why": "The sentence is about the bike." },
+        { "type": "fix", "ask": "The naming part is silly. Tap the wrong word.", "wrong": "The cake swims in the tank.", "right": "The fish swims in the tank.", "job": "subject", "choices": ["bus", "hat", "fish"], "photo": "fish", "why": "Now the sentence tells who swims." },
+        { "type": "fix", "ask": "The doing part is silly. Tap the wrong word.", "wrong": "The chick drives in the sun.", "right": "The chick stands in the sun.", "job": "predicate", "choices": ["stands", "reads", "paints"], "photo": "chick", "why": "Now the sentence tells what the chick does." },
+        { "type": "recall", "ask": "Read it. Then cover it and build it again.", "words": "The/subject ship/subject sails/predicate on/predicate the/predicate sea./predicate", "by": "build", "photo": "ship" },
+        { "type": "make", "ask": "Pick who your sentence is about.", "frame": "___ runs/predicate all/predicate the/predicate way/predicate home./predicate", "bank": ["Mom/subject", "Dad/subject", "Max/subject", "Rosa/subject"], "target": "subject" },
+        { "type": "teach", "ask": "What are the 2 parts of a sentence? Tell someone out loud.", "say": "A naming part that tells who, and a doing part that tells what they do." }
+      ]
+    },
+    {
+      "title": "Subject and predicate",
+      "rule": "The subject tells who or what the sentence is about. The predicate tells what the subject does or is.",
+      "show": "My/subject little/subject brother/subject lost/predicate a/predicate tooth./predicate",
+      "items": [
+        { "type": "find", "ask": "Tap the subject. Who or what is it about?", "words": "The/subject yellow/subject bus/subject stopped/predicate at/predicate our/predicate corner./predicate", "target": "subject", "photo": "bus", "why": "The whole subject is the yellow bus." },
+        { "type": "find", "ask": "Tap the predicate. What did they do?", "words": "Three/subject kittens/subject slept/predicate in/predicate a/predicate box./predicate", "target": "predicate", "why": "The predicate starts at the verb slept and goes to the end." },
+        { "type": "paint", "ask": "Name the job each word does.", "words": "The/article farmer/noun fed/verb the/article goats./noun", "jobs": ["noun", "verb", "article"], "why": "Farmer and goats are nouns. Fed is the verb. The points to a noun." },
+        { "type": "build", "ask": "Build the sentence. Put the subject first.", "words": "The/subject old/subject train/subject climbed/predicate the/predicate hill./predicate", "also": ["The train climbed the old hill."], "photo": "train", "why": "The subject is the part before the verb climbed." },
+        { "type": "build", "ask": "Build the sentence. You will not need every word.", "words": "My/subject grandmother/subject grows/predicate tomatoes./predicate", "extra": ["grow/predicate"], "why": "Grandmother means just 1, so the verb is grows." },
+        { "type": "fix", "ask": "This is not a complete sentence yet. Tap the last word and fix the verb.", "wrong": "The man at the store smiling.", "right": "The man at the store smiled.", "job": "predicate", "also": ["smiles."], "why": "Smiling cannot be the verb by itself. Smiled can." },
+        { "type": "fix", "ask": "The subject is wrong. Tap it and fix it.", "wrong": "Me ate the whole pizza.", "right": "I ate the whole pizza.", "job": "subject", "why": "Use I for the subject of a sentence." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "Our/subject dog/subject chases/predicate the/predicate mail/predicate truck./predicate" },
+        { "type": "make", "ask": "Write about an animal. Say who it is, then what it does.", "target": "subject", "count": 1, "min": 4 },
+        { "type": "teach", "ask": "What is a subject, and what is a predicate? Tell someone out loud.", "say": "The subject is who or what the sentence is about. The predicate tells what the subject does or is." }
+      ]
+    },
+    {
+      "title": "Fragments and run-ons",
+      "rule": "A fragment is missing a subject or a complete verb. A run-on pushes 2 sentences together with nothing to join them.",
+      "show": "The/subject canoe/subject tipped,/predicate and/conjunction everyone/subject laughed./predicate",
+      "items": [
+        { "type": "find", "ask": "This sentence has 2 halves. Tap the subject of each half.", "words": "The/subject bell/subject rang,/predicate and/conjunction the/subject hallway/subject filled/predicate with/predicate students./predicate", "target": "subject", "why": "The bell rang. The hallway filled. Each half has its own subject." },
+        { "type": "find", "ask": "Tap the predicate.", "words": "The/subject first/subject snow/subject of/subject winter/subject melted/predicate by/predicate noon./predicate", "target": "predicate", "why": "The subject is long. The predicate starts at the verb melted." },
+        { "type": "paint", "ask": "Is each word a noun or a verb?", "words": "The/article puppy/noun chewed/verb my shoe,/noun and/conjunction Dad/noun laughed./verb", "jobs": ["noun", "verb"], "why": "There are 2 verbs, so there are 2 complete halves." },
+        { "type": "build", "ask": "Join 2 complete ideas. You will not need every word.", "words": "The/subject lights/subject went/predicate out,/predicate so/conjunction we/subject lit/predicate candles./predicate", "extra": ["lighting/predicate"], "why": "A comma and so join the 2 halves." },
+        { "type": "build", "ask": "Build 1 complete sentence. You will not need every word.", "words": "The/subject boy/subject in/subject the/subject blue/subject jacket/subject won/predicate the/predicate race./predicate", "extra": ["winning/predicate"], "also": ["The boy in the jacket won the blue race.", "The blue boy in the jacket won the race."], "why": "Winning would leave a fragment. Won makes it complete." },
+        { "type": "fix", "ask": "This is a fragment. Tap the verb and fix it.", "wrong": "My cousin from Dallas visiting us every summer.", "right": "My cousin from Dallas visits us every summer.", "job": "predicate", "why": "Visiting needs a helper. Visits can stand alone." },
+        { "type": "fix", "ask": "This is a run-on. Change 1 word to join the halves.", "wrong": "The dog barked, then the baby woke up.", "right": "The dog barked, so the baby woke up.", "job": "conjunction", "also": ["and"], "why": "Then cannot join 2 sentences. So and and can." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "The/subject wind/subject howled,/predicate but/conjunction the/subject tent/subject held./predicate" },
+        { "type": "make", "ask": "Write 1 sentence with 2 complete halves. Join them with a comma and a joining word.", "target": "subject", "count": 2, "min": 7, "use": ["and", "but", "so", "or"], "has": "," },
+        { "type": "teach", "ask": "What is the difference between a fragment and a run-on? Tell someone out loud.", "say": "A fragment is missing a subject or a complete verb. A run-on is 2 sentences pushed together with nothing to join them." }
+      ]
+    },
+    {
+      "title": "Main and dependent clauses",
+      "rule": "A main clause can stand alone. A dependent clause has a subject and a verb, but it leans on a main clause.",
+      "show": "Because/dependent the/dependent trail/dependent was/dependent icy,/dependent we/clause turned/clause around./clause",
+      "items": [
+        { "type": "find", "ask": "Tap the main clause. It can stand alone.", "words": "When/dependent the/dependent power/dependent failed,/dependent everyone/clause cheered./clause", "target": "clause", "why": "Everyone cheered is a whole sentence. When the power failed is not." },
+        { "type": "find", "ask": "Tap the dependent clause. It cannot stand alone.", "words": "We/clause waited/clause inside/clause until/dependent the/dependent hail/dependent stopped./dependent", "target": "dependent", "why": "Until the hail stopped leaves you waiting for the rest." },
+        { "type": "paint", "ask": "Can each part stand alone?", "words": "If/dependent it/dependent snows,/dependent the/clause school/clause will/clause close./clause", "jobs": ["clause", "dependent"], "why": "If turns the first part into something that leans." },
+        { "type": "build", "ask": "Start with the dependent clause. You will not need every word.", "words": "Although/dependent the/dependent map/dependent was/dependent old,/dependent it/clause helped./clause", "also": ["Although it was old, the map helped."], "extra": ["helping./clause"], "why": "Helped can stand as a verb. Helping cannot." },
+        { "type": "build", "ask": "Start with the main clause. You will not need every word.", "words": "She/clause packed/clause snacks/clause because/dependent the/dependent hike/dependent was/dependent long./dependent", "extra": ["being/dependent"], "why": "When the dependent clause comes second, it usually needs no comma." },
+        { "type": "fix", "ask": "One mark is wrong. Tap its word and fix it.", "wrong": "Since it was raining; we stayed in.", "right": "Since it was raining, we stayed in.", "job": "mark", "why": "A dependent clause at the start is followed by a comma." },
+        { "type": "fix", "ask": "A comma is too weak here. Tap its word and use a stronger mark.", "wrong": "The trail was steep, we reached the top anyway.", "right": "The trail was steep; we reached the top anyway.", "job": "mark", "why": "Both halves are main clauses. A semicolon can join them. A comma alone cannot." },
+        { "type": "recall", "ask": "Read it. Then cover it and write it from memory.", "words": "After/dependent the/dependent concert/dependent ended,/dependent nobody/clause wanted/clause to/clause leave./clause" },
+        { "type": "make", "ask": "Write a sentence that starts with because, when, if or although. Then tap the words in your main clause.", "target": "clause", "count": 2, "min": 8, "use": ["because", "when", "if", "although"], "has": "," },
+        { "type": "teach", "ask": "How can you tell a main clause from a dependent clause? Tell someone out loud.", "say": "Say it by itself. If it sounds finished, it is a main clause. If it leaves you waiting for more, it is a dependent clause." }
+      ]
+    }
+  ]
+}
