@@ -1,0 +1,441 @@
+{
+  "date": "2027-01-02",
+  "idea": "Adverbs",
+  "strand": "describing",
+  "paints": "adverb",
+  "buildsOn": [
+    "2026-12-27",
+    "2026-12-29"
+  ],
+  "levels": [
+    {
+      "title": "Adverbs tell how",
+      "rule": "An adverb is a word that tells how something happens, such as fast or slowly.",
+      "show": "The/article dog/noun runs/verb fast./adverb",
+      "items": [
+        {
+          "type": "find",
+          "ask": "Tap the adverb. It tells how the dog digs.",
+          "words": "The/article dog/noun digs/verb fast./adverb",
+          "target": "adverb",
+          "photo": "dig",
+          "why": "Fast tells how the dog digs."
+        },
+        {
+          "type": "find",
+          "ask": "Tap the adverb. It tells how the cat naps.",
+          "words": "The/article cat/noun naps/verb quietly./adverb",
+          "target": "adverb",
+          "photo": "cat",
+          "why": "Quietly tells how the cat naps."
+        },
+        {
+          "type": "paint",
+          "ask": "Name the job each word does.",
+          "words": "A/article duck/noun swims/verb slowly./adverb",
+          "jobs": [
+            "noun",
+            "verb",
+            "adverb"
+          ],
+          "photo": "swim",
+          "why": "Slowly tells how the duck swims."
+        },
+        {
+          "type": "build",
+          "ask": "Build a sentence about the picture.",
+          "words": "The/article hen/noun walks/verb slowly./adverb",
+          "photo": "hen",
+          "why": "Slowly tells how the hen walks."
+        },
+        {
+          "type": "build",
+          "ask": "Build a sentence about the picture. You will not need every word.",
+          "words": "The/article fish/noun swims/verb fast./adverb",
+          "extra": [
+            "big/adjective"
+          ],
+          "photo": "fish",
+          "why": "Fast tells how the fish swims."
+        },
+        {
+          "type": "fix",
+          "ask": "The adverb is wrong. Tap it.",
+          "wrong": "The dog runs slow.",
+          "right": "The dog runs slowly.",
+          "job": "adverb",
+          "choices": [
+            "fast.",
+            "slowly.",
+            "loudly."
+          ],
+          "why": "Slowly tells how the dog runs."
+        },
+        {
+          "type": "fix",
+          "ask": "The adverb is wrong. Tap it.",
+          "wrong": "The bird sings quiet.",
+          "right": "The bird sings quietly.",
+          "job": "adverb",
+          "choices": [
+            "quietly.",
+            "loud.",
+            "soft."
+          ],
+          "why": "Quietly tells how the bird sings."
+        },
+        {
+          "type": "recall",
+          "ask": "Read it. Then cover it and build it again.",
+          "words": "The/article rabbit/noun hops/verb quickly./adverb",
+          "by": "build",
+          "photo": "rabbit"
+        },
+        {
+          "type": "make",
+          "ask": "Pick an adverb to finish your sentence.",
+          "frame": "The dog runs ___",
+          "bank": [
+            "fast./adverb",
+            "slowly./adverb",
+            "quickly./adverb",
+            "loudly./adverb"
+          ],
+          "target": "adverb"
+        },
+        {
+          "type": "teach",
+          "ask": "What does an adverb tell? Tell someone out loud.",
+          "say": "An adverb tells how something happens, like fast or slowly."
+        }
+      ]
+    },
+    {
+      "title": "Adverbs tell how, when and where",
+      "rule": "An adverb can tell how, when or where something happens.",
+      "show": "She/pronoun sang/verb softly/adverb outside./adverb",
+      "items": [
+        {
+          "type": "find",
+          "ask": "Tap the adverb. It tells when.",
+          "words": "Birds/noun sing/verb early/adverb in/preposition the/article morning./noun",
+          "target": "adverb",
+          "why": "Early tells when the birds sing."
+        },
+        {
+          "type": "find",
+          "ask": "Tap every adverb.",
+          "words": "The/article children/noun played/verb outside/adverb happily./adverb",
+          "target": "adverb",
+          "why": "Outside tells where. Happily tells how."
+        },
+        {
+          "type": "paint",
+          "ask": "Name the job each word does.",
+          "words": "The/article train/noun arrived/verb late/adverb today./adverb",
+          "jobs": [
+            "noun",
+            "verb",
+            "adverb"
+          ],
+          "why": "Late and today both tell when the train arrived."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence.",
+          "words": "She/pronoun finished/verb her/pronoun work/noun early./adverb",
+          "why": "Early tells when she finished."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence. You will not need every word.",
+          "words": "They/pronoun will/verb meet/verb here/adverb tomorrow./adverb",
+          "extra": [
+            "yesterday./adverb"
+          ],
+          "why": "Here tells where. Tomorrow tells when."
+        },
+        {
+          "type": "fix",
+          "ask": "The adverb is wrong. Tap it and fix it.",
+          "wrong": "She spoke soft during the play.",
+          "right": "She spoke softly during the play.",
+          "job": "adverb",
+          "why": "Softly tells how she spoke."
+        },
+        {
+          "type": "fix",
+          "ask": "The adverb is wrong. Tap it and fix it.",
+          "wrong": "He did the work good.",
+          "right": "He did the work well.",
+          "job": "adverb",
+          "why": "Well tells how he did the work. Good describes a noun."
+        },
+        {
+          "type": "recall",
+          "ask": "Read it. Then cover it and write it from memory.",
+          "words": "The/article ducks/noun swim/verb here/adverb every/adjective morning./noun"
+        },
+        {
+          "type": "make",
+          "ask": "Write about your morning. Use 2 adverbs.",
+          "target": "adverb",
+          "count": 2,
+          "min": 6
+        },
+        {
+          "type": "teach",
+          "ask": "What can an adverb tell? Tell someone out loud.",
+          "say": "An adverb can tell how, when or where something happens."
+        }
+      ]
+    },
+    {
+      "title": "Adverb or adjective",
+      "rule": "An adjective describes a noun. An adverb describes a verb. Many adverbs end in ly, like quickly, but quick is an adjective.",
+      "show": "The/article quick/adjective fox/noun ran/verb quickly./adverb",
+      "items": [
+        {
+          "type": "find",
+          "ask": "Tap the adverb. It describes a verb.",
+          "words": "The/article snail/noun moved/verb slowly/adverb across/preposition the/article path./noun",
+          "target": "adverb",
+          "why": "Slowly describes the verb moved."
+        },
+        {
+          "type": "find",
+          "ask": "Tap the adverb.",
+          "words": "She/pronoun gave/verb a/article quick/adjective answer/noun and/conjunction smiled/verb warmly./adverb",
+          "target": "adverb",
+          "why": "Warmly describes smiled. Quick describes the noun answer, so quick is an adjective."
+        },
+        {
+          "type": "paint",
+          "ask": "Name the job each word does.",
+          "words": "The/article eager/adjective student/noun worked/verb carefully/adverb today./adverb",
+          "jobs": [
+            "noun",
+            "adjective",
+            "adverb"
+          ],
+          "why": "Eager describes the student. Carefully and today describe worked."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence.",
+          "words": "The/article driver/noun stopped/verb suddenly/adverb at/preposition the/article light./noun",
+          "why": "Suddenly describes stopped."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence. You will not need every word.",
+          "words": "He/pronoun was/verb a/article careful/adjective driver/noun and/conjunction drove/verb slowly./adverb",
+          "extra": [
+            "slow/adjective"
+          ],
+          "why": "Slowly describes drove. Slow would describe a noun."
+        },
+        {
+          "type": "fix",
+          "ask": "One word should be an adverb. Tap it and fix it.",
+          "wrong": "The team played good in the final game.",
+          "right": "The team played well in the final game.",
+          "job": "adverb",
+          "why": "Well describes played. Good describes a noun."
+        },
+        {
+          "type": "fix",
+          "ask": "The adverb is wrong. Tap it and fix it.",
+          "wrong": "Drive safe on the wet road.",
+          "right": "Drive safely on the wet road.",
+          "job": "adverb",
+          "why": "Safely describes drive."
+        },
+        {
+          "type": "recall",
+          "ask": "Read it. Then cover it and write it from memory.",
+          "words": "The/article happy/adjective dog/noun barked/verb loudly/adverb at/preposition the/article gate./noun"
+        },
+        {
+          "type": "make",
+          "ask": "Write about a race. Use 1 adverb and tap it.",
+          "target": "adverb",
+          "count": 1,
+          "min": 6
+        },
+        {
+          "type": "teach",
+          "ask": "How do you tell an adverb from an adjective? Tell someone out loud.",
+          "say": "Ask what the word describes. If it describes a noun, it is an adjective. If it describes a verb, it is an adverb."
+        }
+      ]
+    },
+    {
+      "title": "Where only and almost go",
+      "rule": "Only and almost change the whole sentence when they move. Put them right before the word they limit.",
+      "show": "She/pronoun almost/adverb finished/verb the/article whole/adjective puzzle./noun",
+      "items": [
+        {
+          "type": "find",
+          "ask": "Tap the adverb. It limits what the sentence means.",
+          "words": "I/pronoun only/adverb need/verb one/adjective more/adjective page./noun",
+          "target": "adverb",
+          "why": "Only limits the need to 1 more page."
+        },
+        {
+          "type": "find",
+          "ask": "Tap the adverb.",
+          "words": "The/article hikers/noun almost/adverb reached/verb the/article top/noun by/preposition noon./noun",
+          "target": "adverb",
+          "why": "Almost says they were close, but not there yet."
+        },
+        {
+          "type": "paint",
+          "ask": "Name the job each word does.",
+          "words": "He/pronoun nearly/adverb missed/verb the/article early/adjective bus/noun again./adverb",
+          "jobs": [
+            "noun",
+            "verb",
+            "adjective",
+            "adverb"
+          ],
+          "why": "Nearly and again are adverbs. Early describes the bus."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence. Where only goes changes what it means.",
+          "words": "The/article band/noun only/adverb practiced/verb twice/adverb this/adjective week./noun",
+          "why": "Only goes before practiced, so it limits the practice."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence. You will not need every word.",
+          "words": "We/pronoun almost/adverb sold/verb every/adjective ticket/noun before/preposition lunch./noun",
+          "extra": [
+            "tickets/noun"
+          ],
+          "why": "Almost goes before sold. They came close to selling every ticket."
+        },
+        {
+          "type": "fix",
+          "ask": "One adverb changes the meaning. Tap it and fix it.",
+          "wrong": "I almost need 1 dollar to buy the ticket.",
+          "right": "I only need 1 dollar to buy the ticket.",
+          "job": "adverb",
+          "why": "Only says 1 dollar is all you need. Almost would say you do not need it yet."
+        },
+        {
+          "type": "fix",
+          "ask": "This line is from an email. One adverb changes the meaning. Tap it and fix it.",
+          "wrong": "The email almost has 1 mistake in it.",
+          "right": "The email only has 1 mistake in it.",
+          "job": "adverb",
+          "why": "Only limits the mistakes to 1."
+        },
+        {
+          "type": "recall",
+          "ask": "Read it. Then cover it and write it from memory.",
+          "words": "They/pronoun almost/adverb won/verb the/article game/noun last/adjective night./noun"
+        },
+        {
+          "type": "make",
+          "ask": "Write a sentence where only changes the meaning. Use only and tap it.",
+          "target": "adverb",
+          "count": 1,
+          "min": 6,
+          "use": [
+            "only"
+          ]
+        },
+        {
+          "type": "teach",
+          "ask": "Why does it matter where only goes? Tell someone out loud.",
+          "say": "Only limits the word right after it. Moving it changes what the sentence says, so put it before the word you mean to limit."
+        }
+      ]
+    },
+    {
+      "title": "Hedge or commit",
+      "rule": "Writers choose adverbs to show how sure they are. Perhaps hedges, so the claim stays open. Clearly commits, so the claim sounds settled.",
+      "show": "The/article data/noun clearly/adverb shows/verb a/article steady/adjective rise./noun",
+      "items": [
+        {
+          "type": "find",
+          "ask": "Tap the adverb. It shows how sure the writer is.",
+          "words": "Perhaps/adverb the/article new/adjective route/noun will/verb save/verb time./noun",
+          "target": "adverb",
+          "why": "Perhaps hedges. The writer is not sure yet."
+        },
+        {
+          "type": "find",
+          "ask": "Tap the adverb. It shows the writer is sure.",
+          "words": "The/article results/noun clearly/adverb show/verb that/conjunction practice/noun helps/verb memory./noun",
+          "target": "adverb",
+          "why": "Clearly commits. The writer treats the result as settled."
+        },
+        {
+          "type": "paint",
+          "ask": "Name the job each word does.",
+          "words": "A/article careful/adjective reader/noun probably/adverb checks/verb the/article source/noun first./adverb",
+          "jobs": [
+            "noun",
+            "verb",
+            "adverb"
+          ],
+          "why": "Probably hedges a little. First tells when."
+        },
+        {
+          "type": "build",
+          "ask": "Build 1 sentence from 2 short ideas. Join them with because.",
+          "words": "The/article essay/noun was/verb clear/adjective because/conjunction it/pronoun answered/verb the/article question/noun directly./adverb",
+          "why": "Directly describes answered. The because part gives the reason in the same sentence."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence. You will not need every word.",
+          "words": "She/pronoun wrote/verb the/article application/noun carefully/adverb and/conjunction sent/verb it/pronoun early./adverb",
+          "extra": [
+            "careless/adjective"
+          ],
+          "why": "Carefully tells how she wrote. Early tells when she sent it."
+        },
+        {
+          "type": "fix",
+          "ask": "This line is from a job application. One adverb makes a true claim sound false. Tap it and fix it.",
+          "wrong": "I almost worked at a food bank for 2 summers.",
+          "right": "I actually worked at a food bank for 2 summers.",
+          "job": "adverb",
+          "why": "Almost worked means you did not work there. Actually tells it plainly."
+        },
+        {
+          "type": "fix",
+          "ask": "This line is from an email to a coach. One adverb makes the writer sound unsure of a fact. Tap it and fix it.",
+          "wrong": "I perhaps sent the form before the Friday deadline.",
+          "right": "I definitely sent the form before the Friday deadline.",
+          "job": "adverb",
+          "why": "Definitely commits. Perhaps leaves your own action in doubt."
+        },
+        {
+          "type": "recall",
+          "ask": "Read it. Then cover it and write it from memory.",
+          "words": "The/article author/noun perhaps/adverb overstated/verb what/conjunction the/article study/noun showed./verb"
+        },
+        {
+          "type": "make",
+          "ask": "Write 1 true sentence about a plan of yours. Hedge it with perhaps, then tap the adverb.",
+          "target": "adverb",
+          "count": 1,
+          "min": 6,
+          "use": [
+            "perhaps"
+          ]
+        },
+        {
+          "type": "teach",
+          "ask": "When should a writer hedge, and when should a writer commit? Explain it out loud.",
+          "say": "Hedge when the proof is thin or the outcome is not known yet. Commit when the facts are checked and you can stand behind the claim."
+        }
+      ]
+    }
+  ]
+}
