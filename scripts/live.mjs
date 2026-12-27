@@ -14,12 +14,14 @@ const EVERY = 30_000;
 const WAIT = 15 * 60_000;
 
 /** What is missing or different on the site for this lesson. No `wrong` means it is live. `silent` counts lines with no recording. */
-export async function lookLive(lesson, { site = SITE, ask = fetch } = {}) {
+export async function lookLive(lesson, { site = SITE, ask = fetch, rest: pause = 1500 } = {}) {
   const wrong = [];
-  const open = async (file, method = 'GET') => {
-    const answer = await ask(`${site}${file}?now=${Date.now()}`, { method, cache: 'no-store', signal: AbortSignal.timeout(20_000) });
-    if (!answer.ok) throw new Error(`${file || 'the page'} answered ${answer.status}`);
-    return answer;
+  // A busy server or a dropped connection gets 2 more tries. A missing file does not.
+  const open = async (file, method = 'GET', more = 2) => {
+    const answer = await ask(`${site}${file}?now=${Date.now()}`, { method, cache: 'no-store', signal: AbortSignal.timeout(20_000) }).catch((error) => ({ status: error.message }));
+    if (answer.ok) return answer;
+    if (more && !(answer.status < 500)) { await new Promise((next) => setTimeout(next, pause)); return open(file, method, more - 1); }
+    throw new Error(`${file || 'the page'} answered ${answer.status}`);
   };
   const loads = async (files) => {
     const left = [...files];
