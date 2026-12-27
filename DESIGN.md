@@ -12,7 +12,7 @@ A sentence is a train of bare rods. When the learner finds a word's job, the rod
 
 One idea a day, the same idea at all 5 levels, so a family can talk about one thing. Level 5 is for teenagers. It looks and works the same. Only the sentences and the tone grow up.
 
-A lesson is 10 units long, like the hub's "make 10". A unit fills only when the answer was right without a miss. Anything missed comes back at the end, so every finished lesson is mastered.
+A lesson is 10 units long, like the hub's "make 10". A unit fills only when the answer was right without a miss or a hint. Anything missed comes back at the end, so every finished lesson is mastered.
 
 | Units | Step | Medium |
 |---|---|---|
@@ -55,6 +55,8 @@ In the library, a lesson's row is bare wood until it is mastered. Then it shows 
 | Main clause | `#1c1c20` | upright bar, it stands alone |
 | Dependent clause | `#8fd06a` | leaning bar, it leans |
 
+**The legend** is 1 tap away on every screen, from 3 small symbols in the header. It paints all 15 jobs on example words, in 3 groups, and a tapped word reads its rule out loud. It covers the question but never changes it. It never says what a word in the question is.
+
 Purple, orange, green and yellow are the hub's own rods. A color always comes with its symbol, so nobody needs to see color to do a lesson. These colors mean jobs. Never use them for decoration, status or buttons.
 
 ## Shape
@@ -83,6 +85,16 @@ Nunito only, self hosted. 900 for the idea and the words on rods, 650 for senten
 - Buttons press in to 97%.
 - With reduced motion, colors change and nothing moves. There is no confetti, and a miss gets a ring in place of a shake. The bell still rings.
 
+## Help
+
+1 button, in 1 place: **Hint** first, then **Show me**.
+
+- Hint appears after 20 quiet seconds, after 45 busy ones, or right after a miss. No clock is ever shown, and nothing appears in the middle of a tap.
+- A hint makes the question smaller. It never answers it. Wrong words fade, but 1 always stays. In a build, the next word gets a ring. In a fix, the word starts itself. From memory, 1 word is uncovered. For writing and teaching, it gives the example from the lesson.
+- Hints come from the lesson file, so nobody writes them and old lessons have them too.
+- An answer with a hint still rings. The question comes back once at the end, without the hint. The example for questions 9 and 10 costs nothing.
+- Show me shows the whole answer, then clears it so the learner does it.
+
 ## Sound
 
 - **Right rings.** 1 small bell for each right word in a question, a little higher each time, 2 when the question is done, 4 at "You made 10." The page makes the bell itself, so there is no file to load.
@@ -96,4 +108,4 @@ Short sentences a 2nd grader can read. Buttons say what they do. A miss is "Try 
 
 ## Left out on purpose
 
-Accounts, points, streaks, timers, badges, mascots, sounds for a miss, ads, locked lessons, a settings page, emoji, stock illustration, drop shadows, labels above headings.
+Accounts, points, streaks, visible timers, badges, mascots, sounds for a miss, ads, locked lessons, a settings page, emoji, stock illustration, drop shadows, labels above headings.

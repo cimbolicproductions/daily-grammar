@@ -118,7 +118,7 @@ class Player:
                         done += 1
                 self.shot(f"{name}-c")
                 self.fits(name)
-                self.go("That is all of them")
+                self.go("Done")
         elif kind == "teach":
             self.go("I said it")
             self.shot(f"{name}-b")

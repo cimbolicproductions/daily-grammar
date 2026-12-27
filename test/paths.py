@@ -40,6 +40,13 @@ def rod(page, text, where=".line"):
     return page.locator(f"{where} button.rod", has=page.locator(".word", has_text=re.compile(f"^{re.escape(text)}$"))).first
 
 
+def show_me(page):
+    """Hint comes first. Show me takes its place, and ignores a double tap."""
+    page.locator(".help", has_text="Hint").click()
+    page.wait_for_timeout(750)
+    page.locator(".help", has_text="Show me").click()
+
+
 def misses(browser):
     page, player = open_at(browser, saved={"level": 2, "lessons": {}})
     items = LESSON["levels"][1]["items"]
@@ -48,7 +55,7 @@ def misses(browser):
     note = page.locator(".note")
     check("“put” is a verb" in note.text_content(), "a wrong tap says what that word is")
     snap(page, "miss-find")
-    page.get_by_role("button", name="Show me").click()
+    show_me(page)
     check(page.locator(".line .rod[data-job]").count() == 3, "show me paints the answer")
     page.locator(".go", has_text="My turn").click()
     check(page.locator(".line .rod[data-job]").count() == 0, "then it clears, so the learner does it")
@@ -74,7 +81,7 @@ def misses(browser):
     page.wait_for_function("document.querySelectorAll('.build .rod').length === 2", timeout=3000)
     check(page.locator(".build .rod").count() == 2, "a build miss keeps the 2 right words")
     snap(page, "miss-build")
-    page.get_by_role("button", name="Show me").click()
+    show_me(page)
     check(page.locator(".line .rod[data-job]").count() == 5, "show me builds the sentence")
     page.locator(".go", has_text="My turn").click()
     check(page.locator(".tray .rod").count() == 7, "then every word is back in the tray")
@@ -88,7 +95,7 @@ def misses(browser):
     page.locator(".typing input").press("Enter")
     check("Change this word" in note.text_content(), "typing the same mistake is not accepted")
     page.locator(".typing input").fill("Marie"); page.keyboard.press("Enter")
-    page.get_by_role("button", name="Show me").click()
+    show_me(page)
     check(page.locator(".line .rod[data-job]").text_content().startswith("Maria"), "show me shows the fixed word")
     page.locator(".go", has_text="My turn").click()
     page.locator(".typing input").fill("Maria"); page.keyboard.press("Enter"); player.right()
@@ -116,7 +123,7 @@ def misses(browser):
     check(page.locator(".go").is_disabled(), "the button waits for enough nouns")
     for word in ("aunt", "Rosa", "cat."):
         rod(page, word).click()
-    page.locator(".go", has_text="That is all").click(); player.right()
+    page.locator(".go", has_text="Done").click(); player.right()
     page.locator(".go", has_text="Next").click()
     page.locator(".go", has_text="I said it").click()
     page.get_by_role("button", name="Not yet").click()
@@ -309,6 +316,168 @@ def cheer(browser):
     errors.extend(player.errors)
 
 
+def one(browser, level, number, size=(1366, 768), **options):
+    """Opens 1 question of the first lesson."""
+    page, player = open_at(browser, size=size, saved={"level": level, "lessons": {f"2026-12-26|{level}": {"run": {"queue": [{"item": number}], "reviews": 0, "clean": 9, "started": True}}}}, **options)
+    page.locator(".go", has_text="Keep going").click()
+    item = LESSON["levels"][level - 1]["items"][number]
+    page.locator("h1", has_text=item["ask"]).wait_for()
+    return page, player, item
+
+
+def hints(browser):
+    """Hint appears after a quiet spell, helps without answering, and the question comes back."""
+    page, player, item = one(browser, 2, 0)
+    check(page.locator(".help").count() == 0, "no hint button at first")
+    page.clock.run_for(15000)
+    check(page.locator(".help").count() == 0, "none after 15 seconds")
+    page.locator("h1").click()
+    page.clock.run_for(15000)
+    check(page.locator(".help").count() == 0, "a tap starts the wait again")
+    page.clock.run_for(6000)
+    check(page.locator(".help").inner_text() == "Hint" and page.locator(".note").inner_text() == "Stuck? Tap Hint.", "Hint appears after 20 quiet seconds")
+    snap(page, "hint-offer")
+    page.locator(".help").dblclick()
+    check(page.locator(".hint").inner_text() == "A noun names a person, an animal, a place or a thing.", "the hint says what a noun is")
+    check(page.locator("#view .rod[data-job]").count() == 0, "a double tap on Hint does not show the answer")
+    dim = page.locator(".rod.dim .word").all_inner_texts()
+    check(dim and not set(dim) & {"baker", "cake", "table."}, f"only wrong words fade: {dim}")
+    snap(page, "hint-find")
+    player.solve(item); player.right()
+    check("comes back at the end" in page.locator(".note").inner_text(), "a question answered with a hint comes back")
+    check(page.locator(".dim").count() == 0, "and every word is bright again")
+    page.locator(".go", has_text="Next").click()
+    page.locator(".from", has_text="One more time").wait_for()
+    check(page.locator(".help").count() == 0 and page.locator(".hint").inner_text() == "", "it comes back without the hint")
+    player.solve(item); player.right()
+    check(page.locator(".train .full").count() == 10, "and then it fills the unit")
+    errors.extend(player.errors)
+
+    page, player, item = one(browser, 2, 0)
+    for _ in range(4):
+        page.clock.run_for(12000); page.locator("h1").click()
+    page.clock.run_for(1000)
+    check(page.locator(".help").count() == 1, "45 busy seconds bring Hint too")
+    errors.extend(player.errors)
+
+    # The most buttons on the smallest phone.
+    page, player, item = one(browser, 5, 8, size=(320, 568))
+    page.locator("textarea").fill("I admire my aunt, a nurse, and she is brave.")
+    page.locator(".go").click()
+    page.clock.run_for(21000)
+    player.fits("own sentence at 320 with Hint")
+    page.locator(".help").click()
+    check("She" not in page.locator(".dim .word").all_inner_texts() and "she" in page.locator(".dim .word").all_inner_texts(), "in their own sentence, words that cannot be nouns fade")
+    snap(page, "hint-own-320"); player.fits("own sentence at 320")
+    page, player, item = one(browser, 1, 3, size=(320, 568))
+    page.clock.run_for(21000); page.locator(".help").click(); page.wait_for_timeout(700)
+    seen = page.evaluate("document.querySelector('.tray .now').getBoundingClientRect().bottom <= document.querySelector('.foot').getBoundingClientRect().top + 1")
+    check(seen, "the ringed word is never under the buttons")
+    snap(page, "hint-ring-320"); player.fits("build at 320")
+    errors.extend(player.errors)
+
+
+def hints_at(level):
+    def run(browser):
+        for number in range(1, 10):
+            page, player, item = one(browser, level, number, size=(390, 844))
+            kind = item["type"]
+            tag = f"level {level} {kind} {number + 1}"
+            if kind == "recall":
+                page.clock.run_for(30000)
+                check(page.locator(".help").count() == 0, f"{tag}: no hint while the sentence is showing")
+                page.locator(".go", has_text="Cover it").click()
+            if kind == "fix":
+                wrong, right = item["wrong"].split(" "), item["right"].split(" ")
+                spot = next(i for i, word in enumerate(wrong) if word != right[i])
+                page.clock.run_for(21000); page.locator(".help").click()
+                check("dim" not in page.locator(".line button.rod").nth(spot).get_attribute("class"), f"{tag}: the broken word stays bright")
+                snap(page, f"hint-{level}-{number}-a")
+                page.locator(".line button.rod").nth(spot).click()
+                check(page.locator(".help").count() == 0, f"{tag}: the next step starts without a hint")
+            page.clock.run_for(21000)
+            page.locator(".help", has_text="Hint").click()
+            said = page.locator(".hint").inner_text()
+            check(len(said) > 10, f"{tag}: {said}")
+            check(kind == "make" or page.locator("#view .rod[data-job]").count() == 0, f"{tag}: the hint is not the answer")
+            snap(page, f"hint-{level}-{number}")
+            player.fits(tag)
+            if kind == "build" or item.get("by") == "build":
+                first = parse(item["words"])[0][0]
+                check(page.locator(".tray .now .word").inner_text() == first, f"{tag}: the ring is on the next word")
+                page.locator(".tray .now").click()
+                check(page.locator(".now").count() == 0 and page.locator(".help").count() == 0, f"{tag}: the ring goes when the word is placed")
+                page.locator(".build button.rod").first.click()
+                player.build(item)
+            elif kind == "fix" and "choices" in item:
+                check(page.locator(".tray .dim").count() == 1, f"{tag}: 1 wrong word fades")
+                page.locator(".tray button.rod", has=page.locator(".word", has_text=re.compile(f"^{re.escape(right[spot])}$"))).click()
+            elif kind == "fix":
+                page.locator(".typing input").fill(right[spot]); page.keyboard.press("Enter")
+            elif kind == "recall":
+                check(page.locator(".line .rod:not(.covered)").count() == 1, f"{tag}: 1 word shows")
+                page.locator("textarea").fill(" ".join(text for text, _ in parse(item["words"]))); page.locator(".go", has_text="Check").click()
+            elif kind == "make" and "frame" not in item:
+                show = page.locator(".hint").inner_text().split("\u201c")[1].rstrip("\u201d")
+                page.locator("textarea").fill(show)
+                if not page.locator(".go").is_disabled():
+                    page.locator(".go").click()
+                    check("Change it so it is yours" in page.locator(".note").inner_text(), f"{tag}: the example cannot be handed in")
+                player.solve(item)
+            elif kind == "teach":
+                page.locator(".go", has_text="I said it").click()
+                page.clock.run_for(50000)
+                check(page.locator(".help").count() == 0, f"{tag}: no hint after saying it")
+                page.locator(".go", has_text="Yes, I did").click()
+            else:
+                player.solve(item)
+            player.right()
+            back = "comes back" in page.locator(".note").inner_text()
+            check(back == (kind not in ("make", "teach")), f"{tag}: {'comes back once' if back else 'an example costs nothing'}")
+            errors.extend(player.errors)
+            page.context.close()
+
+
+    return run
+
+
+hints_1, hints_2, hints_5 = (hints_at(level) for level in (1, 2, 5))
+
+
+def signs(browser):
+    """The legend opens anywhere, shows every job, reads itself and gives the question back."""
+    for size in ((1366, 768), (390, 844), (320, 568), (844, 390)):
+        page, player, item = one(browser, 2, 0, size=size)
+        rod(page, "baker").click()
+        page.get_by_role("button", name="Legend").click()
+        panel = page.get_by_role("dialog", name="What the colors and shapes mean")
+        check(panel.locator(".rod[data-job] .symbol").count() == 15, f"{size}: the legend shows all 15 jobs")
+        spill = page.evaluate("""() => { const box = document.querySelector('.signs'); const out = [];
+          if (box.scrollWidth > box.clientWidth) out.push('sideways scroll');
+          box.querySelectorAll('li').forEach((row) => { const word = row.querySelector('.rod').getBoundingClientRect(); const text = row.querySelector('p').getBoundingClientRect(); if (word.right > text.left) out.push(row.textContent); });
+          return out; }""")
+        check(not spill, f"{size}: nothing spills or overlaps {spill}")
+        snap(page, f"legend-{size[0]}")
+        page.keyboard.press("Escape")
+        check(not panel.is_visible(), f"{size}: Escape closes it")
+        check(page.evaluate("document.activeElement.id") == "signs-open", f"{size}: focus goes back to the button")
+        check(page.locator(".rod[data-job='noun']:not(dialog .rod)").count() >= 1 and page.locator(".goal .symbol:not(.hollow)").count() == 1, f"{size}: the question kept its place")
+        page.get_by_role("button", name="Legend").click()
+        page.get_by_role("button", name="Close").click()
+        check(not panel.is_visible(), f"{size}: Close closes it")
+        player.solve({**item, "words": item["words"].replace("baker/noun", "baker")}); player.right()
+        errors.extend(player.errors)
+    page, player = open_at(browser, saved={"level": 1, "lessons": {}})
+    page.add_init_script(LISTEN)
+    page.goto(URL + "#/library"); page.reload()
+    page.get_by_role("button", name="Legend").click()
+    page.locator(".signs .rod", has_text="under").click()
+    page.wait_for_function("heard.length === 1", timeout=3000)
+    want = page.evaluate("async () => { const { clipName, JOBS } = await import('./engine.js'); return [clipName(JOBS.preposition.rule) + '.mp3', JOBS.preposition.rule]; }")
+    check(page.evaluate("heard[0]") in want, "in the library too, a tapped word reads its rule")
+    errors.extend(player.errors)
+
+
 def big_library(browser):
     page, player = open_at(browser, "2027-04-20")
     index = json.loads(page.evaluate("fetch('index.json').then(r => r.text())"))
@@ -332,7 +501,7 @@ def big_library(browser):
     errors.extend(player.errors)
 
 
-PARTS = {f.__name__: f for f in (misses, cheer, reviews, days, trouble, drag, keyboard, big_library)}
+PARTS = {"hints_1": hints_1, "hints_2": hints_2, "hints_5": hints_5} | {f.__name__: f for f in (misses, cheer, hints, signs, reviews, days, trouble, drag, keyboard, big_library)}
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     with sync_playwright() as play:

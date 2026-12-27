@@ -59,7 +59,8 @@ Every lesson, at every level, every day, follows the method Alpha School describ
 | Bring old ideas back | Brings finished questions back after 1, 3, 7, 14, 30, 60 and 120 days | Question 3 uses a job from an earlier lesson. `buildsOn` names lessons this one really uses |
 | Keep the load light | Shows 1 question at a time | Teach 1 new thing at each level. No second rule and no exceptions on the same day |
 | Find the gap | Shows which word was missed | Make `wrong` and `extra` the mistakes learners really make. Make `why` explain this sentence, so a miss teaches |
-| Make it, do not only pick it | Takes the help away: tap, name, build, fix, memory, own words, out loud | Keep the 10 steps in order. Questions 8, 9 and 10 give no hints |
+| Help when stuck | Offers a hint after a quiet spell or a miss. The question comes back without it | Write no hints. The page makes them from `rule` and `show`, so both must help a child who is stuck |
+| Make it, do not only pick it | Takes the help away: tap, name, build, fix, memory, own words, out loud | Keep the 10 steps in order. Do not write hints or answers into an `ask` |
 
 The first 4 ideas are Alpha School's. The 10 steps are this project's own. Do not write on the page that Alpha School made, uses or approves it.
 
@@ -81,7 +82,7 @@ The first 4 ideas are Alpha School's. The 10 steps are this project's own. Do no
 - `paints`: the job this lesson teaches. It colors the progress bar and the library.
 - `buildsOn`: the dates of 1 to 3 earlier lessons it uses. This is what makes the library add up.
 - `title`: 44 characters at most. `rule`: the idea in 1 to 3 short sentences a child can repeat.
-- `show`: 1 example sentence with every job tagged.
+- `show`: 1 example sentence with every job tagged. It is also the example a stuck child sees at questions 9 and 10, so it must show today's idea clearly.
 
 **Tagging words.** Put a slash and the job after a word: `The/article dog/noun found/verb a/article bone./noun`. Marks stay on their word. In a lesson about marks, a mark can have its own rod: `Can/capital a duck swim ?/mark`. Leave a word plain if you are not sure of its job, or if the lesson does not need it. A plain word is always safe. A wrong tag teaches something false.
 

@@ -1,5 +1,5 @@
 import {
-  JOBS, STRANDS, ORDER, PARTS, parse, join, plain, letters, tray, checkBuild, checkFix, fixParts, checkRecall, makeChecks,
+  JOBS, LEGEND, STRANDS, ORDER, PARTS, HINTS, findHint, fadeCount, fixHint, shuffle, tidy, parse, join, plain, letters, tray, checkBuild, checkFix, fixParts, checkRecall, makeChecks,
   cannotBe, paintSteps, dayKey, toDate, addDays, lessonFor, startLesson, total, answer, dueReviews, reviewed, spokenLines, tapAsk, TEACH_CHECK, REVIEW_DAYS,
 } from './engine.js';
 import { say, hush } from './speech.js';
@@ -126,6 +126,7 @@ let stage = null;
 
 function buildStage() {
   const head = el('h1', { class: 'ask', tabIndex: -1 });
+  const hint = el('p', { class: 'hint', role: 'status' });
   const sub = el('p', { class: 'sub' });
   const from = el('p', { class: 'from' });
   const goal = el('div', { class: 'goal' });
@@ -135,10 +136,10 @@ function buildStage() {
   const go = el('button', { type: 'button', class: 'pill go' });
   const train = el('div', { class: 'train', role: 'progressbar', 'aria-label': 'Finished questions', 'aria-valuemin': 0 });
   view.replaceChildren(el('div', { class: 'lesson' },
-    el('div', { class: 'head' }, train, el('div', { class: 'ask-row' }, head, goal), sub, from),
+    el('div', { class: 'head' }, train, el('div', { class: 'ask-row' }, head, goal), sub, from, hint),
     el('div', { class: 'mat' }, mat),
     el('div', { class: 'foot' }, el('div', { class: 'foot-in' }, note, el('div', { class: 'buttons' }, side, go)))));
-  stage = { head, sub, from, goal, mat, note, side, go, train };
+  stage = { head, hint, sub, from, goal, mat, note, side, go, train };
 }
 
 function setGo(label, onclick, ready = true) {
@@ -153,8 +154,31 @@ function setNote(text, mood = '') {
   stage.note.dataset.mood = mood;
 }
 
+// ---------- stuck ----------
+
+// Nobody sees a clock. Hint shows up after a quiet spell, or after a long try, and never in the middle of a tap.
+const QUIET = 20000;
+const LONG = 45000;
+let clock = 0;
+let limit = 0;
+let onStuck = null;
+const tick = () => { clearTimeout(clock); if (onStuck) clock = setTimeout(onStuck, Math.max(600, Math.min(QUIET, limit - Date.now()))); };
+const startClock = (then) => { onStuck = then; limit = Date.now() + LONG; tick(); };
+const stopClock = () => { onStuck = null; clearTimeout(clock); };
+['pointerdown', 'keydown'].forEach((kind) => document.addEventListener(kind, tick, true));
+
+// Fades most of the wrong pieces. The ones already tried go first.
+function fade(wrong, tried, seed) {
+  const order = [...wrong.filter((piece) => tried.has(piece)), ...shuffle(wrong.filter((piece) => !tried.has(piece)), seed)];
+  order.slice(0, fadeCount(wrong.length)).forEach((piece) => { piece.classList.add('dim'); piece.disabled = true; });
+}
+const unfade = (pieces) => pieces.forEach((piece) => { if (piece.classList.contains('dim')) { piece.classList.remove('dim'); piece.disabled = false; } });
+
 function screen({ ask, sub = '', from = '', mode }) {
   hush();
+  stopClock();
+  stage.hint.textContent = '';
+  stage.hint.style.minHeight = '';
   view.firstElementChild.dataset.mode = mode;
   stage.head.textContent = ask;
   stage.sub.textContent = sub;
@@ -249,9 +273,14 @@ async function next(lesson) {
   drawTrain(run, lesson.paints);
   screen({ ask: item.ask, from: now.ref ? `From before: ${source.idea}` : now.again ? 'One more time' : '', mode: item.type });
 
+  const here = source.levels[level - 1];
   let missed = false;
   let closed = false;
+  let hint = null;
+  let used = false;
   const task = {
+    rule: item.type === 'find' ? findHint(item, here, source.paints) : JOBS[item.target ?? item.job]?.rule,
+    show: plain(here.show),
     item,
     lesson: source,
     seed: `${source.date}|${level}|${number}|${now.again ?? 0}`,
@@ -260,6 +289,7 @@ async function next(lesson) {
     right(text = item.why ?? '', cheer = true) {
       if (closed) return;
       closed = true;
+      stopClock();
       stage.side.querySelectorAll('.help, .choice').forEach((button) => button.remove());
       const back = missed ? ' This one comes back at the end.' : '';
       setNote(`${missed ? 'Got it.' : 'Yes.'} ${text}${back}`.replace(/\s+/g, ' '), 'good');
@@ -278,12 +308,50 @@ async function next(lesson) {
       stage.go.focus({ preventScroll: true });
     },
     later() { missed = true; },
+    // Each new step of a question can have its own hint. The words must not jump when the old one goes.
+    stage(next) {
+      hint = next;
+      used = false;
+      if (stage.hint.textContent) stage.hint.style.minHeight = `${stage.hint.offsetHeight}px`;
+      stage.hint.textContent = '';
+      stage.side.querySelector('.help')?.remove();
+      if (hint) startClock(stuck); else stopClock();
+    },
     help: null,
     spoken: spokenLines(item),
   };
+  // One button. Hint first, and Show me once the hint is used.
   function offerHelp() {
-    if (!task.help || stage.side.querySelector('.help')) return;
-    stage.side.prepend(pill('Show me', () => task.help(), 'quiet help'));
+    stopClock();
+    const kind = hint && !used ? 'Hint' : task.help ? 'Show me' : '';
+    const old = stage.side.querySelector('.help');
+    if (closed || old?.textContent === kind) return;
+    if (!kind) { old?.remove(); return; }
+    const born = performance.now();
+    // A double tap on Hint must not land on Show me.
+    const button = pill(kind, () => { if (kind === 'Hint') giveHint(); else if (performance.now() - born > 700) { missed = true; task.help(); } }, 'quiet help');
+    if (kind === 'Hint') button.insertAdjacentHTML('afterbegin', BULB);
+    const focused = old && old === document.activeElement;
+    if (old) old.replaceWith(button); else stage.side.prepend(button);
+    if (focused) button.focus({ preventScroll: true });
+  }
+  function giveHint() {
+    used = true;
+    // Help with the answer means it comes back once without help. An example to follow does not.
+    if (!['make', 'teach'].includes(item.type)) missed = true;
+    setNote('');
+    const lines = hint();
+    stage.hint.textContent = lines.map((text) => (text === task.show ? `“${text}”` : text)).join(' ');
+    read(lines, source.clips);
+    offerHelp();
+    // The hint takes a line, which can push the ringed word under the buttons.
+    requestAnimationFrame(() => document.querySelector('.tray .now')?.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' }));
+  }
+  function stuck() {
+    offerHelp();
+    if (stage.note.textContent || !stage.side.querySelector('.help')) return;
+    setNote(HINTS.stuck);
+    if (level === 1) read([HINTS.stuck], source.clips);
   }
   stage.side.append(pill('Hear it', () => say(task.spoken, source.clips)));
   const picture = photo(item.photo);
@@ -296,6 +364,8 @@ async function next(lesson) {
   // Level 1 hears the sentence too, because they may not read it yet.
   read(level === 1 ? task.spoken : [item.ask], source.clips);
 }
+
+const BULB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5c0-2.6-3-4-3-8a6 6 0 0 1 12 0c0 4-3 5.4-3 8zM9.8 21.5h4.4"/></svg>';
 
 // Shows the answer, then takes it away so the learner makes it.
 function showThenClear(show, clear) {
@@ -330,12 +400,14 @@ const PLAY = {
     const mark = goalMarks(item.target, goal);
     let found = 0;
     let showing = false;
+    const tried = new Set();
     const { rods, node } = line(words, { tag: 'button' });
     rods.forEach((piece, spot) => {
       const { text, job } = words[spot];
       piece.onclick = () => {
         if (showing || piece.dataset.job || found === goal) return;
         if (job !== item.target) {
+          tried.add(piece);
           shake(piece);
           task.miss(`Try again. ${job && !PARTS.includes(job) && job !== 'capital' && job !== 'mark' ? `“${bare(text)}” is ${an(JOBS[job].name)} ${JOBS[job].name.toLowerCase()}. ${JOBS[job].rule}` : 'That is not the one.'}`);
           return;
@@ -343,8 +415,7 @@ const PLAY = {
         found += 1;
         paint(piece, item.target);
         mark(found);
-        if (found === goal) task.right();
-        else ring(ting, found - 1);
+        if (found === goal) { unfade(rods); task.right(); } else ring(ting, found - 1);
         if (found < goal) setNote(`${count(goal - found, 'more', 'more')} to find.`);
       };
     });
@@ -354,6 +425,7 @@ const PLAY = {
       () => { showing = true; rods.forEach((piece, spot) => { if (words[spot].job === item.target) paint(piece, item.target, spot * 40); else strip(piece); }); },
       () => { showing = false; found = 0; mark(0); rods.forEach(strip); setGo(''); },
     );
+    task.stage(() => { fade(rods.filter((_, spot) => words[spot].job !== item.target), tried, task.seed); return [task.rule]; });
   },
 
   paint(task, work) {
@@ -362,11 +434,13 @@ const PLAY = {
     const steps = paintSteps(item);
     const { rods, node } = line(words);
     let at = 0;
+    const tried = new Set();
     const point = () => rods.forEach((piece, spot) => piece.classList.toggle('now', Boolean(steps[at]?.at.includes(spot))));
     const choose = (job, button) => {
       const step = steps[at];
       if (!step) return;
       if (step.job !== job) {
+        tried.add(button);
         shake(button);
         task.miss(`Try again. ${JOBS[job].rule}`);
         return;
@@ -374,15 +448,25 @@ const PLAY = {
       step.at.forEach((spot, order) => paint(rods[spot], job, order * 60));
       at += 1;
       point();
+      tried.clear();
+      unfade([...picks.children]);
+      task.stage(hint);
       if (at === steps.length) { picks.querySelectorAll('button').forEach((other) => { other.disabled = true; }); task.right(); } else { ring(ting, at - 1); setNote(''); }
     };
     const picks = el('div', { class: 'picks' }, item.jobs.map((job) => {
       const button = el('button', { type: 'button', class: 'pick', onclick: () => choose(job, button) }, symbol(job), el('b', {}, JOBS[job].name), el('span', {}, JOBS[job].gloss));
       return button;
     }));
+    // The right job and 1 other stay, with what each one does.
+    const hint = () => {
+      const wrong = [...picks.children].filter((_, spot) => item.jobs[spot] !== steps[at].job);
+      shuffle(wrong, `${task.seed}${at}`).sort((a, b) => tried.has(b) - tried.has(a)).slice(0, -1).forEach((button) => { button.classList.add('dim'); button.disabled = true; });
+      return item.jobs.filter((_, spot) => !picks.children[spot].disabled).map((job) => JOBS[job].rule);
+    };
     work.append(node, picks);
     point();
     setGo('');
+    task.stage(hint);
     task.help = () => showThenClear(
       () => { picks.inert = true; steps.forEach((step) => step.at.forEach((spot) => paint(rods[spot], step.job, spot * 40))); rods.forEach((piece) => piece.classList.remove('now')); },
       () => { picks.inert = false; at = 0; rods.forEach(strip); point(); setGo(''); },
@@ -396,8 +480,10 @@ const PLAY = {
     const parts = fixParts(item);
     const words = item.wrong.split(' ').map((text) => ({ text }));
     const { rods, node } = line(words, { tag: 'button' });
+    const tried = new Set();
     work.append(node);
     setGo('');
+    task.stage(() => { fade(rods.filter((_, spot) => spot !== parts.index), tried, task.seed); return [HINTS.bright]; });
     const settle = () => {
       const fresh = rod({ text: item.right.split(' ')[parts.index] });
       node.children[parts.index].replaceWith(fresh);
@@ -405,9 +491,10 @@ const PLAY = {
       return fresh;
     };
     const pickWord = () => {
+      const tries = new Set();
       const bank = el('div', { class: 'tray' }, item.choices.map((text) => {
         const piece = rod({ text }, { tag: 'button', onclick: () => {
-          if (!checkFix(item, text)) { shake(piece); task.miss('Try again. Pick another word.'); return; }
+          if (!checkFix(item, text)) { tries.add(piece); shake(piece); task.miss('Try again. Pick another word.'); return; }
           bank.remove();
           settle();
           task.right();
@@ -415,6 +502,7 @@ const PLAY = {
         return piece;
       }));
       work.append(bank);
+      task.stage(() => { fade([...bank.children].filter((_, spot) => !checkFix(item, item.choices[spot])), tries, task.seed); return [HINTS.bright]; });
       setNote('That is the one. Now pick a better word.');
       bank.querySelector('button').focus({ preventScroll: true });
     };
@@ -441,6 +529,13 @@ const PLAY = {
       input.onkeydown = (event) => { if (event.key === 'Enter') { event.preventDefault(); check(); } };
       node.children[parts.index].replaceWith(box);
       size();
+      task.stage(() => {
+        const { line: text, start } = fixHint(item);
+        if (start) { input.value = start; size(); }
+        input.focus();
+        input.setSelectionRange(input.value.length, input.value.length);
+        return [text];
+      });
       setNote('That is the one. Now type it the right way.');
       setGo('Check', check);
       input.focus();
@@ -450,8 +545,9 @@ const PLAY = {
     rods.forEach((piece, spot) => {
       piece.onclick = () => {
         if (open) return;
-        if (spot !== parts.index) { shake(piece); task.miss(`Try again. “${bare(words[spot].text)}” is fine.`); return; }
+        if (spot !== parts.index) { tried.add(piece); shake(piece); task.miss(`Try again. “${bare(words[spot].text)}” is fine.`); return; }
         open = true;
+        unfade(rods);
         ring(ting, 0);
         piece.classList.add('now');
         rods.forEach((other) => { if (other !== piece) other.disabled = true; });
@@ -494,6 +590,9 @@ const PLAY = {
       piece.toggleAttribute('aria-hidden', hide);
     });
     const units = rodsPerWord(words);
+    const given = new Set();
+    let good = [];
+    const look = () => cover(units.map((unit) => good[unit] || given.has(unit)));
     setGo('Cover it', () => {
       quiet();
       rods.forEach(strip);
@@ -510,18 +609,30 @@ const PLAY = {
           task.right('You wrote it from memory.');
           return;
         }
-        const missing = found.filter((ok) => !ok).length;
-        cover(units.map((unit) => found[unit]));
+        good = found;
+        const missing = found.filter((ok, unit) => !ok && !given.has(unit)).length;
+        look();
+        task.stage(hint);
         shake(box);
         rods.filter((piece) => piece.classList.contains('covered')).forEach(shake);
-        task.miss(missing ? `Try again. ${count(missing, 'word')} still covered. Check spelling, capitals and marks.` : extra ? 'Try again. There is an extra word.' : 'Try again.');
+        task.miss(missing ? `Try again. ${count(missing, 'word')} still covered. Check spelling, capitals and marks.` : extra ? 'Try again. There is an extra word.' : 'Try again. Check spelling, capitals and marks.');
         box.focus();
+      };
+      const hint = () => {
+        const { found } = checkRecall(item, box.value);
+        const unit = found.findIndex((ok, spot) => !ok && !given.has(spot));
+        box.focus();
+        if (unit < 0) return [HINTS.check];
+        given.add(unit);
+        look();
+        return [HINTS.showing];
       };
       box.onkeydown = (event) => { if (event.key === 'Enter') { event.preventDefault(); check(); } };
       work.append(box);
       setGo('Check', check);
       box.focus();
-      task.help = () => showThenClear(() => { cover(words.map(() => true)); box.hidden = true; }, () => { cover(); box.hidden = false; box.focus(); });
+      task.help = () => showThenClear(() => { cover(words.map(() => true)); box.hidden = true; }, () => { given.clear(); good = []; cover(); box.hidden = false; box.focus(); });
+      task.stage(hint);
     });
   },
 
@@ -537,8 +648,10 @@ const PLAY = {
       stage.go.disabled = !ready;
       return ready;
     };
+    const model = () => [HINTS.like, task.show];
     const tap = () => {
       if (!look()) return;
+      if (tidy(box.value) === task.show) { shake(box); setNote('Try again. Change it so it is yours.', 'miss'); return; }
       const words = box.value.trim().split(/\s+/).map((text) => ({ text }));
       const { rods, node } = line(words, { tag: 'button' });
       stage.head.textContent = tapAsk(item);
@@ -558,12 +671,16 @@ const PLAY = {
       });
       work.replaceChildren(node);
       setNote('');
-      setGo('That is all of them', () => {
+      setGo('Done', () => {
         update(task.lesson.date, { sentence: rods.map((piece, spot) => [words[spot].text, piece.dataset.job ?? '']) });
-        rods.forEach((piece) => { piece.disabled = true; });
+        rods.forEach((piece) => { piece.classList.remove('dim'); piece.disabled = true; });
         task.right('You made that sentence yourself.');
       }, false);
-      stage.side.replaceChildren(pill('Change it', () => { work.replaceChildren(box, list); stage.head.textContent = item.ask; stage.side.replaceChildren(); setNote(''); setGo('Use this sentence', tap); look(); box.focus(); }, 'quiet choice'));
+      stage.side.replaceChildren(pill('Change it', () => { work.replaceChildren(box, list); stage.head.textContent = item.ask; stage.side.replaceChildren(); setNote(''); setGo('Use this sentence', tap); look(); task.stage(model); box.focus(); }, 'quiet choice'));
+      task.stage(() => {
+        rods.forEach((piece, spot) => { if (!piece.dataset.job && cannotBe(words[spot].text, item.target)) { piece.classList.add('dim'); piece.disabled = true; } });
+        return [task.rule];
+      });
       stage.head.focus({ preventScroll: true });
     };
     box.oninput = look;
@@ -571,10 +688,13 @@ const PLAY = {
     work.append(box, list);
     setGo('Use this sentence', tap, false);
     look();
+    task.stage(model);
   },
 
   teach(task, work) {
+    task.stage(() => [HINTS.explain, task.show]);
     setGo('I said it', () => {
+      task.stage(null);
       work.append(el('p', { class: 'answer' }, task.item.say));
       stage.head.textContent = TEACH_CHECK;
       stage.side.replaceChildren(pill('Not yet', () => { task.later(); task.right('Say this one out loud.', false); }, 'quiet choice'), pill('Hear it', () => say([task.item.say], task.lesson.clips)));
@@ -595,7 +715,7 @@ function rodsPerWord(words) {
 
 // ---------- pick one word for a frame ----------
 
-function pickOne({ item, lesson, right }, work) {
+function pickOne({ item, lesson, right, stage: step }, work) {
   const parts = item.frame.trim().split(/\s+/);
   const slot = el('span', { class: 'slot' });
   const row = el('div', { class: 'line' }, parts.map((part) => (part === '___' ? slot : rod(parse(part)[0]))));
@@ -611,6 +731,7 @@ function pickOne({ item, lesson, right }, work) {
   } })));
   work.append(row, bank);
   setGo('');
+  step(() => [HINTS.any]);
 }
 
 // ---------- build a sentence by tap or drag ----------
@@ -623,8 +744,26 @@ function builder(task, work, done) {
   const bottom = el('div', { class: 'tray', 'aria-label': 'Words to use', role: 'group' });
   const inLine = () => [...top.querySelectorAll('.rod')].map((node) => pieces.find((piece) => piece.node === node));
   let over = false;
-
-  const ready = () => { stage.go.disabled = !top.querySelector('.rod'); top.classList.toggle('empty', !top.querySelector('.rod')); };
+  let ringed = null;
+  // Keeps the part that is right, and rings the word that comes after it.
+  const hint = () => {
+    const placed = inLine();
+    const { right, keep: good } = checkBuild(item, placed.map(({ word }) => word));
+    if (right) return [HINTS.check];
+    if (placed.length > good) move(() => placed.slice(good).forEach(({ node }) => bottom.append(node)));
+    if (!goal[good]) return [HINTS.check];
+    ringed = pieces.find(({ word, node }) => word.text === goal[good].text && node.parentElement === bottom).node;
+    ringed.classList.add('now');
+    return [HINTS.next];
+  };
+  const ready = () => {
+    stage.go.disabled = !top.querySelector('.rod');
+    top.classList.toggle('empty', !top.querySelector('.rod'));
+    if (ringed?.parentElement !== top) return;
+    ringed.classList.remove('now');
+    ringed = null;
+    task.stage(hint);
+  };
   // Moves rods to a new home and lets each one slide there.
   const move = (change) => {
     const from = new Map(pieces.map(({ node }) => [node, node.getBoundingClientRect()]));
@@ -731,11 +870,12 @@ function builder(task, work, done) {
   work.append(top, bottom);
   setGo('Check', check, false);
   ready();
+  task.stage(hint);
   task.help = () => {
     const { rods, node } = line(goal);
     showThenClear(
       () => { bottom.hidden = true; top.replaceWith(node); rods.forEach((piece, spot) => paint(piece, goal[spot].job, spot * 50)); },
-      () => { node.replaceWith(top); bottom.hidden = false; bottom.append(...pieces.map((piece) => piece.node)); setGo('Check', check, false); ready(); },
+      () => { ringed?.classList.remove('now'); ringed = null; node.replaceWith(top); bottom.hidden = false; bottom.append(...pieces.map((piece) => piece.node)); setGo('Check', check, false); ready(); },
     );
   };
 }
@@ -809,6 +949,31 @@ function library() {
   draw();
 }
 
+// ---------- the legend ----------
+
+const signs = $('signs');
+function drawSigns() {
+  $('signs-open').replaceChildren(...['noun', 'verb', 'preposition'].map((job) => symbol(job)), el('span', { class: 'signs-word' }, 'Legend'));
+  $('signs-open').onclick = () => { hush(); signs.showModal(); };
+  // Reading a rule needs the recordings, and any lesson has them.
+  const hear = async (job) => {
+    const lesson = await getLesson(lessonFor(index, today()).date).catch(() => null);
+    say([JOBS[job].rule], lesson?.clips);
+  };
+  signs.replaceChildren(
+    el('div', { class: 'signs-top' }, el('h2', { id: 'signs-title' }, 'What the colors and shapes mean'), pill('Close', () => signs.close(), 'ink')),
+    el('p', { class: 'sub' }, 'Tap a word to hear what it does.'),
+    ...Object.entries(LEGEND).map(([group, jobs]) => el('section', {}, el('h3', {}, group), el('ul', {}, Object.entries(jobs).map(([job, text]) => {
+      const example = rod({ text }, { tag: 'button', onclick: () => hear(job) });
+      paint(example, job);
+      return el('li', {}, example, el('p', {}, el('b', {}, JOBS[job].name), el('span', {}, JOBS[job].rule)));
+    })))),
+  );
+  signs.onclose = hush;
+  // A tap outside the panel closes it.
+  signs.onclick = (event) => { if (event.target === signs) signs.close(); };
+}
+
 // ---------- sound ----------
 
 function drawSound() {
@@ -848,6 +1013,7 @@ async function show(keepFocus = false) {
   // A level can be picked before the lessons arrive. It is remembered, and begin() shows it.
   if (!index.length) return;
   hush();
+  stopClock();
   const route = location.hash.replace(/^#\/?/, '');
   const now = today();
   shown = now;
@@ -879,6 +1045,7 @@ async function show(keepFocus = false) {
 
 async function begin() {
   drawLevels();
+  drawSigns();
   drawSound();
   try {
     const [list, pictures] = await Promise.all(['index.json', 'photos.json'].map((file) => fetch(file, { cache: 'no-cache' }).then((reply) => { if (!reply.ok) throw new Error(file); return reply.json(); })));

@@ -8,6 +8,8 @@ Every word is a wooden rod. When a child finds out what a word does, the rod get
 
 Directions read themselves out loud. A right answer rings a small bell and throws confetti made of the grammar symbols. A miss shakes the word, says "Try again" and makes no sound. The speaker at the top turns the sound off.
 
+The legend at the top shows what every color and shape means. If a child is stuck, a Hint button appears. It makes the question smaller without giving the answer, and that question comes back once at the end without the hint.
+
 Finished lessons go into the library with the sentence the child wrote. Questions from old lessons come back after 1, 3, 7, 14, 30, 60 and 120 days.
 
 No account, ads or tracking. Work is saved in the browser on that device only.

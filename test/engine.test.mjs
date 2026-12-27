@@ -134,6 +134,35 @@ test('every direction the page reads out loud gets recorded', () => {
   }
 });
 
+test('a hint never gives the answer away', () => {
+  for (let wrong = 1; wrong < 18; wrong += 1) assert.ok(wrong - engine.fadeCount(wrong) >= 1);
+  for (const lesson of lessons) {
+    lesson.levels.forEach((level, at) => {
+      const spoken = engine.allSpoken(level, at + 1);
+      for (const item of level.items) {
+        if (item.type === 'find') assert.ok(spoken.includes(engine.findHint(item, level, lesson.paints)));
+        if (item.type !== 'fix' || item.choices) continue;
+        const { line, start } = engine.fixHint(item);
+        assert.ok(spoken.includes(line));
+        if (start) assert.ok(!engine.checkFix(item, start), `${lesson.date} level ${at + 1}: the hint ${start} is already the answer`);
+      }
+    });
+  }
+});
+
+test('a find hint explains the job, or today when the question is about today', () => {
+  const level = { rule: 'A gerund is a noun that ends in ing.' };
+  const about = (ask, target = 'noun') => engine.findHint({ ask, target }, level, 'noun');
+  assert.equal(about('Tap every noun.'), engine.JOBS.noun.rule);
+  assert.equal(about('Tap only the gerund.'), level.rule);
+  assert.equal(about('Tap the noun that renames the car.'), level.rule);
+  assert.equal(about('Tap the verb.', 'verb'), engine.JOBS.verb.rule);
+});
+
+test('the legend shows every job once', () => {
+  assert.deepEqual(Object.values(engine.LEGEND).flatMap(Object.keys).sort(), Object.keys(engine.JOBS).sort());
+});
+
 test('recorded lines never share a file name', () => {
   const names = new Map();
   for (const lesson of lessons) for (const [name, text] of clipsFor(lesson)) { assert.ok(!names.has(name) || names.get(name) === text); names.set(name, text); }

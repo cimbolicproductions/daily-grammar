@@ -21,6 +21,13 @@ export const JOBS = {
 // These jobs belong to a whole part of a sentence, so the part is named once, not word by word.
 export const PARTS = ['subject', 'predicate', 'clause', 'dependent'];
 
+// The legend: every job on an example word, in the order it is shown.
+export const LEGEND = {
+  Words: { noun: 'dog', article: 'the', adjective: 'happy', pronoun: 'she', verb: 'jumps', adverb: 'soon', preposition: 'under', conjunction: 'and', interjection: 'wow' },
+  'Parts of a sentence': { subject: 'The dog', predicate: 'ran home', clause: 'We stay in', dependent: 'if it rains' },
+  'Capitals and marks': { capital: 'Maya', mark: '?' },
+};
+
 export const STRANDS = {
   naming: 'Naming',
   doing: 'Doing',
@@ -192,6 +199,44 @@ export function cannotBe(word, job) {
   return !known || known === job ? null : `is ${/^[aeiou]/.test(known) ? 'an' : 'a'} ${known}`;
 }
 
+// ---------- hints ----------
+// Hints come from the lesson itself, so nobody writes them and old lessons have them too.
+export const HINTS = {
+  stuck: 'Stuck? Tap Hint.',
+  bright: 'It is 1 of the bright words.',
+  next: 'The word with the ring comes next.',
+  check: 'That looks finished. Tap Check.',
+  starts: 'The letters are right. Look at how the word starts.',
+  ends: 'The letters are right. Look at the end of the word.',
+  begin: 'Here is how it starts. Finish the word.',
+  single: 'It has only 1 letter.',
+  showing: '1 more word is showing.',
+  any: 'Every word here can work. Pick 1 you like.',
+  like: 'Here is one like it.',
+  explain: 'Use this sentence to explain it.',
+};
+
+// "Tap every noun." needs to know what a noun is. "Tap only the gerund." needs today's rule.
+export function findHint({ ask, target }, { rule }, paints) {
+  const plainAsk = new RegExp(`\\btap (the|every|both) ${JOBS[target].name}s?(\\.| of )`, 'i').test(ask);
+  return target !== paints || plainAsk ? JOBS[target].rule : rule;
+}
+
+// How many wrong words fade. At least 1 always stays, so a hint is never the answer.
+export const fadeCount = (wrong) => wrong - Math.max(1, Math.round(wrong / 3));
+
+export function fixHint(item) {
+  const { wrong, right } = fixParts(item);
+  const flat = (text) => text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  if (wrong.toLowerCase() === right.toLowerCase()) return { line: HINTS.starts };
+  if (flat(wrong) === flat(right)) return { line: HINTS.ends };
+  if (right.length === 1) return { line: HINTS.single };
+  let start = right.slice(0, Math.ceil(right.length / 2));
+  // The start of "their" is "the", and "the" can be right too.
+  while (start.length > 1 && checkFix(item, start)) start = start.slice(0, -1);
+  return { line: HINTS.begin, start };
+}
+
 // Dates are calendar days where the child is.
 export const dayKey = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 export const toDate = (key) => new Date(`${key}T12:00:00`);
@@ -264,7 +309,7 @@ export function tapAsk({ target, count }) {
 }
 
 export function allSpoken(level, number) {
-  const lines = [level.rule, plain(level.show)];
+  const lines = [level.rule, plain(level.show), ...Object.values(JOBS).map(({ rule }) => rule), ...Object.values(HINTS)];
   for (const item of level.items) {
     lines.push(...spokenLines(item));
     if (item.type === 'teach') lines.push(TEACH_CHECK, item.say);
