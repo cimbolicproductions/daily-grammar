@@ -4,20 +4,37 @@ Live page: https://cimbolicproductions.github.io/daily-grammar/
 
 The daily editor writes and publishes 1 lesson a day. This file is the whole job.
 
+## First time only
+
+This proves your setup. It changes nothing and publishes nothing.
+
+1. `node -v` must say 20 or higher. There is nothing to install after that.
+2. Clone the repo. It is public, so reading it needs no key: `git clone https://github.com/cimbolicproductions/daily-grammar.git`
+3. If your own rules need the owner's yes before you run a repo's commands, ask the owner yourself, once, for all of them: `npm run practice`, `check` and `live`, `npm test`, plus `git pull`, `add`, `commit` and `push`, in this repo, every day.
+4. Run `npm run practice`. It does every step of the daily job except writing a lesson and publishing it, and ends with READY or NOT READY. Each line that starts with FIX says what to do. Fix it and run it again until it says READY.
+
+The most likely FIX is "You are allowed to publish". Publishing needs write access: make a deploy key for this repo and ask the owner to add it. Never put a key in the repo.
+
+If a command cannot run on your machine, stop. Tell the owner which one and what it said. Do not publish without the checks.
+
 ## The daily job
 
-1. Pull `main`.
-2. Find the next date. Run `npm run check`, or take the newest file in `lessons/` and add 1 day. **Always write the next missing date, never skip one.** The repo starts 1 week ahead, so a late day never leaves the page empty.
+1. Start clean: `git status` shows nothing. Then `git pull --ff-only`.
+2. Find the next date. Run `npm run check`, which names it. **Always write the next missing date, never skip one.** The repo starts 1 week ahead, so a late day never leaves the page empty.
 3. Find that date's idea in [CURRICULUM.md](CURRICULUM.md).
 4. Read 2 lessons first: the newest one, and one that the new lesson builds on.
 5. Write `lessons/YYYY-MM-DD.json` with **all 5 levels**, the teen level included. Follow "How it teaches" below. Add that 1 file. Change nothing else.
 6. Run `npm run check` and `npm test`. No install is needed, only Node 20 or newer. Fix everything they list.
 7. Read every question out loud as the learner: a 6 year old at level 1, a 16 year old at level 5. Use the list under "Before you publish".
 8. Commit to `main` as `Lesson YYYY-MM-DD: Idea` and push.
-9. Wait for the **Publish** run on the Actions tab to turn green. It checks the lesson again, records the voice, and publishes. Usually under 10 minutes.
-10. Open `https://cimbolicproductions.github.io/daily-grammar/#/YYYY-MM-DD` and do Level 5 and 1 other level yourself. Then say it is done.
+9. Run `npm run live -- YYYY-MM-DD`. It waits while GitHub checks the lesson again, records the voice and publishes, usually under 10 minutes and never more than 15. Then it says LIVE or NOT LIVE. **You are not done until it says LIVE.**
+10. Open the link it prints and do Level 5 and 1 other level yourself. Then say it is done.
 
-If the run is red, the last good page is still up. Open the failed step, fix what it names, and push again. If the run is green but shows a **Voice** warning, the lesson is live and the device's own voice reads the lines that have no recording. That is fine for a day. If it happens twice in a row, tell the owner.
+If the push is refused because someone else pushed first, run `git pull --rebase`, then `npm run check` and `npm test`, and push again.
+
+If it says NOT LIVE, the last good page is still up. Open the run it names, fix what the failed step says, and push again. If it says LIVE but some lines have no recorded voice, the device's own voice reads them. That is fine for a day. If it happens twice in a row, tell the owner.
+
+If you missed some days, do them in order, 1 commit per day. If you cannot finish a lesson well, stop and tell the owner. A late lesson is fine. A wrong one is not.
 
 ## What a lesson is
 

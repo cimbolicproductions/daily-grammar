@@ -22,6 +22,8 @@ Needs Node 20 or newer. There is nothing to install.
 npm run dev      # http://localhost:4173
 npm run check    # checks every lesson
 npm test         # checks the lesson rules
+npm run practice # does the whole daily job except writing and publishing
+npm run live -- 2027-01-02   # proves that day's lesson is on the live page
 ```
 
 With the site running and Python Playwright installed, `python test/play.py` plays every lesson in a real browser and `python test/paths.py` checks misses, dragging, reviews and the library.
@@ -37,6 +39,8 @@ With the site running and Python Playwright installed, `python test/play.py` pla
 | `site/engine.js` | The lesson rules, shared by the page, the checker and the tests |
 | `site/app.js`, `styles.css`, `speech.js`, `cheer.js` | The page, its voice, and its bell and confetti |
 | `scripts/check.mjs` | Stops a bad lesson from being published |
+| `scripts/practice.mjs` | Proves a new editor's setup without publishing |
+| `scripts/live.mjs` | Waits for a publish, then proves the lesson is live |
 | `scripts/render-voice.py` | Records lines in the Kokoro Heart voice |
 | `voice` branch | The recordings, kept apart so `main` stays small |
 

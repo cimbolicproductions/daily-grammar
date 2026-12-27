@@ -4,8 +4,10 @@
   "type": "module",
   "engines": { "node": ">=20" },
   "scripts": {
+    "practice": "node scripts/practice.mjs",
     "check": "node scripts/check.mjs",
     "test": "node --test",
+    "live": "node scripts/live.mjs",
     "build": "node scripts/build.mjs",
     "dev": "node scripts/serve.mjs"
   }
