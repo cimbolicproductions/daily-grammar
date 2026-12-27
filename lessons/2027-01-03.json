@@ -1,0 +1,441 @@
+{
+  "date": "2027-01-03",
+  "idea": "Prepositions",
+  "strand": "joining",
+  "paints": "preposition",
+  "buildsOn": [
+    "2026-12-26",
+    "2026-12-28"
+  ],
+  "levels": [
+    {
+      "title": "Prepositions point to a place",
+      "rule": "A preposition is a small word like on, in or under. It tells where something is.",
+      "show": "The/article cat/noun is/verb on/preposition the/article rug./noun",
+      "items": [
+        {
+          "type": "find",
+          "ask": "Tap the preposition. It tells where.",
+          "words": "The/article cat/noun sleeps/verb on/preposition the/article blanket./noun",
+          "target": "preposition",
+          "photo": "cat",
+          "why": "On tells where the cat sleeps."
+        },
+        {
+          "type": "find",
+          "ask": "Tap the preposition. It tells where.",
+          "words": "The/article blocks/noun are/verb in/preposition a/article box./noun",
+          "target": "preposition",
+          "photo": "block",
+          "why": "In tells where the blocks are."
+        },
+        {
+          "type": "paint",
+          "ask": "Name the job each word does.",
+          "words": "The/article dog/noun sits/verb under/preposition the/article tree./noun",
+          "jobs": [
+            "noun",
+            "verb",
+            "preposition"
+          ],
+          "why": "Under tells where the dog sits."
+        },
+        {
+          "type": "build",
+          "ask": "Build a sentence about the picture.",
+          "words": "The/article hen/noun is/verb in/preposition the/article grass./noun",
+          "photo": "hen",
+          "why": "In tells where the hen is."
+        },
+        {
+          "type": "build",
+          "ask": "Build a sentence about the picture. You will not need every word.",
+          "words": "The/article fish/noun swims/verb in/preposition the/article tank./noun",
+          "extra": [
+            "on/preposition"
+          ],
+          "photo": "fish",
+          "why": "In tells where the fish swims."
+        },
+        {
+          "type": "fix",
+          "ask": "The preposition is wrong. Tap it.",
+          "wrong": "The cup is in the table.",
+          "right": "The cup is on the table.",
+          "job": "preposition",
+          "choices": [
+            "on",
+            "in",
+            "under"
+          ],
+          "why": "The cup sits on the table, not inside it."
+        },
+        {
+          "type": "fix",
+          "ask": "The preposition is wrong. Tap it.",
+          "wrong": "The eggs are on the nest.",
+          "right": "The eggs are in the nest.",
+          "job": "preposition",
+          "choices": [
+            "in",
+            "on",
+            "under"
+          ],
+          "photo": "nest",
+          "why": "The eggs rest in the nest."
+        },
+        {
+          "type": "recall",
+          "ask": "Read it. Then cover it and build it again.",
+          "words": "The/article rabbit/noun hides/verb under/preposition the/article bush./noun",
+          "by": "build"
+        },
+        {
+          "type": "make",
+          "ask": "Pick a preposition to finish your sentence.",
+          "frame": "The cat is ___ the rug.",
+          "bank": [
+            "on/preposition",
+            "in/preposition",
+            "under/preposition",
+            "by/preposition"
+          ],
+          "target": "preposition"
+        },
+        {
+          "type": "teach",
+          "ask": "What does a preposition do? Tell someone out loud.",
+          "say": "A preposition tells where something is, like on, in or under."
+        }
+      ]
+    },
+    {
+      "title": "Prepositions tell where and when",
+      "rule": "A preposition starts a short group of words. The group can tell where something is or when it happens.",
+      "show": "We/pronoun eat/verb lunch/noun at/preposition noon./noun",
+      "items": [
+        {
+          "type": "find",
+          "ask": "Tap every preposition.",
+          "words": "The/article bus/noun stops/verb by/preposition the/article school/noun at/preposition eight./noun",
+          "target": "preposition",
+          "photo": "bus",
+          "why": "By tells where. At tells when."
+        },
+        {
+          "type": "find",
+          "ask": "Tap every preposition.",
+          "words": "She/pronoun reads/verb before/preposition dinner/noun in/preposition the/article garden./noun",
+          "target": "preposition",
+          "why": "Before tells when. In tells where."
+        },
+        {
+          "type": "paint",
+          "ask": "Name the job each word does.",
+          "words": "He/pronoun walked/verb to/preposition the/article park/noun after/preposition lunch./noun",
+          "jobs": [
+            "noun",
+            "verb",
+            "preposition"
+          ],
+          "why": "To the park tells where. After lunch tells when."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence.",
+          "words": "The/article kids/noun meet/verb at/preposition the/article gate/noun before/preposition class./noun",
+          "why": "At the gate tells where. Before class tells when."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence. You will not need every word.",
+          "words": "We/pronoun leave/verb for/preposition the/article lake/noun in/preposition the/article morning./noun",
+          "extra": [
+            "at/preposition"
+          ],
+          "why": "For the lake tells where we go. In the morning tells when."
+        },
+        {
+          "type": "fix",
+          "ask": "The preposition is wrong. Tap it and fix it.",
+          "wrong": "The game starts on 3 o'clock.",
+          "right": "The game starts at 3 o'clock.",
+          "job": "preposition",
+          "why": "Use at for a clock time."
+        },
+        {
+          "type": "fix",
+          "ask": "The preposition is wrong. Tap it and fix it.",
+          "wrong": "We visit Grandma at Sunday.",
+          "right": "We visit Grandma on Sunday.",
+          "job": "preposition",
+          "why": "Use on for a day."
+        },
+        {
+          "type": "recall",
+          "ask": "Read it. Then cover it and write it from memory.",
+          "words": "The/article ducks/noun rest/verb by/preposition the/article pond/noun in/preposition the/article shade./noun"
+        },
+        {
+          "type": "make",
+          "ask": "Write about a trip. Use 2 prepositions.",
+          "target": "preposition",
+          "count": 2,
+          "min": 6
+        },
+        {
+          "type": "teach",
+          "ask": "What can a preposition group tell? Tell someone out loud.",
+          "say": "It can tell where something is or when something happens, like by the door or after lunch."
+        }
+      ]
+    },
+    {
+      "title": "The whole preposition phrase",
+      "rule": "A preposition phrase is the preposition, its noun, and the words between them. The whole group works together.",
+      "show": "The/article dog/noun with/preposition the/article muddy/adjective paws/noun slept./verb",
+      "items": [
+        {
+          "type": "find",
+          "ask": "Tap the preposition. It starts a phrase.",
+          "words": "The/article book/noun on/preposition the/article top/adjective shelf/noun fell/verb down./adverb",
+          "target": "preposition",
+          "why": "On starts the phrase on the top shelf."
+        },
+        {
+          "type": "find",
+          "ask": "Tap every preposition.",
+          "words": "She/pronoun hung/verb the/article picture/noun above/preposition the/article couch/noun near/preposition the/article window./noun",
+          "target": "preposition",
+          "why": "Above and near each start a phrase."
+        },
+        {
+          "type": "paint",
+          "ask": "Name the job each word does.",
+          "words": "The/article path/noun through/preposition the/article tall/adjective trees/noun leads/verb home./adverb",
+          "jobs": [
+            "noun",
+            "verb",
+            "preposition",
+            "adjective"
+          ],
+          "why": "Through the tall trees is 1 phrase. It tells where the path goes."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence.",
+          "words": "The/article cat/noun from/preposition the/article farm/noun chased/verb a/article mouse./noun",
+          "why": "From the farm tells which cat."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence. You will not need every word.",
+          "words": "He/pronoun kept/verb the/article keys/noun in/preposition his/pronoun pocket/noun during/preposition the/article trip./noun",
+          "extra": [
+            "without/preposition"
+          ],
+          "why": "In his pocket tells where. During the trip tells when."
+        },
+        {
+          "type": "fix",
+          "ask": "The preposition is wrong. Tap it and fix it.",
+          "wrong": "The trail goes among the river and the road.",
+          "right": "The trail goes between the river and the road.",
+          "job": "preposition",
+          "why": "Between is for 2 things. Among is for 3 or more."
+        },
+        {
+          "type": "fix",
+          "ask": "The preposition is wrong. Tap it and fix it.",
+          "wrong": "He walked into the stairs to the roof.",
+          "right": "He walked up the stairs to the roof.",
+          "job": "preposition",
+          "why": "Up tells the direction he walked."
+        },
+        {
+          "type": "recall",
+          "ask": "Read it. Then cover it and write it from memory.",
+          "words": "The/article letter/noun under/preposition the/article mat/noun waited/verb for/preposition us./pronoun"
+        },
+        {
+          "type": "make",
+          "ask": "Write about your street. Use 2 preposition phrases.",
+          "target": "preposition",
+          "count": 2,
+          "min": 7
+        },
+        {
+          "type": "teach",
+          "ask": "What is a preposition phrase? Tell someone out loud.",
+          "say": "It is the preposition, its noun, and the words between them. The whole group works together, like under the old bridge."
+        }
+      ]
+    },
+    {
+      "title": "Keep the phrase by its noun",
+      "rule": "A phrase tells about the noun or verb near it. Keep the phrase right after the word it describes, or the sentence can point at the wrong thing.",
+      "show": "The/article man/noun with/preposition the/article red/adjective hat/noun waved./verb",
+      "items": [
+        {
+          "type": "find",
+          "ask": "Tap the preposition. Its phrase tells which window.",
+          "words": "The/article window/noun in/preposition the/article kitchen/noun faces/verb the/article garden./noun",
+          "target": "preposition",
+          "why": "In the kitchen tells which window."
+        },
+        {
+          "type": "find",
+          "ask": "Tap every preposition.",
+          "words": "She/pronoun spoke/verb to/preposition the/article class/noun about/preposition the/article trip/noun on/preposition Friday./noun",
+          "target": "preposition",
+          "why": "Each phrase starts with a preposition and adds a detail."
+        },
+        {
+          "type": "paint",
+          "ask": "Name the job each word does.",
+          "words": "The/article hiker/noun with/preposition the/article heavy/adjective pack/noun rested/verb by/preposition noon./noun",
+          "jobs": [
+            "noun",
+            "verb",
+            "preposition"
+          ],
+          "why": "With the heavy pack describes the hiker. By noon tells when he rested."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence. Keep the phrase by the noun it describes.",
+          "words": "The/article girl/noun in/preposition the/article blue/adjective coat/noun found/verb the/article keys./noun",
+          "why": "In the blue coat goes right after girl, the noun it describes."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence. You will not need every word.",
+          "words": "He/pronoun read/verb the/article note/noun on/preposition the/article door/noun before/preposition dinner./noun",
+          "also": [
+            "He read the note on the door after dinner."
+          ],
+          "extra": [
+            "after/preposition"
+          ],
+          "why": "On the door tells which note. The time phrase comes last."
+        },
+        {
+          "type": "fix",
+          "ask": "The preposition is wrong. Tap it and fix it.",
+          "wrong": "The prize was shared between the 4 teams.",
+          "right": "The prize was shared among the 4 teams.",
+          "job": "preposition",
+          "why": "Among is for more than 2. Between is for 2."
+        },
+        {
+          "type": "fix",
+          "ask": "The preposition is wrong. Tap it and fix it.",
+          "wrong": "She was surprised from the news.",
+          "right": "She was surprised by the news.",
+          "job": "preposition",
+          "why": "Surprised pairs with by."
+        },
+        {
+          "type": "recall",
+          "ask": "Read it. Then cover it and write it from memory.",
+          "words": "The/article painting/noun above/preposition the/article desk/noun shows/verb a/article harbor/noun at/preposition dawn./noun"
+        },
+        {
+          "type": "make",
+          "ask": "Describe a person in a photo. Put a with phrase right after the person. Then tap the preposition.",
+          "target": "preposition",
+          "count": 1,
+          "min": 8,
+          "use": [
+            "with"
+          ]
+        },
+        {
+          "type": "teach",
+          "ask": "Why does a phrase belong near its noun? Tell someone out loud.",
+          "say": "A phrase describes the word near it. Put it in the wrong place and the sentence can describe the wrong thing."
+        }
+      ]
+    },
+    {
+      "title": "Cut a string of phrases",
+      "rule": "Strong writing does not stack phrase after phrase. Keep the phrase that adds the most, and turn the rest into plain words or cut them.",
+      "show": "The/article trail/noun behind/preposition the/article school/noun climbs/verb to/preposition the/article ridge./noun",
+      "items": [
+        {
+          "type": "find",
+          "ask": "Tap every preposition. Count the phrases in a row.",
+          "words": "He/pronoun wrote/verb the/article report/noun in/preposition a/article hurry/noun at/preposition his/pronoun desk/noun on/preposition Monday./noun",
+          "target": "preposition",
+          "why": "3 phrases in a row tell how, where and when. A string like this can be cut down."
+        },
+        {
+          "type": "find",
+          "ask": "Tap every preposition.",
+          "words": "The/article application/noun from/preposition the/article student/noun in/preposition the/article front/adjective row/noun stood/verb out./adverb",
+          "target": "preposition",
+          "why": "From the student and in the front row both add detail. Stacked phrases slow the line down."
+        },
+        {
+          "type": "paint",
+          "ask": "Name the job each word does.",
+          "words": "She/pronoun put/verb the/article box/noun of/preposition books/noun by/preposition the/article door/noun for/preposition pickup./noun",
+          "jobs": [
+            "noun",
+            "verb",
+            "preposition"
+          ],
+          "why": "Of books tells which box. By the door tells where. For pickup tells why."
+        },
+        {
+          "type": "build",
+          "ask": "Build 1 sentence from 2 short ideas. The phrases open and close it.",
+          "words": "After/preposition the/article game/noun she/pronoun wrote/verb in/preposition her/pronoun journal./noun",
+          "why": "After the game sets the time. In her journal tells where she wrote."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence. You will not need every word.",
+          "words": "The/article manager/noun of/preposition the/article store/noun on/preposition the/article corner/noun called/verb about/preposition the/article schedule./noun",
+          "extra": [
+            "corners/noun"
+          ],
+          "why": "Of the store and on the corner both point to the manager. About the schedule tells what the call covered."
+        },
+        {
+          "type": "fix",
+          "ask": "This line is from a cover letter. The preposition is wrong. Tap it and fix it.",
+          "wrong": "She applied to the position in the deadline.",
+          "right": "She applied to the position by the deadline.",
+          "job": "preposition",
+          "why": "By sets the latest time. In does not fit a deadline."
+        },
+        {
+          "type": "fix",
+          "ask": "The preposition is wrong. Tap it and fix it.",
+          "wrong": "He divided the snacks between the 3 of us.",
+          "right": "He divided the snacks among the 3 of us.",
+          "job": "preposition",
+          "why": "Among fits 3 or more people."
+        },
+        {
+          "type": "recall",
+          "ask": "Read it. Then cover it and write it from memory.",
+          "words": "The/article note/noun on/preposition the/article fridge/noun was/verb for/preposition the/article family/noun from/preposition Dad./noun"
+        },
+        {
+          "type": "make",
+          "ask": "Write about your weekend in 1 sentence. Use 1 preposition phrase, no more. Then tap the preposition.",
+          "target": "preposition",
+          "count": 1,
+          "min": 7
+        },
+        {
+          "type": "teach",
+          "ask": "How do you fix a sentence with a string of phrases? Explain it out loud.",
+          "say": "Keep the phrase that adds the most. Turn the others into plain words or cut them, so the main idea stands out."
+        }
+      ]
+    }
+  ]
+}
