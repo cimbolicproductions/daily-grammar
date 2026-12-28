@@ -1,0 +1,436 @@
+{
+  "date": "2027-01-04",
+  "idea": "Articles",
+  "strand": "describing",
+  "paints": "article",
+  "buildsOn": [
+    "2026-12-26",
+    "2026-12-29"
+  ],
+  "levels": [
+    {
+      "title": "A or the",
+      "rule": "Use a for any one. Use the for that one, the one you mean.",
+      "show": "I/pronoun see/verb a/article cat./noun The/article cat/noun is/verb black./adjective",
+      "items": [
+        {
+          "type": "find",
+          "ask": "Tap the word a. It means any one.",
+          "words": "A/article dog/noun runs/verb fast./adverb",
+          "target": "article",
+          "why": "A means any one dog."
+        },
+        {
+          "type": "find",
+          "ask": "Tap the word the. It means that one.",
+          "words": "The/article hen/noun sits/verb on/preposition eggs./noun",
+          "target": "article",
+          "why": "The means that one hen."
+        },
+        {
+          "type": "paint",
+          "ask": "Name the job each word does.",
+          "words": "The/article pig/noun eats/verb corn./noun",
+          "jobs": [
+            "article",
+            "noun",
+            "verb"
+          ],
+          "photo": "pig",
+          "why": "The points to that one pig."
+        },
+        {
+          "type": "build",
+          "ask": "Build a sentence about the picture.",
+          "words": "A/article cat/noun sleeps/verb on/preposition the/article mat./noun",
+          "photo": "cat",
+          "why": "A cat can be any cat. The mat is the one in the picture."
+        },
+        {
+          "type": "build",
+          "ask": "Build a sentence about the picture. You will not need every word.",
+          "words": "The/article frog/noun sits/verb on/preposition a/article log./noun",
+          "extra": [
+            "an/article"
+          ],
+          "photo": "frog",
+          "why": "The frog is that one frog."
+        },
+        {
+          "type": "fix",
+          "ask": "The small word is wrong. Tap it.",
+          "wrong": "A sun rises in the east.",
+          "right": "The sun rises in the east.",
+          "job": "article",
+          "choices": [
+            "The",
+            "A",
+            "An"
+          ],
+          "why": "There is only 1 sun, so say the sun."
+        },
+        {
+          "type": "fix",
+          "ask": "The small word is wrong. Tap it.",
+          "wrong": "I see a moon in the sky.",
+          "right": "I see the moon in the sky.",
+          "job": "article",
+          "choices": [
+            "the",
+            "a",
+            "an"
+          ],
+          "why": "There is only 1 moon, so say the moon."
+        },
+        {
+          "type": "recall",
+          "ask": "Read it. Then cover it and build it again.",
+          "words": "The/article moon/noun is/verb up./adverb A/article star/noun shines./verb",
+          "by": "build"
+        },
+        {
+          "type": "make",
+          "ask": "Pick a or the to finish your sentence.",
+          "frame": "I see ___ bird in the sky.",
+          "bank": [
+            "a/article",
+            "the/article",
+            "an/article"
+          ],
+          "target": "article"
+        },
+        {
+          "type": "teach",
+          "ask": "When do you use a, and when do you use the? Tell someone out loud.",
+          "say": "Use a for any one. Use the for that one, the one you mean."
+        }
+      ]
+    },
+    {
+      "title": "A or an",
+      "rule": "Use an before a word that starts with a vowel sound. The vowels are a, e, i, o and u. Use a before the other sounds.",
+      "show": "I/pronoun ate/verb an/article apple/noun and/conjunction a/article plum./noun",
+      "items": [
+        {
+          "type": "find",
+          "ask": "Tap both small words, a and an.",
+          "words": "She/pronoun has/verb an/article egg/noun and/conjunction a/article bun./noun",
+          "target": "article",
+          "why": "An goes before egg. A goes before bun."
+        },
+        {
+          "type": "find",
+          "ask": "Tap every article.",
+          "words": "He/pronoun saw/verb an/article owl/noun in/preposition the/article tree./noun",
+          "target": "article",
+          "why": "An goes before owl. The points to that tree."
+        },
+        {
+          "type": "paint",
+          "ask": "Name the job each word does.",
+          "words": "An/article ant/noun bit/verb a/article toe./noun",
+          "jobs": [
+            "article",
+            "noun",
+            "verb"
+          ],
+          "why": "An goes before ant. A goes before toe."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence.",
+          "words": "I/pronoun want/verb an/article orange/noun and/conjunction a/article banana./noun",
+          "why": "An goes before orange. A goes before banana."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence. You will not need every word.",
+          "words": "She/pronoun drew/verb an/article umbrella/noun and/conjunction a/article house./noun",
+          "extra": [
+            "houses/noun"
+          ],
+          "why": "An goes before umbrella. A goes before house."
+        },
+        {
+          "type": "fix",
+          "ask": "The small word is wrong. Tap it and fix it.",
+          "wrong": "I ate a apple for lunch.",
+          "right": "I ate an apple for lunch.",
+          "job": "article",
+          "why": "Apple starts with a vowel sound, so use an."
+        },
+        {
+          "type": "fix",
+          "ask": "The small word is wrong. Tap it and fix it.",
+          "wrong": "He saw an bird in the yard.",
+          "right": "He saw a bird in the yard.",
+          "job": "article",
+          "why": "Bird does not start with a vowel sound, so use a."
+        },
+        {
+          "type": "recall",
+          "ask": "Read it. Then cover it and write it from memory.",
+          "words": "An/article ox/noun ate/verb a/article leaf./noun"
+        },
+        {
+          "type": "make",
+          "ask": "Write about a snack. Use a or an 2 times.",
+          "target": "article",
+          "count": 2,
+          "min": 5
+        },
+        {
+          "type": "teach",
+          "ask": "When do you use an instead of a? Tell someone out loud.",
+          "say": "Use an before a word that starts with a vowel sound, like an egg or an owl. Use a before the other sounds."
+        }
+      ]
+    },
+    {
+      "title": "Any one or that one",
+      "rule": "A means any one, not a special one. The means that one, the one both of you know about.",
+      "show": "I/pronoun need/verb a/article pen./noun The/article pen/noun on/preposition the/article desk/noun is/verb mine./pronoun",
+      "items": [
+        {
+          "type": "find",
+          "ask": "Tap every article.",
+          "words": "She/pronoun picked/verb a/article flower/noun from/preposition the/article garden./noun",
+          "target": "article",
+          "why": "A flower means any one flower. The garden is the one she was in."
+        },
+        {
+          "type": "find",
+          "ask": "Tap every article.",
+          "words": "He/pronoun closed/verb the/article gate/noun and/conjunction fed/verb a/article goat./noun",
+          "target": "article",
+          "why": "The gate is that one gate. A goat is any one goat."
+        },
+        {
+          "type": "paint",
+          "ask": "Name the job each word does.",
+          "words": "The/article tall/adjective man/noun carried/verb a/article box./noun",
+          "jobs": [
+            "article",
+            "noun",
+            "verb",
+            "adjective"
+          ],
+          "why": "The man is that one man. A box is any one box."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence.",
+          "words": "A/article bird/noun built/verb a/article nest/noun in/preposition the/article oak./noun",
+          "why": "A bird and a nest are any ones. The oak is that one tree."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence. You will not need every word.",
+          "words": "The/article teacher/noun read/verb a/article story/noun to/preposition the/article class./noun",
+          "extra": [
+            "an/article"
+          ],
+          "why": "The teacher and the class are the ones in the room. A story is any one story."
+        },
+        {
+          "type": "fix",
+          "ask": "Tap the wrong article and fix it.",
+          "wrong": "I lost my key. Have you seen a key?",
+          "right": "I lost my key. Have you seen the key?",
+          "job": "article",
+          "why": "Both of you know which key. Use the."
+        },
+        {
+          "type": "fix",
+          "ask": "Tap the wrong article and fix it.",
+          "wrong": "He asked for the pencil. Any pencil on the desk is fine.",
+          "right": "He asked for a pencil. Any pencil on the desk is fine.",
+          "job": "article",
+          "why": "Any pencil means a, not the."
+        },
+        {
+          "type": "recall",
+          "ask": "Read it. Then cover it and write it from memory.",
+          "words": "A/article fox/noun ran/verb past/preposition the/article barn/noun at/preposition dawn./noun"
+        },
+        {
+          "type": "make",
+          "ask": "Write 2 short sentences. Use a in the first and the in the second for the same thing.",
+          "target": "article",
+          "count": 2,
+          "min": 7
+        },
+        {
+          "type": "teach",
+          "ask": "What is the difference between a and the? Tell someone out loud.",
+          "say": "A means any one. The means that one, the one both of you know about."
+        }
+      ]
+    },
+    {
+      "title": "When to use none",
+      "rule": "Some nouns take no article at all. Names of sports, school subjects, meals and languages take none. Water and sand take none when you mean them in general.",
+      "show": "She/pronoun plays/verb soccer/noun after/preposition school./noun",
+      "items": [
+        {
+          "type": "find",
+          "ask": "Tap the article. One noun here takes none.",
+          "words": "He/pronoun speaks/verb Spanish/noun and/conjunction plays/verb the/article piano./noun",
+          "target": "article",
+          "why": "Spanish takes no article. The piano takes the."
+        },
+        {
+          "type": "find",
+          "ask": "Tap the article. One noun here takes none.",
+          "words": "We/pronoun eat/verb breakfast/noun at/preposition the/article table./noun",
+          "target": "article",
+          "why": "Breakfast takes no article. The table takes the."
+        },
+        {
+          "type": "paint",
+          "ask": "Name the job each word does.",
+          "words": "Kids/noun drink/verb water/noun after/preposition the/article game./noun",
+          "jobs": [
+            "noun",
+            "verb",
+            "preposition",
+            "article"
+          ],
+          "why": "Water takes no article here. The game takes the."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence.",
+          "words": "They/pronoun play/verb tennis/noun on/preposition the/article court./noun",
+          "why": "Tennis takes no article. The court takes the."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence. You will not need every word.",
+          "words": "We/pronoun study/verb science/noun in/preposition the/article morning./noun",
+          "extra": [
+            "a/article"
+          ],
+          "why": "Science takes no article. The morning takes the."
+        },
+        {
+          "type": "fix",
+          "ask": "The preposition is wrong. Tap it and fix it.",
+          "wrong": "She plays soccer the Fridays.",
+          "right": "She plays soccer on Fridays.",
+          "job": "preposition",
+          "why": "Soccer takes no article. On Fridays tells when."
+        },
+        {
+          "type": "fix",
+          "ask": "The verb is wrong. Tap it and fix it.",
+          "wrong": "She speak Spanish at home.",
+          "right": "She speaks Spanish at home.",
+          "job": "verb",
+          "why": "Spanish takes no article. Speaks matches she."
+        },
+        {
+          "type": "recall",
+          "ask": "Read it. Then cover it and write it from memory.",
+          "words": "The/article team/noun plays/verb baseball/noun on/preposition Saturdays./noun"
+        },
+        {
+          "type": "make",
+          "ask": "Write about your day. Name a sport or a subject with no article. Then tap 1 article you did use.",
+          "target": "article",
+          "count": 1,
+          "min": 7
+        },
+        {
+          "type": "teach",
+          "ask": "Which nouns take no article? Tell someone out loud.",
+          "say": "Sports, school subjects, meals and languages take no article. Play soccer. Eat breakfast. Speak Spanish. Study math."
+        }
+      ]
+    },
+    {
+      "title": "A the first time, the after that",
+      "rule": "Name a thing with a the first time. After that, both of you know which one, so use the. The same pattern runs through stories, instructions and essays.",
+      "show": "I/pronoun bought/verb a/article notebook./noun The/article notebook/noun has/verb a/article red/adjective cover./noun",
+      "items": [
+        {
+          "type": "find",
+          "ask": "Tap every article.",
+          "words": "She/pronoun adopted/verb a/article puppy./noun The/article puppy/noun sleeps/verb by/preposition her/pronoun door./noun",
+          "target": "article",
+          "why": "A puppy names it first. The puppy is the same one after that."
+        },
+        {
+          "type": "find",
+          "ask": "Tap every article.",
+          "words": "He/pronoun opened/verb a/article shop./noun The/article shop/noun sells/verb used/adjective books./noun",
+          "target": "article",
+          "why": "First a shop. Then the shop, the one he opened."
+        },
+        {
+          "type": "paint",
+          "ask": "Name the job each word does.",
+          "words": "A/article hiker/noun found/verb the/article old/adjective bridge./noun",
+          "jobs": [
+            "article",
+            "noun",
+            "verb",
+            "adjective"
+          ],
+          "why": "The bridge is a known one, the one the story means."
+        },
+        {
+          "type": "build",
+          "ask": "Turn the 2 short sentences into 1 idea across 2 sentences. Keep a first, the second.",
+          "words": "I/pronoun saw/verb a/article comet./noun The/article comet/noun crossed/verb the/article sky./noun",
+          "why": "A comet names it first. The comet and the sky are known after that."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentences. You will not need every word.",
+          "words": "We/pronoun rented/verb a/article cabin./noun The/article cabin/noun stood/verb near/preposition a/article lake./noun",
+          "also": [
+            "We rented a cabin. The cabin stood near the lake."
+          ],
+          "extra": [
+            "the/article"
+          ],
+          "why": "A cabin first. The cabin after that. A lake is new, so it takes a."
+        },
+        {
+          "type": "fix",
+          "ask": "This line opens a story. One article is wrong. Tap it and fix it.",
+          "wrong": "I found the key on the sidewalk yesterday.",
+          "right": "I found a key on the sidewalk yesterday.",
+          "job": "article",
+          "why": "First mention in a story takes a. The comes after the reader knows which one."
+        },
+        {
+          "type": "fix",
+          "ask": "One article is wrong. Tap it and fix it.",
+          "wrong": "He built a shelf. A shelf holds his books now.",
+          "right": "He built a shelf. The shelf holds his books now.",
+          "job": "article",
+          "why": "Second mention of the same shelf takes the."
+        },
+        {
+          "type": "recall",
+          "ask": "Read it. Then cover it and write it from memory.",
+          "words": "A/article stranger/noun knocked./verb The/article sound/noun woke/verb the/article house./noun"
+        },
+        {
+          "type": "make",
+          "ask": "Start a story in 2 short sentences. Name something with a first, then use the for it. Then tap both articles.",
+          "target": "article",
+          "count": 2,
+          "min": 8
+        },
+        {
+          "type": "teach",
+          "ask": "How do a and the work across 2 sentences? Explain it out loud.",
+          "say": "Use a the first time you name a thing. Once the reader knows which one, use the. A dog ran up. The dog was wet."
+        }
+      ]
+    }
+  ]
+}
