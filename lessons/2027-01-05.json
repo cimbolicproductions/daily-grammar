@@ -1,0 +1,458 @@
+{
+  "buildsOn": [
+    "2026-12-28",
+    "2026-12-30"
+  ],
+  "date": "2027-01-05",
+  "idea": "Conjunctions",
+  "levels": [
+    {
+      "items": [
+        {
+          "ask": "Tap the joining word and.",
+          "target": "conjunction",
+          "type": "find",
+          "why": "And joins Kim and Sam.",
+          "words": "Kim/noun and/conjunction Sam/noun run./verb"
+        },
+        {
+          "ask": "Tap the joining word and.",
+          "target": "conjunction",
+          "type": "find",
+          "why": "And joins sing and dance.",
+          "words": "I/pronoun sing/verb and/conjunction dance./verb"
+        },
+        {
+          "ask": "Name the job each word does.",
+          "jobs": [
+            "conjunction",
+            "noun",
+            "verb"
+          ],
+          "type": "paint",
+          "why": "And joins pig and hen. Eat tells what they do.",
+          "words": "The/article pig/noun and/conjunction hen/noun eat./verb"
+        },
+        {
+          "also": [
+            "The dog and cat nap on mats."
+          ],
+          "ask": "Build a sentence.",
+          "type": "build",
+          "why": "And joins cat and dog. The 2 joined words can swap places.",
+          "words": "The/article cat/noun and/conjunction dog/noun nap/verb on/preposition mats./noun"
+        },
+        {
+          "also": [
+            "Ben picks blue and red pens."
+          ],
+          "ask": "Build a sentence. You will not need every word.",
+          "extra": [
+            "ran/verb"
+          ],
+          "type": "build",
+          "why": "And joins red and blue. The 2 joined words can swap places.",
+          "words": "Ben/noun picks/verb red/adjective and/conjunction blue/adjective pens./noun"
+        },
+        {
+          "ask": "The joining word is missing. Tap the wrong word.",
+          "choices": [
+            "and",
+            "the",
+            "on"
+          ],
+          "job": "conjunction",
+          "right": "The cat and dog nap.",
+          "type": "fix",
+          "why": "And joins cat and dog so they can nap together.",
+          "wrong": "The cat the dog nap."
+        },
+        {
+          "ask": "The joining word is wrong. Tap it.",
+          "choices": [
+            "and",
+            "in",
+            "up"
+          ],
+          "job": "conjunction",
+          "right": "I hop and skip.",
+          "type": "fix",
+          "why": "And joins hop and skip, 2 things I do.",
+          "wrong": "I hop on skip."
+        },
+        {
+          "ask": "Read it. Then cover it and build it again.",
+          "by": "build",
+          "type": "recall",
+          "words": "Tom/noun reads/verb and/conjunction sings./verb"
+        },
+        {
+          "ask": "Pick the joining word to finish your sentence.",
+          "bank": [
+            "and/conjunction",
+            "but/conjunction",
+            "or/conjunction"
+          ],
+          "frame": "Ben ___ Ana swim.",
+          "target": "conjunction",
+          "type": "make"
+        },
+        {
+          "ask": "What does the word and do? Tell someone out loud.",
+          "say": "And joins words. It adds one thing to another, like cat and dog.",
+          "type": "teach"
+        }
+      ],
+      "rule": "And joins words. It adds one thing to another.",
+      "show": "The/article dog/noun and/conjunction cat/noun nap./verb",
+      "title": "And joins"
+    },
+    {
+      "items": [
+        {
+          "ask": "Tap the joining word but.",
+          "target": "conjunction",
+          "type": "find",
+          "why": "But joins the wet road to driving on anyway.",
+          "words": "The/article road/noun was/verb wet,/adjective but/conjunction we/pronoun drove/verb on./adverb"
+        },
+        {
+          "ask": "Tap the joining word or.",
+          "target": "conjunction",
+          "type": "find",
+          "why": "Or gives a choice, walk or ride.",
+          "words": "You/pronoun can/verb walk/verb or/conjunction ride/verb home./noun"
+        },
+        {
+          "ask": "Name the job each word does.",
+          "jobs": [
+            "conjunction",
+            "noun",
+            "verb"
+          ],
+          "type": "paint",
+          "why": "And joins coat and gloves, 2 things she packed.",
+          "words": "She/pronoun packed/verb a/article coat/noun and/conjunction gloves./noun"
+        },
+        {
+          "ask": "Build the sentence.",
+          "type": "build",
+          "why": "But shows the clash. She wanted soup, but the pot was empty.",
+          "words": "Maya/noun wanted/verb soup,/noun but/conjunction the/article pot/noun was/verb empty./adjective"
+        },
+        {
+          "ask": "Build the sentence. You will not need every word.",
+          "extra": [
+            "reads/verb"
+          ],
+          "type": "build",
+          "why": "Or gives a choice, read or draw.",
+          "words": "He/pronoun may/verb read/verb or/conjunction draw/verb after/preposition lunch./noun"
+        },
+        {
+          "ask": "You must pick just 1 drink. The joining word is wrong. Tap it and fix it.",
+          "job": "conjunction",
+          "right": "Pick one: take the red cup or the blue cup.",
+          "type": "fix",
+          "why": "Picking just 1 is a choice, so the joining word is or.",
+          "wrong": "Pick one: take the red cup and the blue cup."
+        },
+        {
+          "ask": "The joining word is wrong. Tap it and fix it.",
+          "job": "conjunction",
+          "right": "The cake looked good, but it tasted dry.",
+          "type": "fix",
+          "why": "Looked good and tasted dry clash, so the joining word is but.",
+          "wrong": "The cake looked good, and it tasted dry."
+        },
+        {
+          "ask": "Read it. Then cover it and write it from memory.",
+          "type": "recall",
+          "words": "Dad/noun cooked/verb rice,/noun and/conjunction Ana/noun set/verb the/article table./noun"
+        },
+        {
+          "ask": "Write about a plan that went wrong. Use but to show the clash.",
+          "count": 1,
+          "min": 6,
+          "target": "conjunction",
+          "type": "make",
+          "use": [
+            "but"
+          ]
+        },
+        {
+          "ask": "How are and, but and or different? Tell someone out loud.",
+          "say": "And adds. But shows a clash. Or gives a choice.",
+          "type": "teach"
+        }
+      ],
+      "rule": "And adds. But shows a clash. Or gives a choice.",
+      "show": "I/pronoun wanted/verb tea,/noun but/conjunction I/pronoun chose/verb juice./noun",
+      "title": "And, but, or"
+    },
+    {
+      "items": [
+        {
+          "ask": "Tap the joining word.",
+          "target": "conjunction",
+          "type": "find",
+          "why": "And joins 2 complete sentences, so a comma comes before it.",
+          "words": "The/article library/noun closed/verb early,/adverb and/conjunction the/article students/noun went/verb home./noun"
+        },
+        {
+          "ask": "Tap the joining word.",
+          "target": "conjunction",
+          "type": "find",
+          "why": "But joins 2 complete sentences, so a comma comes before it.",
+          "words": "I/pronoun finished/verb my/pronoun work,/noun but/conjunction the/article printer/noun was/verb broken./adjective"
+        },
+        {
+          "ask": "Name the job each word does.",
+          "jobs": [
+            "conjunction",
+            "noun",
+            "verb"
+          ],
+          "type": "paint",
+          "why": "And joins the 2 sentences. Practiced and won are the verbs.",
+          "words": "The/article team/noun practiced/verb hard,/adverb and/conjunction they/pronoun won/verb the/article game./noun"
+        },
+        {
+          "ask": "Build the sentence.",
+          "type": "build",
+          "why": "So joins 2 complete sentences, so a comma comes before it.",
+          "words": "The/article storm/noun passed,/verb so/conjunction the/article boats/noun left/verb the/article harbor./noun"
+        },
+        {
+          "ask": "Build the sentence. You will not need every word.",
+          "extra": [
+            "melts/verb"
+          ],
+          "type": "build",
+          "why": "And joins 2 complete sentences, so a comma comes before it.",
+          "words": "The/article ice/noun melted,/verb and/conjunction the/article path/noun grew/verb muddy./adjective"
+        },
+        {
+          "ask": "A comma is missing before the joining word. Tap the word it follows and fix it.",
+          "job": "mark",
+          "right": "The bell rang, and the class lined up.",
+          "type": "fix",
+          "why": "And joins 2 complete sentences here, so rang needs a comma after it.",
+          "wrong": "The bell rang and the class lined up."
+        },
+        {
+          "ask": "This comma does not belong. Tap the word it follows and fix it.",
+          "job": "mark",
+          "right": "She bought pens and pencils for class.",
+          "type": "fix",
+          "why": "And joins only 2 words here, pens and pencils, so no comma is needed.",
+          "wrong": "She bought pens, and pencils for class."
+        },
+        {
+          "ask": "Read it. Then cover it and write it from memory.",
+          "type": "recall",
+          "words": "The/article wind/noun rose,/verb and/conjunction the/article leaves/noun scattered/verb across/preposition the/article yard./noun"
+        },
+        {
+          "ask": "Write 2 complete sentences joined into 1. Put a comma before the joining word.",
+          "count": 1,
+          "has": ",",
+          "min": 8,
+          "target": "conjunction",
+          "type": "make",
+          "use": [
+            "and",
+            "but",
+            "so",
+            "or"
+          ]
+        },
+        {
+          "ask": "When does a joining word need a comma before it? Tell someone out loud.",
+          "say": "Put a comma before a joining word when it joins 2 complete sentences. Leave it out when it joins only words.",
+          "type": "teach"
+        }
+      ],
+      "rule": "When a joining word joins 2 complete sentences, put a comma before it. When it joins only words, leave the comma out.",
+      "show": "The/article rain/noun stopped,/verb and/conjunction we/pronoun went/verb outside./adverb",
+      "title": "Comma before the joiner"
+    },
+    {
+      "items": [
+        {
+          "ask": "Tap both joining words.",
+          "target": "conjunction",
+          "type": "find",
+          "why": "Neither pairs with nor. Both rain and wind are no.",
+          "words": "Neither/conjunction rain/noun nor/conjunction wind/noun stopped/verb the/article hike./noun"
+        },
+        {
+          "ask": "Tap both joining words.",
+          "target": "conjunction",
+          "type": "find",
+          "why": "Either pairs with or. The choice is Maya or Leo.",
+          "words": "Either/conjunction Maya/noun or/conjunction Leo/noun will/verb bring/verb the/article map./noun"
+        },
+        {
+          "ask": "Name the job each word does.",
+          "jobs": [
+            "conjunction",
+            "adjective",
+            "noun"
+          ],
+          "type": "paint",
+          "why": "Neither pairs with nor. Red and blue describe the pens.",
+          "words": "Neither/conjunction the/article red/adjective pen/noun nor/conjunction the/article blue/adjective one/noun worked./verb"
+        },
+        {
+          "ask": "Build the sentence.",
+          "type": "build",
+          "why": "Either pairs with or. The choice is leave now or miss the ferry.",
+          "words": "Either/conjunction we/pronoun leave/verb now/adverb or/conjunction we/pronoun miss/verb the/article ferry./noun"
+        },
+        {
+          "also": [
+            "Neither the salad nor the soup had salt."
+          ],
+          "ask": "Build the sentence. You will not need every word.",
+          "extra": [
+            "soups/noun"
+          ],
+          "type": "build",
+          "why": "Neither pairs with nor. Soup and salad can swap places.",
+          "words": "Neither/conjunction the/article soup/noun nor/conjunction the/article salad/noun had/verb salt./noun"
+        },
+        {
+          "ask": "You must reach me 1 way tonight. The second joining word is wrong. Tap it and fix it.",
+          "job": "conjunction",
+          "right": "Either you call me or you text me tonight.",
+          "type": "fix",
+          "why": "Either pairs with or, not with nor.",
+          "wrong": "Either you call me nor you text me tonight."
+        },
+        {
+          "ask": "Both of them are a no. The second joining word is wrong. Tap it and fix it.",
+          "job": "conjunction",
+          "right": "Neither Ana nor Ben brought the ladder.",
+          "type": "fix",
+          "why": "Neither pairs with nor, not with or.",
+          "wrong": "Neither Ana or Ben brought the ladder."
+        },
+        {
+          "ask": "Read it. Then cover it and write it from memory.",
+          "type": "recall",
+          "words": "Neither/conjunction snow/noun nor/conjunction ice/noun covered/verb the/article steps/noun this/pronoun morning./noun"
+        },
+        {
+          "ask": "Write about a choice between 2 plans. Use either and or.",
+          "count": 2,
+          "min": 8,
+          "target": "conjunction",
+          "type": "make",
+          "use": [
+            "either",
+            "or"
+          ]
+        },
+        {
+          "ask": "Which joining words work as pairs? Tell someone out loud.",
+          "say": "Either pairs with or. Neither pairs with nor. The pairs work together, so do not mix them.",
+          "type": "teach"
+        }
+      ],
+      "rule": "Either pairs with or for a choice between 2. Neither pairs with nor when both are no.",
+      "show": "Either/conjunction the/article bus/noun or/conjunction the/article train/noun will/verb get/verb us/pronoun there./adverb",
+      "title": "Either and or, neither and nor"
+    },
+    {
+      "items": [
+        {
+          "ask": "Tap the joining word that gives a result.",
+          "target": "conjunction",
+          "type": "find",
+          "why": "So shows the result. The road closed, so the team took a longer route.",
+          "words": "The/article road/noun closed,/verb so/conjunction the/article team/noun took/verb a/article longer/adjective route./noun"
+        },
+        {
+          "ask": "Tap the joining word that shows a surprise.",
+          "target": "conjunction",
+          "type": "find",
+          "why": "Yet shows the surprise. She trained all winter, yet she still felt nervous.",
+          "words": "She/pronoun trained/verb all winter,/noun yet/conjunction she/pronoun still/adverb felt/verb nervous/adjective before/preposition the/article race./noun"
+        },
+        {
+          "ask": "Name the job each word does.",
+          "jobs": [
+            "conjunction",
+            "adverb",
+            "verb"
+          ],
+          "type": "paint",
+          "why": "But contrasts writing carefully with missing the deadline. Carefully and still are adverbs.",
+          "words": "He/pronoun wrote/verb carefully,/adverb but/conjunction he/pronoun still/adverb missed/verb the/article deadline./noun"
+        },
+        {
+          "ask": "Turn the 2 short sentences into 1. I woke late. I still caught the bus.",
+          "type": "build",
+          "why": "But shows the contrast. Waking late points one way, catching the bus points the other.",
+          "words": "I/pronoun woke/verb late,/adverb but/conjunction I/pronoun still/adverb caught/verb the/article bus./noun"
+        },
+        {
+          "also": [
+            "The library was closed, so we finished early and studied at home that day."
+          ],
+          "ask": "Build the sentence. You will not need every word.",
+          "extra": [
+            "closes/verb"
+          ],
+          "type": "build",
+          "why": "So gives the result of the closed library. Studied and finished can swap places.",
+          "words": "The/article library/noun was/verb closed,/adjective so/conjunction we/pronoun studied/verb at/preposition home/noun and/conjunction finished/verb early/adverb that day./noun"
+        },
+        {
+          "ask": "This line is from a college application essay. The joining word hides the logic. Tap it and fix it.",
+          "job": "conjunction",
+          "right": "I missed the first rehearsal, yet the director kept my part.",
+          "type": "fix",
+          "why": "Keeping the part is a surprise after a missed rehearsal, so the joining word is yet, not so.",
+          "wrong": "I missed the first rehearsal, so the director kept my part."
+        },
+        {
+          "ask": "This line is from an email to a coach. The joining word is wrong. Tap it and fix it.",
+          "job": "conjunction",
+          "right": "The bus never came, so we walked to school.",
+          "type": "fix",
+          "why": "Walking to school is the result of the bus never coming, so the joining word is so.",
+          "wrong": "The bus never came, but we walked to school."
+        },
+        {
+          "ask": "Read it. Then cover it and write it from memory.",
+          "type": "recall",
+          "words": "The/article trail/noun was/verb muddy,/adjective yet/conjunction the/article group/noun reached/verb the/article summit/noun by/preposition noon./noun"
+        },
+        {
+          "ask": "Write something true about a goal you are working toward. Use a joining word that shows a contrast or a result.",
+          "count": 1,
+          "min": 10,
+          "target": "conjunction",
+          "type": "make",
+          "use": [
+            "but",
+            "yet",
+            "so"
+          ]
+        },
+        {
+          "ask": "How do you pick a joining word? Explain it out loud.",
+          "say": "Ask how the 2 ideas connect. And adds, but and yet contrast, or offers a choice, and so gives a result. Pick the word that shows that link.",
+          "type": "teach"
+        }
+      ],
+      "rule": "Pick a joining word that shows the logic. And adds, but and yet contrast, or offers a choice, and so gives a result.",
+      "show": "The/article deadline/noun moved,/verb so/conjunction I/pronoun rewrote/verb the/article opening/noun of/preposition my/pronoun essay./noun",
+      "title": "Pick the joiner that shows the logic"
+    }
+  ],
+  "paints": "conjunction",
+  "strand": "joining"
+}
