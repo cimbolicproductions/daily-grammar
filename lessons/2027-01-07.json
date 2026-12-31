@@ -1,0 +1,440 @@
+{
+  "buildsOn": [
+    "2026-12-28",
+    "2027-01-06"
+  ],
+  "date": "2027-01-07",
+  "idea": "Making them match",
+  "levels": [
+    {
+      "items": [
+        {
+          "ask": "Tap the verb in this sentence.",
+          "target": "verb",
+          "type": "find",
+          "why": "Runs matches 1 dog. 1 dog takes runs, not run.",
+          "words": "The/article dog/noun runs./verb"
+        },
+        {
+          "ask": "Tap the verb in this sentence.",
+          "target": "verb",
+          "type": "find",
+          "why": "Run matches dogs. Dogs means more than 1.",
+          "words": "The/article dogs/noun run./verb"
+        },
+        {
+          "ask": "Name the job each word does.",
+          "jobs": [
+            "noun",
+            "verb"
+          ],
+          "type": "paint",
+          "why": "Cat names 1 animal and sleeps matches it. Dogs names more than 1.",
+          "words": "The/article cat/noun sleeps/verb by/preposition dogs./noun"
+        },
+        {
+          "ask": "Build a sentence.",
+          "type": "build",
+          "why": "1 dog takes runs.",
+          "words": "The/article dog/noun runs/verb fast./adverb"
+        },
+        {
+          "ask": "Build a sentence. You will not need every word.",
+          "extra": [
+            "runs/verb"
+          ],
+          "type": "build",
+          "why": "Dogs means more than 1, so the verb is run, not runs.",
+          "words": "The/article dogs/noun run/verb in/preposition mud./noun"
+        },
+        {
+          "ask": "One verb is wrong. Tap it.",
+          "choices": [
+            "runs",
+            "run",
+            "running"
+          ],
+          "job": "verb",
+          "right": "The dog runs in the yard.",
+          "type": "fix",
+          "why": "1 dog takes runs. Run is for more than 1.",
+          "wrong": "The dog run in the yard."
+        },
+        {
+          "ask": "One verb is wrong. Tap it.",
+          "choices": [
+            "run",
+            "runs",
+            "running"
+          ],
+          "job": "verb",
+          "right": "The dogs run in the mud.",
+          "type": "fix",
+          "why": "Dogs means more than 1, so the verb is run.",
+          "wrong": "The dogs runs in the mud."
+        },
+        {
+          "ask": "Read it. Then cover it and build it again.",
+          "by": "build",
+          "type": "recall",
+          "words": "The/article hens/noun peck/verb corn./noun"
+        },
+        {
+          "ask": "Pick a verb to finish your sentence.",
+          "bank": [
+            "run./verb",
+            "play./verb",
+            "dig./verb",
+            "nap./verb"
+          ],
+          "frame": "The/article dogs/noun ___",
+          "target": "verb",
+          "type": "make"
+        },
+        {
+          "ask": "How does a verb change for 1 or for more than 1? Tell someone out loud.",
+          "say": "1 dog runs, but 2 dogs run. The verb changes to match who does it.",
+          "type": "teach"
+        }
+      ],
+      "rule": "A verb must match who does it. 1 dog runs. 2 dogs run.",
+      "show": "The/article dog/noun runs/verb and/conjunction the/article dogs/noun run./verb",
+      "title": "1 dog runs, 2 dogs run"
+    },
+    {
+      "items": [
+        {
+          "ask": "Tap the verb in this sentence.",
+          "target": "verb",
+          "type": "find",
+          "why": "Is matches 1 girl.",
+          "words": "The/article girl/noun is/verb tall/adjective and/conjunction kind./adjective"
+        },
+        {
+          "ask": "Tap the verb in this sentence.",
+          "target": "verb",
+          "type": "find",
+          "why": "Have matches Ben and Ana. They are 2 people.",
+          "words": "Ben/noun and/conjunction Ana/noun have/verb lunch./noun"
+        },
+        {
+          "ask": "Name the job each word does.",
+          "jobs": [
+            "noun",
+            "verb",
+            "pronoun"
+          ],
+          "type": "paint",
+          "why": "They means more than 1, so have fits. Bikes is a noun.",
+          "words": "They/pronoun have/verb 2 red/adjective bikes./noun"
+        },
+        {
+          "ask": "Build the sentence.",
+          "type": "build",
+          "why": "Boys means more than 1, so are fits.",
+          "words": "The/article boys/noun are/verb in/preposition class./noun"
+        },
+        {
+          "ask": "Build the sentence. You will not need every word.",
+          "extra": [
+            "have/verb"
+          ],
+          "type": "build",
+          "why": "She is 1 person, so has fits, not have.",
+          "words": "She/pronoun has/verb a/article new/adjective book./noun"
+        },
+        {
+          "ask": "The verb does not match its subject. Tap it and fix it.",
+          "job": "verb",
+          "right": "The students are in class now.",
+          "type": "fix",
+          "why": "Students means more than 1 and now is the present, so the verb is are.",
+          "wrong": "The students is in class now."
+        },
+        {
+          "ask": "The verb does not match its subject. Tap it and fix it.",
+          "job": "verb",
+          "right": "He has a ticket for today.",
+          "type": "fix",
+          "why": "He is 1 person, so the verb is has.",
+          "wrong": "He have a ticket for today."
+        },
+        {
+          "ask": "Read it. Then cover it and write it from memory.",
+          "type": "recall",
+          "words": "Our/pronoun class/noun has/verb a/article test/noun today./adverb"
+        },
+        {
+          "ask": "Write about you and a friend. Use are or have.",
+          "count": 1,
+          "min": 6,
+          "target": "verb",
+          "type": "make",
+          "use": [
+            "are",
+            "have"
+          ]
+        },
+        {
+          "ask": "When do you use is and has, and when do you use are and have? Tell someone out loud.",
+          "say": "Is and has go with 1. Are and have go with more than 1 and with you: they are, you have.",
+          "type": "teach"
+        }
+      ],
+      "rule": "Use is and has for 1. Use are and have for more than 1, and with you.",
+      "show": "She/pronoun is/verb here/adverb and/conjunction they/pronoun are/verb ready./adjective",
+      "title": "Is or are, has or have"
+    },
+    {
+      "items": [
+        {
+          "ask": "Tap the verb in this sentence.",
+          "target": "verb",
+          "type": "find",
+          "why": "Ride matches Ana and Luis together. 2 subjects take the plural verb.",
+          "words": "Ana/noun and/conjunction Luis/noun ride/verb bikes./noun"
+        },
+        {
+          "ask": "Tap the verb in this sentence.",
+          "target": "verb",
+          "type": "find",
+          "why": "Sleep matches the cat and the dog together, not just 1 of them.",
+          "words": "The/article cat/noun and/conjunction the/article dog/noun sleep/verb outside./adverb"
+        },
+        {
+          "ask": "Name the job each word does.",
+          "jobs": [
+            "noun",
+            "verb",
+            "conjunction"
+          ],
+          "type": "paint",
+          "why": "And joins Sam and Kim. 2 subjects take wash, not washes.",
+          "words": "Sam/noun and/conjunction Kim/noun wash/verb the/article car./noun"
+        },
+        {
+          "also": [
+            "The coach and the teacher watch the game."
+          ],
+          "ask": "Build the sentence.",
+          "type": "build",
+          "why": "Teacher and coach are 2 subjects, so the verb is watch.",
+          "words": "The/article teacher/noun and/conjunction the/article coach/noun watch/verb the/article game./noun"
+        },
+        {
+          "ask": "Build the sentence. You will not need every word.",
+          "extra": [
+            "plays/verb"
+          ],
+          "type": "build",
+          "why": "And joins Rosa and her brother, so the verb is play, not plays.",
+          "words": "Rosa/noun and/conjunction her/pronoun brother/noun play/verb chess/noun on/preposition Fridays./noun"
+        },
+        {
+          "ask": "The verb does not match its subjects. Tap it and fix it.",
+          "job": "verb",
+          "right": "Jack and Emma walk to school.",
+          "type": "fix",
+          "why": "Jack and Emma are 2 subjects, so the verb is walk.",
+          "wrong": "Jack and Emma walks to school."
+        },
+        {
+          "ask": "The verb does not match its subjects. Tap it and fix it.",
+          "job": "verb",
+          "right": "The forks and the spoons go in this drawer.",
+          "type": "fix",
+          "why": "Forks and spoons are 2 subjects joined by and, so the verb is go.",
+          "wrong": "The forks and the spoons goes in this drawer."
+        },
+        {
+          "ask": "Read it. Then cover it and write it from memory.",
+          "type": "recall",
+          "words": "Maria/noun and/conjunction Chen/noun plant/verb seeds/noun in/preposition spring./noun"
+        },
+        {
+          "ask": "Write about 2 people or 2 things doing something together. Use and to join them.",
+          "count": 1,
+          "min": 7,
+          "target": "verb",
+          "type": "make",
+          "use": [
+            "and"
+          ]
+        },
+        {
+          "ask": "What verb do 2 subjects joined by and take? Tell someone out loud.",
+          "say": "When and joins 2 subjects, they act as more than 1. Use the plural verb: Ana and Luis ride, not rides.",
+          "type": "teach"
+        }
+      ],
+      "rule": "2 subjects joined by and act as more than 1, so they take a plural verb. Mom and Dad cook, not cooks.",
+      "show": "Mom/noun and/conjunction Dad/noun cook/verb rice/noun for/preposition lunch./noun",
+      "title": "2 subjects joined by and"
+    },
+    {
+      "items": [
+        {
+          "ask": "Tap the verb in this sentence.",
+          "target": "verb",
+          "type": "find",
+          "why": "Brings matches each. Each means 1 at a time, so it is singular.",
+          "words": "Each/pronoun student/noun brings/verb a/article notebook./noun"
+        },
+        {
+          "ask": "Tap the verb in this sentence.",
+          "target": "verb",
+          "type": "find",
+          "why": "Is matches neither. Neither is singular.",
+          "words": "Neither/pronoun is/verb ready./adjective"
+        },
+        {
+          "ask": "Name the job each word does.",
+          "jobs": [
+            "pronoun",
+            "verb",
+            "noun"
+          ],
+          "type": "paint",
+          "why": "Each is singular, so the verb is was. The words in between do not change that.",
+          "words": "Each/pronoun of/preposition the/article twins/noun was/verb ready./adjective"
+        },
+        {
+          "ask": "Build the sentence.",
+          "type": "build",
+          "why": "Neither is singular, so the verb is opens, even though doors is plural.",
+          "words": "Neither/pronoun of/preposition the/article doors/noun opens/verb now./adverb"
+        },
+        {
+          "ask": "Build the sentence. You will not need every word.",
+          "extra": [
+            "were/verb"
+          ],
+          "type": "build",
+          "why": "None here means not any of 1 cake, so the verb is was, not were.",
+          "words": "None/pronoun of/preposition the/article cake/noun was/verb left./adjective"
+        },
+        {
+          "ask": "The verb does not match its subject. Tap it and fix it.",
+          "job": "verb",
+          "right": "Each of the players was ready.",
+          "type": "fix",
+          "why": "Each is the subject and it is singular. The words in between do not change the match.",
+          "wrong": "Each of the players were ready."
+        },
+        {
+          "ask": "The verb does not match its subject. Tap it and fix it.",
+          "job": "verb",
+          "right": "Neither of the answers is correct.",
+          "type": "fix",
+          "why": "Neither is singular, so the verb is is. Answers is plural but it is not the subject.",
+          "wrong": "Neither of the answers are correct."
+        },
+        {
+          "ask": "Read it. Then cover it and write it from memory.",
+          "type": "recall",
+          "words": "Each/pronoun of/preposition the/article songs/noun has/verb a/article chorus./noun"
+        },
+        {
+          "ask": "Write about a group where each person does 1 thing. Start with the word each.",
+          "count": 1,
+          "min": 7,
+          "target": "verb",
+          "type": "make",
+          "use": [
+            "each"
+          ]
+        },
+        {
+          "ask": "What kind of verb do each and neither take? Tell someone out loud.",
+          "say": "Each and neither mean 1 at a time, so they take a singular verb: each has, neither is.",
+          "type": "teach"
+        }
+      ],
+      "rule": "Each and neither are singular, so they take a singular verb. None is singular when it means not one person or thing.",
+      "show": "Each/pronoun of/preposition the/article girls/noun has/verb a/article part./noun",
+      "title": "Each, neither and none"
+    },
+    {
+      "items": [
+        {
+          "ask": "Tap the verb in this sentence.",
+          "target": "verb",
+          "type": "find",
+          "why": "Calls matches captain, which is 1. Rowers sits between them and is not the subject.",
+          "words": "The/article captain/noun of/preposition the/article rowers/noun calls/verb the/article pace./noun"
+        },
+        {
+          "ask": "Tap the verb in this sentence.",
+          "target": "verb",
+          "type": "find",
+          "why": "Hold matches boxes, which is plural. Shelf sits between them and is not the subject.",
+          "words": "The/article boxes/noun on/preposition the/article top/adjective shelf/noun hold/verb old/adjective photos./noun"
+        },
+        {
+          "ask": "Name the job each word does.",
+          "jobs": [
+            "noun",
+            "verb",
+            "preposition"
+          ],
+          "type": "paint",
+          "why": "Quality is the subject and it is singular. Essays sits between it and the verb, so the verb is impresses.",
+          "words": "The/article quality/noun of/preposition these/pronoun essays/noun impresses/verb readers./noun"
+        },
+        {
+          "ask": "Turn the 2 short sentences into 1. The report covers 2 trials. It shows clear results.",
+          "type": "build",
+          "why": "Shows matches report, which is singular. Trials sits between them and is plural.",
+          "words": "The/article report/noun on/preposition the/article two/adjective trials/noun shows/verb clear/adjective results./noun"
+        },
+        {
+          "ask": "Build the sentence. You will not need every word.",
+          "extra": [
+            "asks/verb"
+          ],
+          "type": "build",
+          "why": "Ask matches students, which is plural. Row sits between them, so asks does not fit.",
+          "words": "The/article students/noun in/preposition the/article front/adjective row/noun ask/verb good/adjective questions./noun"
+        },
+        {
+          "ask": "This line is from a job application. The verb does not match its subject. Tap it and fix it.",
+          "job": "verb",
+          "right": "The list of my duties includes training new staff.",
+          "type": "fix",
+          "why": "List is the subject and it is singular. Duties sits between it and the verb.",
+          "wrong": "The list of my duties include training new staff."
+        },
+        {
+          "ask": "This line is from an essay. The verb does not match its subject. Tap it and fix it.",
+          "job": "verb",
+          "right": "The quality of the arguments matters most in this essay.",
+          "type": "fix",
+          "why": "Quality is the subject and it is singular. Arguments sits between it and the verb.",
+          "wrong": "The quality of the arguments matter most in this essay."
+        },
+        {
+          "ask": "Read it. Then cover it and write it from memory.",
+          "type": "recall",
+          "words": "The/article leader/noun of/preposition the/article study/noun group/noun meets/verb on/preposition Fridays./noun"
+        },
+        {
+          "ask": "Write something true about a goal you have. Put a phrase between your subject and your verb, then tap your verb.",
+          "count": 1,
+          "min": 10,
+          "target": "verb",
+          "type": "make"
+        },
+        {
+          "ask": "How do you match a verb when words sit between it and the subject? Explain it out loud.",
+          "say": "Ignore the words between the subject and the verb when you match them. The leader of the volunteers speaks, because leader is singular.",
+          "type": "teach"
+        }
+      ],
+      "rule": "Words between the subject and the verb do not change the match. Find the real subject, then pick the verb for that subject alone.",
+      "show": "The/article leader/noun of/preposition the/article volunteers/noun speaks/verb first./adverb",
+      "title": "Words between subject and verb"
+    }
+  ],
+  "paints": "verb",
+  "strand": "doing"
+}
