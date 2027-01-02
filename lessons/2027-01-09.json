@@ -1,0 +1,439 @@
+{
+  "date": "2027-01-09",
+  "idea": "Commas in a list",
+  "strand": "marks",
+  "paints": "mark",
+  "buildsOn": [
+    "2027-01-01",
+    "2027-01-05"
+  ],
+  "levels": [
+    {
+      "title": "Cat, dog and pig",
+      "rule": "When you list 3 things, put a comma after the first one. Join the last 2 with and.",
+      "show": "The/article farm/noun has/verb hens,/noun ducks/noun and/conjunction pigs./noun",
+      "items": [
+        {
+          "type": "find",
+          "ask": "Tap the word with the comma.",
+          "words": "The/article cat,/mark dog/noun and/conjunction pig/noun play/verb outside./adverb",
+          "target": "mark",
+          "photo": "cat",
+          "why": "A comma comes after the first thing in the list."
+        },
+        {
+          "type": "find",
+          "ask": "Tap every animal in the list.",
+          "words": "We/pronoun have/verb hens,/noun ducks/noun and/conjunction goats./noun",
+          "target": "noun",
+          "photo": "duck",
+          "why": "The list is hens, ducks and goats."
+        },
+        {
+          "type": "paint",
+          "ask": "Name the job each word does.",
+          "words": "Mom/noun packed/verb socks,/mark shirts/noun and/conjunction hats./noun",
+          "jobs": [
+            "noun",
+            "verb",
+            "mark",
+            "conjunction"
+          ],
+          "why": "Socks carries the comma. It is the first thing in the list."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence.",
+          "words": "I/pronoun want/verb milk,/noun eggs/noun and/conjunction bread./noun",
+          "why": "Milk is first, so it carries the comma."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence. You will not need every word.",
+          "words": "The/article box/noun holds/verb pens,/noun books/noun and/conjunction maps./noun",
+          "extra": [
+            "holding/verb"
+          ],
+          "why": "Pens is first in the list, so it carries the comma."
+        },
+        {
+          "type": "fix",
+          "ask": "The first word in the list needs a comma. Tap it.",
+          "wrong": "I see cats dogs and pigs.",
+          "right": "I see cats, dogs and pigs.",
+          "job": "mark",
+          "choices": [
+            "cats,",
+            "cats",
+            "cat"
+          ],
+          "why": "Cats is first in the list, so it needs a comma."
+        },
+        {
+          "type": "fix",
+          "ask": "The first word in the list needs a comma. Tap it.",
+          "wrong": "Mom made soup salad and bread.",
+          "right": "Mom made soup, salad and bread.",
+          "job": "mark",
+          "choices": [
+            "soup,",
+            "soup",
+            "soups"
+          ],
+          "why": "Soup is first in the list, so it needs a comma."
+        },
+        {
+          "type": "recall",
+          "ask": "Read it. Then cover it and build it again.",
+          "words": "I/pronoun like/verb apples,/noun pears/noun and/conjunction grapes./noun",
+          "by": "build"
+        },
+        {
+          "type": "make",
+          "ask": "Pick the word with the comma.",
+          "frame": "I packed ___, shirts and hats.",
+          "bank": [
+            "socks,/mark",
+            "shirts,/mark",
+            "hats,/mark",
+            "pants,/mark"
+          ],
+          "target": "mark"
+        },
+        {
+          "type": "teach",
+          "ask": "How do you write a list of 3 things? Tell someone out loud.",
+          "say": "Put a comma after the first thing. Join the last 2 with and. Cats, dogs and pigs."
+        }
+      ]
+    },
+    {
+      "title": "Lists of 3 or more",
+      "rule": "Put a comma after every thing in the list except the last 2. Join the last 2 with and.",
+      "show": "She/pronoun bought/verb pens,/noun paper,/noun ink/noun and/conjunction tape./noun",
+      "items": [
+        {
+          "type": "find",
+          "ask": "Tap every word that carries a comma.",
+          "words": "We/pronoun need/verb cups,/mark plates,/mark bowls/noun and/conjunction spoons./noun",
+          "target": "mark",
+          "why": "Cups and plates carry commas. Bowls and spoons are joined by and."
+        },
+        {
+          "type": "find",
+          "ask": "Tap every thing in the list.",
+          "words": "He/pronoun grows/verb corn,/noun beans,/noun squash/noun and/conjunction melons./noun",
+          "target": "noun",
+          "why": "The list has 4 things: corn, beans, squash and melons."
+        },
+        {
+          "type": "paint",
+          "ask": "Name the job each word does.",
+          "words": "Dogs/noun ate/verb rice,/mark beans,/mark and/conjunction greens./noun",
+          "jobs": [
+            "noun",
+            "verb",
+            "mark",
+            "conjunction"
+          ],
+          "why": "Rice and beans carry the commas."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence.",
+          "words": "The/article store/noun sells/verb hats,/noun gloves,/noun scarves/noun and/conjunction coats./noun",
+          "why": "Hats and gloves carry commas. Scarves and coats are joined by and."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence. You will not need every word.",
+          "words": "I/pronoun packed/verb a/article tent,/noun a/article lamp,/noun food/noun and/conjunction water./noun",
+          "extra": [
+            "sleeping/verb"
+          ],
+          "why": "Tent and lamp carry the commas."
+        },
+        {
+          "type": "fix",
+          "ask": "One comma is missing. Tap the word that needs it and fix it.",
+          "wrong": "For lunch we had soup, salad bread and fruit.",
+          "right": "For lunch we had soup, salad, bread and fruit.",
+          "job": "mark",
+          "why": "Salad is not one of the last 2, so it needs a comma too."
+        },
+        {
+          "type": "fix",
+          "ask": "One comma is missing. Tap the word that needs it and fix it.",
+          "wrong": "They grow roses tulips, daisies and lilies.",
+          "right": "They grow roses, tulips, daisies and lilies.",
+          "job": "mark",
+          "why": "Roses is first in the list, so it needs a comma."
+        },
+        {
+          "type": "recall",
+          "ask": "Read it. Then cover it and write it from memory.",
+          "words": "We/pronoun picked/verb apples,/noun oranges,/noun plums/noun and/conjunction figs./noun"
+        },
+        {
+          "type": "make",
+          "ask": "Write a list of 4 foods in 1 sentence. Put the commas in.",
+          "target": "mark",
+          "count": 2,
+          "min": 7
+        },
+        {
+          "type": "teach",
+          "ask": "How do commas work in a list of 4 things? Tell someone out loud.",
+          "say": "Put a comma after each thing except the last 2. Join the last 2 with and. Cups, plates, bowls and spoons."
+        }
+      ]
+    },
+    {
+      "title": "Lists of actions",
+      "rule": "Verbs can be listed too. Put a comma after each action except the last 2, and keep every action in the same form.",
+      "show": "He/pronoun washed,/verb dried/verb and/conjunction folded/verb the/article towels./noun",
+      "items": [
+        {
+          "type": "find",
+          "ask": "Tap every action in the list.",
+          "words": "She/pronoun swept,/verb mopped,/verb and/conjunction dusted/verb the/article porch./noun",
+          "target": "verb",
+          "why": "The list is swept, mopped and dusted."
+        },
+        {
+          "type": "find",
+          "ask": "Tap every word that carries a comma.",
+          "words": "They/pronoun ran,/mark jumped,/mark and/conjunction swam/verb in/preposition the/article lake./noun",
+          "target": "mark",
+          "why": "Ran and jumped carry the commas."
+        },
+        {
+          "type": "paint",
+          "ask": "Name the job each word does.",
+          "words": "Kids/noun chop,/mark stir,/mark and/conjunction taste/verb soup./noun",
+          "jobs": [
+            "noun",
+            "mark",
+            "conjunction",
+            "verb"
+          ],
+          "why": "Chop and stir carry commas. Taste joins with and."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence.",
+          "words": "The/article kids/noun splash,/verb shout/verb and/conjunction laugh/verb in/preposition the/article pool./noun",
+          "why": "Splash carries the comma. Shout and laugh are joined by and."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence. You will not need every word.",
+          "words": "He/pronoun planted,/verb watered/verb and/conjunction weeded/verb the/article rows./noun",
+          "also": [
+            "He planted, watered and weeded the weeds."
+          ],
+          "extra": [
+            "weeds./noun"
+          ],
+          "why": "Planted carries the comma."
+        },
+        {
+          "type": "fix",
+          "ask": "The last action is in the wrong form. Tap it and fix it.",
+          "wrong": "She sang, danced and plays.",
+          "right": "She sang, danced and played.",
+          "job": "verb",
+          "why": "Sang and danced are past, so the last action must be past too."
+        },
+        {
+          "type": "fix",
+          "ask": "One comma is missing. Tap the word that needs it and fix it.",
+          "wrong": "He ran jumped and slid into home.",
+          "right": "He ran, jumped and slid into home.",
+          "job": "mark",
+          "why": "Ran is first in the list of actions, so it needs a comma."
+        },
+        {
+          "type": "recall",
+          "ask": "Read it. Then cover it and write it from memory.",
+          "words": "We/pronoun hiked,/verb swam/verb and/conjunction camped/verb by/preposition the/article river./noun"
+        },
+        {
+          "type": "make",
+          "ask": "Write 1 sentence with 3 actions in a list. Keep all 3 actions in the same form.",
+          "target": "verb",
+          "count": 3,
+          "min": 6,
+          "has": ","
+        },
+        {
+          "type": "teach",
+          "ask": "How do you list actions? Tell someone out loud.",
+          "say": "List actions like things. Comma after each one except the last 2, and keep every action in the same form."
+        }
+      ]
+    },
+    {
+      "title": "Lists that match in form",
+      "rule": "In a list, every item should take the same form. If the first item ends in ing, make them all end in ing. Matching forms are easier to read.",
+      "show": "She/pronoun likes/verb hiking,/noun swimming/noun and/conjunction biking./noun",
+      "items": [
+        {
+          "type": "find",
+          "ask": "Tap every item in the list. They all end in ing.",
+          "words": "He/pronoun enjoys/verb reading,/noun drawing/noun and/conjunction writing./noun",
+          "target": "noun",
+          "why": "Reading, drawing and writing all take the same form."
+        },
+        {
+          "type": "find",
+          "ask": "Tap every word that carries a comma.",
+          "words": "The/article job/noun needs/verb typing,/mark filing,/mark and/conjunction lifting./noun",
+          "target": "mark",
+          "why": "Typing and filing carry the commas."
+        },
+        {
+          "type": "paint",
+          "ask": "Name the job each word does.",
+          "words": "Training/noun means/verb running,/noun lifting/noun and/conjunction stretching./noun",
+          "jobs": [
+            "noun",
+            "verb",
+            "conjunction"
+          ],
+          "why": "Running, lifting and stretching match in form."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence.",
+          "words": "They/pronoun spent/verb the/article day/noun fishing,/noun swimming/noun and/conjunction resting./noun",
+          "why": "All 3 actions end in ing, so the forms match."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence. You will not need every word.",
+          "words": "She/pronoun is/verb good/adjective at/preposition singing,/noun dancing/noun and/conjunction acting./noun",
+          "extra": [
+            "sings/verb"
+          ],
+          "why": "Singing, dancing and acting all match."
+        },
+        {
+          "type": "fix",
+          "ask": "One mark does not belong. Tap its word and fix it.",
+          "wrong": "She packed a tent, a sleeping bag and, a stove.",
+          "right": "She packed a tent, a sleeping bag and a stove.",
+          "job": "conjunction",
+          "why": "And joins the last 2 items. It takes no comma after it."
+        },
+        {
+          "type": "fix",
+          "ask": "One comma does not belong. Tap its word and fix it.",
+          "wrong": "They packed water, food, and tents for the trip.",
+          "right": "They packed water, food and tents for the trip.",
+          "job": "noun",
+          "why": "Food is one of the last 2 items, so it takes no comma. And joins it to tents."
+        },
+        {
+          "type": "recall",
+          "ask": "Read it. Then cover it and write it from memory.",
+          "words": "She/pronoun practices/verb drawing,/noun singing/noun and/conjunction dancing./noun"
+        },
+        {
+          "type": "make",
+          "ask": "Write about a hobby. List 3 actions that all end in ing, with commas.",
+          "target": "mark",
+          "count": 2,
+          "min": 7,
+          "has": ","
+        },
+        {
+          "type": "teach",
+          "ask": "Why should the items in a list match in form? Tell someone out loud.",
+          "say": "Matching forms are easier to read. If the first item ends in ing, make them all end in ing."
+        }
+      ]
+    },
+    {
+      "title": "Semicolons in a long list",
+      "rule": "When list items are long, or already have commas inside them, use semicolons between the items. The semicolon is a stronger stop than a comma.",
+      "show": "The/article trip/noun took/verb us/pronoun to/preposition Austin,/noun Texas;/mark Houston,/noun Texas;/mark and/conjunction Dallas./noun",
+      "items": [
+        {
+          "type": "find",
+          "ask": "Tap every word that carries a semicolon.",
+          "words": "The/article team/noun met/verb in/preposition Denver,/noun Colorado;/mark Chicago,/noun Illinois;/mark and/conjunction Austin./noun",
+          "target": "mark",
+          "why": "Each city and state pair is 1 item, so semicolons split the list."
+        },
+        {
+          "type": "find",
+          "ask": "Tap every word that carries a semicolon.",
+          "words": "He/pronoun thanked/verb his/pronoun coach,/noun Mr. Lopez;/mark his/pronoun teacher,/noun Ms. Reed;/mark and/conjunction his/pronoun parents./noun",
+          "target": "mark",
+          "why": "The items already have commas inside them, so semicolons split the list."
+        },
+        {
+          "type": "paint",
+          "ask": "Name the job each word does.",
+          "words": "Teams/noun toured/verb museums,/noun harbors;/mark and/conjunction forts./noun",
+          "jobs": [
+            "noun",
+            "verb",
+            "mark",
+            "conjunction"
+          ],
+          "why": "Harbors carries the semicolon."
+        },
+        {
+          "type": "build",
+          "ask": "Turn the 2 short sentences into 1 list. Use semicolons between the stops.",
+          "words": "Our/pronoun route/noun crossed/verb Reno,/noun Nevada;/mark Boise,/noun Idaho;/mark and/conjunction Salt Lake City./noun",
+          "why": "Each stop is a city and a state. Semicolons keep the stops apart."
+        },
+        {
+          "type": "build",
+          "ask": "Build the sentence. You will not need every word.",
+          "words": "The/article winners/noun came/verb from/preposition Miami,/noun Florida;/mark Tampa,/noun Florida;/mark and/conjunction Orlando./noun",
+          "extra": [
+            "Florida./noun"
+          ],
+          "why": "Semicolons split the list because each item has a comma inside it."
+        },
+        {
+          "type": "fix",
+          "ask": "This line is from an essay. One comma is missing. Tap the word that needs it and fix it.",
+          "wrong": "My brother, Tom and I went home.",
+          "right": "My brother, Tom, and I went home.",
+          "job": "mark",
+          "why": "Commas set off Tom, the name that explains brother. The second comma closes it."
+        },
+        {
+          "type": "fix",
+          "ask": "One mark is too weak. Tap it and use a stronger mark.",
+          "wrong": "She thanked her coach, Mr. Lee, her teacher, Ms. Park and her parents.",
+          "right": "She thanked her coach, Mr. Lee; her teacher, Ms. Park and her parents.",
+          "job": "mark",
+          "why": "The items have commas inside them, so a semicolon must split the first 2 items."
+        },
+        {
+          "type": "recall",
+          "ask": "Read it. Then cover it and write it from memory.",
+          "words": "We/pronoun drove/verb through/preposition Tulsa,/noun Oklahoma;/mark Memphis,/noun Tennessee;/mark and/conjunction Little Rock./noun"
+        },
+        {
+          "type": "make",
+          "ask": "Write 1 sentence listing 3 cities with their states. Use semicolons between the items. Then tap a word with a semicolon.",
+          "target": "mark",
+          "count": 2,
+          "min": 9
+        },
+        {
+          "type": "teach",
+          "ask": "When does a list need semicolons instead of commas? Explain it out loud.",
+          "say": "When the items are long or already have commas inside them. Semicolons are stronger stops, so each item stays clear."
+        }
+      ]
+    }
+  ]
+}
